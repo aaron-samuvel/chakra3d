@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chakra3D — compare up to 3 cars side by side: key highlights, full spec sheet, EMI and a plain-language verdict.">
+  <title>Compare cars — Chakra3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e0a63c' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e0a63c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Chakra3D home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="#e0a63c" stroke-width="2.5"/>
+          <circle cx="20" cy="20" r="4" fill="#e0a63c"/>
+          <g stroke="#e0a63c" stroke-width="2">
+            <line x1="20" y1="4" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="36"/>
+            <line x1="4" y1="20" x2="12" y2="20"/><line x1="28" y1="20" x2="36" y2="20"/>
+            <line x1="8.7" y1="8.7" x2="14.3" y2="14.3"/><line x1="25.7" y1="25.7" x2="31.3" y2="31.3"/>
+            <line x1="31.3" y1="8.7" x2="25.7" y2="14.3"/><line x1="14.3" y1="25.7" x2="8.7" y2="31.3"/>
+          </g>
+        </svg>
+        <span class="brand-name">Chakra<em>3D</em></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Cars</a>
+        <a href="index.html#why-360">Why 360°</a>
+        <a href="compare.html" class="compare-pill active" id="compare-pill">Compare <span class="compare-count" data-compare-count>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="section" style="padding-bottom:20px">
+        <div class="crumbs"><a href="index.html">All cars</a> &nbsp;/&nbsp; Compare</div>
+        <h1 style="margin-top:10px">Compare cars</h1>
+        <p class="muted" style="max-width:62ch">Key highlights first, then the full spec sheet, then finance —
+          and a plain-language verdict at the end. Pick up to 3 cars. Your picks are saved in this browser.</p>
+        <div class="compare-picker" id="compare-picker"></div>
+      </section>
+      <section class="section" style="padding-top:0">
+        <div id="compare-root"><p class="muted">Loading comparison…</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Chakra3D — every car, every angle, one spin.</span>
+      <span>Prices: CarWale snapshots, December 2026. Imagery: our own 144-frame renders — never copied photos.</span>
+      <span><a href="compare.html">Compare</a> · <a href="index.html">All cars</a></span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/hero3d.js"></script>
+  <script src="js/motion-ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/emi.js"></script>
+  <script src="js/compare.js"></script>
+</body>
+</html>

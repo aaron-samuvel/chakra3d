@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Lamborghini Revuelto poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20242a"/><stop offset="1" stop-color="#101215"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4048"/><stop offset="1" stop-color="#22262c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#e8702a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e8702a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <ellipse cx="800" cy="655" rx="560" ry="26" fill="#000" opacity="0.45"/>
+  <path d="M330 640 L360 560 Q370 545 395 542 L640 520 L780 430 Q800 418 830 418 L980 418 Q1000 418 1015 432 L1100 520 L1240 540 Q1275 548 1275 580 L1275 600 Q1275 640 1235 640 L1160 640 A90 90 0 0 0 980 640 L700 640 A90 90 0 0 0 520 640 Z" fill="url(#body)" stroke="#4a5058" stroke-width="2"/>
+  <circle cx="605" cy="640" r="88" fill="#14161a" stroke="#2e333b" stroke-width="3"/>
+  <circle cx="605" cy="640" r="34" fill="none" stroke="#e8702a" stroke-width="3"/>
+  <circle cx="1070" cy="640" r="88" fill="#14161a" stroke="#2e333b" stroke-width="3"/>
+  <circle cx="1070" cy="640" r="34" fill="none" stroke="#e8702a" stroke-width="3"/>
+  <g fill="none" stroke="#e8702a" stroke-width="2" opacity="0.85">
+    <line x1="605" y1="560" x2="605" y2="720"/><line x1="525" y1="640" x2="685" y2="640"/>
+    <line x1="1070" y1="560" x2="1070" y2="720"/><line x1="990" y1="640" x2="1150" y2="640"/>
+  </g>
+  <text x="800" y="790" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#edeae3">Lamborghini Revuelto</text>
+  <text x="800" y="838" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" letter-spacing="4" fill="#e8702a">Supercar · 360° pack coming soon</text>
+</svg>

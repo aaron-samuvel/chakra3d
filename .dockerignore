@@ -1,0 +1,8 @@
+# Docker build context — keep the image build fast and small.
+.git
+.vscode
+.idea
+target/
+*.zip
+tools/
+node_modules/

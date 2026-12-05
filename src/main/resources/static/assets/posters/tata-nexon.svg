@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Tata Nexon poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20242a"/><stop offset="1" stop-color="#101215"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4048"/><stop offset="1" stop-color="#22262c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#7a5fd0" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7a5fd0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <ellipse cx="800" cy="655" rx="560" ry="26" fill="#000" opacity="0.45"/>
+  <path d="M380 640 L380 470 Q380 440 410 435 L520 425 L600 330 Q610 315 630 315 L850 315 Q870 315 885 330 L960 425 L1180 435 Q1230 440 1230 480 L1230 590 Q1230 640 1180 640 L1130 640 A95 95 0 0 0 940 640 L700 640 A95 95 0 0 0 510 640 Z" fill="url(#body)" stroke="#4a5058" stroke-width="2"/>
+  <circle cx="605" cy="640" r="88" fill="#14161a" stroke="#2e333b" stroke-width="3"/>
+  <circle cx="605" cy="640" r="34" fill="none" stroke="#7a5fd0" stroke-width="3"/>
+  <circle cx="1070" cy="640" r="88" fill="#14161a" stroke="#2e333b" stroke-width="3"/>
+  <circle cx="1070" cy="640" r="34" fill="none" stroke="#7a5fd0" stroke-width="3"/>
+  <g fill="none" stroke="#7a5fd0" stroke-width="2" opacity="0.85">
+    <line x1="605" y1="560" x2="605" y2="720"/><line x1="525" y1="640" x2="685" y2="640"/>
+    <line x1="1070" y1="560" x2="1070" y2="720"/><line x1="990" y1="640" x2="1150" y2="640"/>
+  </g>
+  <text x="800" y="790" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#edeae3">Tata Nexon</text>
+  <text x="800" y="838" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" letter-spacing="4" fill="#7a5fd0">SUV · 360° pack coming soon</text>
+</svg>
