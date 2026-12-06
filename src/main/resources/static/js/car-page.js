@@ -26,14 +26,15 @@
         return;
       }
       document.title = car.name + ' — Chakra3D';
-      render(car, data.site || {});
+      render(car, data);
       window.Chakra3D.initReveals();
     }).catch(function (err) {
       root.innerHTML = '<div class="empty-state">Could not load this car.</div>';
       console.error('Chakra3D car page failed', err);
     });
 
-    function render(car, site) {
+    function render(car, data) {
+      var site = data.site || {};
       var pricesAsOf = site.pricesAsOf || 'December 2026';
       var orMin = car.priceOnRoad && car.priceOnRoad.minLakh;
       var orMax = car.priceOnRoad && car.priceOnRoad.maxLakh;
@@ -78,7 +79,7 @@
         '<button type="button" data-tab="colours" role="tab">Colours</button>' +
       '</div>' +
 
-      '<div class="tab-panel" data-panel="overview">' + overviewHTML(car) + '</div>' +
+      '<div class="tab-panel" data-panel="overview">' + overviewHTML(car, data.cars || []) + '</div>' +
       '<div class="tab-panel" data-panel="specs" hidden>' + specsHTML(car) + '</div>' +
       '<div class="tab-panel" data-panel="variants" hidden>' + variantsHTML(car) + '</div>' +
       '<div class="tab-panel" data-panel="colours" hidden>' + coloursHTML(car) + '</div>';
@@ -141,12 +142,27 @@
       }
     }
 
-    function overviewHTML(car) {
+    function overviewHTML(car, cars) {
+      // The four cards are driven by this car's own data — the same
+      // boilerplate on every car page read as hardcoded.
+      var specCount = (car.specCategories || []).reduce(function (n, c) { return n + ((c.items || []).length); }, 0);
+      var catCount = (car.specCategories || []).length;
+      var varCount = (car.variants || []).length;
+      var colCount = (car.colours || []).length;
+      var similarNames = (car.similar || []).map(function (s) {
+        for (var i = 0; i < cars.length; i++) if (cars[i].slug === s) return cars[i].name;
+        return null;
+      }).filter(Boolean);
+      var orMin = car.priceOnRoad && car.priceOnRoad.minLakh;
+      var orMax = car.priceOnRoad && car.priceOnRoad.maxLakh;
+      var onRoadShort = orMin != null
+        ? fmtLakh(orMin) + (orMax != null && orMax !== orMin ? ' – ' + fmtLakh(orMax) : '') + ' on-road'
+        : null;
       var cards = [
-        { n: '01', h: 'Spin it', p: 'Drag the car around in the 360° viewer — 144 frames, one full turn. Poster loads first; the pack loads when you ask for it.' },
-        { n: '02', h: 'Read it', p: 'Specs in collapsible categories with counts, variants that show what each trim adds, and colours as named swatches.' },
-        { n: '03', h: 'Price it', p: 'Ex-showroom and on-road prices side by side, with an EMI calculator — down payment, tenure and rate sliders, plus the full amortisation schedule.' },
-        { n: '04', h: 'Compare it', p: 'Add up to 3 cars and compare key highlights first, then the full spec sheet, with a plain-language verdict.' }
+        { n: '01', h: 'Spin it', p: 'Drag the ' + esc(car.name) + ' around in the 360° viewer — 144 frames, one full turn. Poster loads first; the pack loads when you ask for it.' },
+        { n: '02', h: 'Read it', p: specCount + ' specs in ' + catCount + ' categories, ' + varCount + ' variant' + (varCount === 1 ? '' : 's') + ', ' + colCount + ' colours — specs in collapsible categories, variants that show what each trim adds.' },
+        { n: '03', h: 'Price it', p: fmt(car) + ' ex-showroom' + (onRoadShort ? ' · ' + onRoadShort : '') + (car.emiFrom ? ' · EMI from ' + inr(car.emiFrom) + '/month' : '') + ' — down payment, tenure and rate sliders, plus the full amortisation schedule.' },
+        { n: '04', h: 'Compare it', p: 'Add up to 3 cars and compare key highlights first, then the full spec sheet, with a plain-language verdict.' + (similarNames.length ? ' Similar to this one: ' + esc(similarNames.join(' · ')) + '.' : '') }
       ];
       var chapters = '' +
         '<div class="chapter" data-scroll-scrub>' +
@@ -179,9 +195,9 @@
       '<div class="viewer" data-viewer>' +
         '<div class="viewer-stage" data-viewer-stage>' +
           '<div class="viewer-poster-wrap" data-viewer-poster-wrap>' +
-            '<img class="viewer-poster" data-viewer-poster src="assets/posters/' + esc(car.slug) + '.svg" alt="' + esc(car.name) + ' poster">' +
+            '<img class="viewer-poster" data-viewer-poster draggable="false" src="assets/posters/' + esc(car.slug) + '.svg" alt="' + esc(car.name) + ' poster">' +
           '</div>' +
-          '<img class="frame" data-viewer-frame alt="" hidden>' +
+          '<img class="frame" data-viewer-frame draggable="false" alt="" hidden>' +
           '<span class="viewer-badge">360°</span>' +
           '<div class="viewer-loading" data-viewer-loading hidden>' +
             '<div data-viewer-loading-text>Loading 360° pack…</div>' +

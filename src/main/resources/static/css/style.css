@@ -381,6 +381,11 @@ p { margin: 0 0 1em; }
 }
 .viewer-toolbar .tool-btn:hover { border-color: var(--accent-dim); }
 .viewer-toolbar .tool-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+/* Pack-dependent controls are disabled until a pack loads: with no pack,
+   Auto-spin / Download / scrub would silently do nothing, which reads as
+   dead buttons. viewer.js enables them in finishLoading(). */
+.viewer-toolbar .tool-btn:disabled { opacity: .45; cursor: not-allowed; }
+.viewer-scrub input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
 .viewer-toolbar .spacer { flex: 1; }
 .viewer-toolbar .zoom-label { color: var(--text-faint); font-size: .85rem; font-family: var(--font-mono); }
 .viewer-scrub { padding: 0 14px 10px; background: var(--bg-soft); }

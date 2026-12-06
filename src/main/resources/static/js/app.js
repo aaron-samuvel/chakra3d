@@ -117,16 +117,10 @@
 
   /* ---------- header compare pill ---------- */
   function initHeader() {
-    var pill = document.getElementById('compare-pill');
-    if (pill) {
-      pill.addEventListener('click', function (e) {
-        var list = getCompare();
-        if (!list.length) {
-          e.preventDefault();
-          pill.setAttribute('title', 'Add cars to compare from the car cards below');
-        }
-      });
-    }
+    // The Compare pill always navigates: compare.html has its own empty
+    // state ("Pick up to 3 cars above…"), so an empty list must never
+    // swallow the click and leave the user on the same page looking at a
+    // dead link.
     updateComparePill();
   }
 

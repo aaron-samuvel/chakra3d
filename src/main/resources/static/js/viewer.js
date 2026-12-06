@@ -37,6 +37,28 @@
     var sheetText = root.querySelector('[data-sheet-text]');
     var scrub = root.querySelector('[data-viewer-scrub]');
     var zoomLabel = root.querySelector('[data-zoom-label]');
+    var spinBtnEl = root.querySelector('[data-spin-toggle]');
+    var dlBtnEl = root.querySelector('[data-download-frame]');
+
+    /* Pack-dependent controls (Auto-spin, Download frame, scrub) start
+       disabled: with no pack loaded yet they would silently do nothing,
+       which reads as dead buttons. finishLoading() enables them once a
+       pack is in. Zoom / fullscreen / share work without a pack and stay
+       enabled. */
+    function setPackControls(ready) {
+      [spinBtnEl, dlBtnEl].forEach(function (b) {
+        if (!b) return;
+        b.disabled = !ready;
+        if (ready) b.removeAttribute('title');
+        else b.title = 'Available once the 360° pack is ready';
+      });
+      if (scrub) {
+        scrub.disabled = !ready;
+        if (ready) scrub.removeAttribute('title');
+        else scrub.title = 'Available once the 360° pack is ready';
+      }
+    }
+    setPackControls(false);
 
     var manifest = null;
     var frames = new Array(FRAME_COUNT + 1); // 1-based cache of Image objects
@@ -94,6 +116,7 @@
     }
     function finishLoading() {
       packReady = true;
+      setPackControls(true);
       if (loadingEl) loadingEl.hidden = true;
       removePreviewHotspots();
       stopPosterDrift();
@@ -132,6 +155,7 @@
         btn.hidden = true;
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
+          stopSpinOnInteraction();
           sheetTitle.textContent = hs.title;
           sheetText.textContent = hs.text || '';
           var tag = sheetEl.querySelector('[data-sheet-tag]');
@@ -267,7 +291,19 @@
     }
 
     /* ---------- pointer drag + depth tilt ---------- */
+    // Native image dragging must never start on the stage: a drag that
+    // begins on the poster <img> fires dragstart, which cancels the
+    // pointer stream (pointercancel) after the first move — so a drag
+    // would advance ~5 frames and then die. draggable="false" on the
+    // images (car-page.js) is the first layer; this is the second.
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
     stage.addEventListener('pointerdown', function (e) {
+      // Clicks on interactive elements inside the stage (hotspot dots,
+      // the detail sheet and its close button, the pack button) must reach
+      // those controls: starting a drag here calls setPointerCapture on
+      // the stage, which retargets the click to the stage — so the dot's
+      // click handler would never run and the sheet would never open.
+      if (e.target.closest && e.target.closest('.hotspot-sheet, button, a, input, select, textarea')) return;
       stopPosterDrift(); // once the user grabs it, the drift stops
       if (!packReady) return;
       stopSpinOnInteraction();
