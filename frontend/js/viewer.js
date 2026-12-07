@@ -133,6 +133,94 @@
       if (posterWrap) posterWrap.classList.remove('poster-drift');
     }
 
+    /* ---------- hotspot sounds (real recordings, one per part) ----------
+       Sounds are embedded as base64 in js/sounds-data.js (see SOUNDS.md
+       for sources/licences) — the GitHub snapshot push rejects binary
+       files, so no .mp3 ships in the repo. The module is dynamically
+       imported ONLY on the first hotspot click, so it is never fetched on
+       page load and the viewer stays fast; a click is a user gesture, so
+       there is no autoplay block. The needed sound is decoded per click
+       into a Blob URL and cached. Mapping is by hotspot id keyword, in
+       priority order, so it works for every car, the preview dots and
+       future packs. Parts with no natural sound get the subtle switch
+       click; nothing gets a silly forced sound. */
+    var SOUND_MAP = [
+      [['exhaust', 'powertrain', 'engine', 'launch'], 'engine-rev.mp3'],
+      [['horn'], 'horn.mp3'],
+      [['tailgate', 'door'], 'door-close.mp3'],
+      [['wheel'], 'tyre-roll.mp3'],
+      [['camera'], 'camera-shutter.mp3'],
+      [['seat'], 'seatbelt-click.mp3'],
+      [['intake'], 'intake-whoosh.mp3'],
+      [['audio', 'chime'], 'audio-chime.mp3'],
+      [['light', 'headlight', 'touchscreen', 'screen', 'chrono', 'awd', 'steering', 'lift', 'terrain', 'brake', 'glass', 'canopy'], 'switch-click.mp3']
+    ];
+    var SOUND_DEFAULT = 'switch-click.mp3';
+    var soundCache = {}; // file -> Audio (decoded once, reused)
+    var soundDataPromise = null; // promise for the one dynamic import
+    var currentSound = null;
+    var soundMuted = false;
+    try { soundMuted = localStorage.getItem('chakra3d-sound-muted') === '1'; } catch (e) { soundMuted = false; }
+    function soundFileFor(id) {
+      var s = String(id || '').toLowerCase();
+      for (var i = 0; i < SOUND_MAP.length; i++) {
+        var kws = SOUND_MAP[i][0];
+        for (var j = 0; j < kws.length; j++) {
+          if (s.indexOf(kws[j]) !== -1) return SOUND_MAP[i][1];
+        }
+      }
+      return SOUND_DEFAULT;
+    }
+    function loadSoundData() {
+      if (!soundDataPromise) {
+        var url = 'js/sounds-data.js';
+        try {
+          var s = document.querySelector('script[src*="viewer.js"]');
+          if (s && s.src) url = new URL('sounds-data.js', s.src).href;
+        } catch (e) { /* fall back to the relative path */ }
+        soundDataPromise = import(url);
+      }
+      return soundDataPromise;
+    }
+    function decodeSound(file, b64) {
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var audio = new Audio();
+      audio.preload = 'auto';
+      audio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+      audio.dataset.soundFile = file;
+      return audio;
+    }
+    function playHotspotSound(id) {
+      if (soundMuted) return;
+      var file = soundFileFor(id);
+      var cached = soundCache[file];
+      if (cached) {
+        try {
+          if (currentSound && currentSound !== cached) currentSound.pause();
+          currentSound = cached;
+          cached.currentTime = 0;
+          var p0 = cached.play();
+          if (p0 && p0.catch) p0.catch(function () { /* autoplay policy: stay silent */ });
+        } catch (e) { /* no audio support: stay silent */ }
+        return;
+      }
+      loadSoundData().then(function (mod) {
+        if (soundMuted) return; // muted while the module was loading
+        var b64 = mod.SOUND_DATA && mod.SOUND_DATA[file];
+        if (!b64) return;
+        var audio = decodeSound(file, b64);
+        soundCache[file] = audio;
+        try {
+          if (currentSound && currentSound !== audio) currentSound.pause();
+          currentSound = audio;
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () { /* autoplay policy or load error: stay silent */ });
+        } catch (e) { /* no audio support: stay silent */ }
+      }).catch(function () { /* module failed to load: stay silent */ });
+    }
+
     /* ---------- hotspots ---------- */
     function openSheet() {
       if (!sheetEl) return;
@@ -156,6 +244,7 @@
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
           stopSpinOnInteraction();
+          playHotspotSound(hs.id);
           sheetTitle.textContent = hs.title;
           sheetText.textContent = hs.text || '';
           var tag = sheetEl.querySelector('[data-sheet-tag]');
@@ -198,6 +287,7 @@
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
           stopSpinOnInteraction();
+          playHotspotSound(ph.id);
           sheetTitle.textContent = ph.title;
           sheetText.textContent = ph.text || '';
           var tag = sheetEl.querySelector('[data-sheet-tag]');
@@ -373,6 +463,36 @@
         navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
       } else { prompt('Copy this link:', url); }
     });
+
+    /* Sound toggle: works with or without a pack (preview dots play sounds
+       too), and the choice is remembered in localStorage. */
+    var soundBtn = root.querySelector('[data-sound-toggle]');
+    function applySoundState() {
+      if (!soundBtn) return;
+      soundBtn.textContent = soundMuted ? '🔇 Muted' : '🔊 Sound';
+      soundBtn.classList.toggle('muted', soundMuted);
+      soundBtn.setAttribute('aria-pressed', String(!soundMuted));
+    }
+    if (soundBtn) {
+      applySoundState();
+      soundBtn.addEventListener('click', function () {
+        soundMuted = !soundMuted;
+        try { localStorage.setItem('chakra3d-sound-muted', soundMuted ? '1' : '0'); } catch (e) {}
+        if (soundMuted && currentSound) { try { currentSound.pause(); } catch (e) {} }
+        applySoundState();
+      });
+    }
+
+    /* Read-only debug handle for the hotspot sounds (used by automated
+       checks to confirm the right file is playing; it changes nothing
+       on the page). */
+    window.ChakraViewerSounds = {
+      muted: function () { return soundMuted; },
+      playing: function () {
+        if (!currentSound) return null;
+        return { file: (currentSound.dataset && currentSound.dataset.soundFile) || null, src: currentSound.currentSrc || currentSound.src, paused: currentSound.paused, readyState: currentSound.readyState, currentTime: currentSound.currentTime };
+      }
+    };
 
     if (scrub) scrub.addEventListener('input', function () {
       if (!packReady) return;

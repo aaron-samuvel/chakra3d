@@ -385,6 +385,7 @@ p { margin: 0 0 1em; }
    Auto-spin / Download / scrub would silently do nothing, which reads as
    dead buttons. viewer.js enables them in finishLoading(). */
 .viewer-toolbar .tool-btn:disabled { opacity: .45; cursor: not-allowed; }
+.viewer-toolbar .tool-btn.muted { opacity: .55; }
 .viewer-scrub input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
 .viewer-toolbar .spacer { flex: 1; }
 .viewer-toolbar .zoom-label { color: var(--text-faint); font-size: .85rem; font-family: var(--font-mono); }

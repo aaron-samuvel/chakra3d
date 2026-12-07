@@ -226,6 +226,7 @@
           '<span class="spacer"></span>' +
           '<button class="tool-btn" type="button" data-download-frame>↓ Download frame</button>' +
           '<button class="tool-btn" type="button" data-share-frame>Share this angle</button>' +
+          '<button class="tool-btn" type="button" data-sound-toggle>🔊 Sound</button>' +
         '</div>' +
         '<div class="viewer-scrub">' +
           '<input type="range" min="1" max="144" value="1" step="1" data-viewer-scrub aria-label="Frame scrubber">' +
