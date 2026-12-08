@@ -19,6 +19,17 @@ COPY pom.xml .
 RUN mvn -q dependency:go-offline
 
 COPY src ./src
+
+# Frame packs ship as zips in packs/ (binary files, uploaded separately)
+# and are unpacked into the static resources at build time. Each zip holds
+# a top-level <slug>/ folder, so this lands at static/packs/<slug>/.
+COPY packs ./packs
+RUN mkdir -p src/main/resources/static/packs && \
+    for z in packs/*-pack.zip; do \
+      [ -e "$z" ] || continue; \
+      (cd src/main/resources/static/packs && jar xf "/app/$z"); \
+    done
+
 RUN mvn -q -DskipTests package
 
 # Extract the layered jar (Spring Boot layertools).

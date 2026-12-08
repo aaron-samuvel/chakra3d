@@ -4,5 +4,7 @@
 .idea
 target/
 *.zip
+# ...but keep the frame-pack zips: the Dockerfile unpacks them at build time.
+!packs/*-pack.zip
 tools/
 node_modules/
