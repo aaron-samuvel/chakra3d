@@ -160,6 +160,43 @@
       '</article>';
   }
 
+  /* ---------- pack readiness (homepage order) ----------
+     Cars with a live 360 pack sort first, so a finished pack floats to
+     the front on its own — no car name or fixed order is hardcoded.
+     Readiness comes from the backend (GET /api/packs/{slug}/status),
+     never the packStatus field in cars.json, which goes stale. Any
+     failure (no backend, timeout, bad reply) counts as "not ready",
+     so the grid falls back to the original order with no errors. */
+  function packReady(car) {
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 3000) : null;
+    var opts = { headers: { 'Accept': 'application/json' } };
+    if (controller) opts.signal = controller.signal;
+    return fetch(API_BASE + '/api/packs/' + encodeURIComponent(car.slug) + '/status', opts)
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (status) { return !!(status && status.ready); })
+      .catch(function () { return false; })
+      .then(function (ready) {
+        if (timer) clearTimeout(timer);
+        return ready;
+      });
+  }
+
+  function sortReadyFirst(cars) {
+    return Promise.all(cars.map(function (car, i) {
+      return packReady(car).then(function (ready) {
+        return { car: car, ready: ready, index: i };
+      });
+    })).then(function (rows) {
+      // Stable: ready packs first, original relative order otherwise.
+      rows.sort(function (a, b) {
+        if (a.ready !== b.ready) return a.ready ? -1 : 1;
+        return a.index - b.index;
+      });
+      return rows.map(function (row) { return row.car; });
+    }).catch(function () { return cars; });
+  }
+
   function initHomepage() {
     var grid = document.getElementById('car-grid');
     if (!grid) return;
@@ -167,7 +204,9 @@
     var state = { segment: 'All', body: 'All', fuel: 'All', q: '' };
 
     loadCars().then(function (data) {
-      grid.innerHTML = data.cars.map(carCardHTML).join('');
+      return sortReadyFirst(data.cars);
+    }).then(function (cars) {
+      grid.innerHTML = cars.map(carCardHTML).join('');
       initReveals();
       bindCompareButtons(grid);
       applyFilters();
