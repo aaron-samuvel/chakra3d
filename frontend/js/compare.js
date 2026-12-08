@@ -26,7 +26,7 @@
       // Picker: three dropdowns.
       var picker = document.getElementById('compare-picker');
       picker.innerHTML = [0, 1, 2].map(function (i) {
-        var opts = '<option value="">— Choose a car —</option>' +
+        var opts = '<option value="">— Car —</option>' +
           cars.map(function (c) {
             return '<option value="' + esc(c.slug) + '"' + (selected[i] === c.slug ? ' selected' : '') + '>' + esc(c.name) + '</option>';
           }).join('');
@@ -45,36 +45,33 @@
 
       var chosen = selected.map(function (s) { return bySlug[s]; }).filter(Boolean);
       if (!chosen.length) {
-        root.innerHTML = '<div class="empty-state">Pick up to 3 cars above to compare them side by side.</div>';
+        root.innerHTML = '<div class="empty-state">Pick up to 3 cars.</div>';
         return;
       }
 
       var html = '<div class="table-scroll"><table class="compare-table"><thead><tr><th class="row-label"></th>' +
         chosen.map(function (c) {
-          return '<th class="car-head"><a href="car.html?slug=' + esc(c.slug) + '">' + esc(c.name) + '</a><br><span class="muted small">' + esc(c.generation || '') + '</span></th>';
+          return '<th class="car-head"><a href="car.html?slug=' + esc(c.slug) + '">' + esc(c.name) + '</a></th>';
         }).join('') + '</tr></thead><tbody>';
 
       // Key Highlights first.
       html += '<tr class="cat-head"><td colspan="' + (chosen.length + 1) + '">Key Highlights</td></tr>';
-      html += row('Price (ex-showroom)', chosen.map(function (c) { return esc(fmt(c)) + (c.lastRecorded ? ' <span class="muted small">last recorded</span>' : ''); }));
+      html += row('Price', chosen.map(function (c) { return esc(fmt(c)); }));
       html += row('Engine', chosen.map(function (c) { return esc(c.engine ? c.engine.type : '—'); }));
       html += row('Power', chosen.map(function (c) { return c.engine ? '<b>' + c.engine.powerBhp + ' bhp</b>' : '—'; }));
       html += row('Torque', chosen.map(function (c) { return c.engine ? c.engine.torqueNm + ' Nm' : '—'; }));
-      html += row('Transmission', chosen.map(function (c) { return esc(c.transmission || '—'); }));
-      html += row('Fuel type', chosen.map(function (c) { return esc(c.engine ? c.engine.fuel : '—'); }));
+      html += row('Gearbox', chosen.map(function (c) { return esc(c.transmission || '—'); }));
+      html += row('Fuel', chosen.map(function (c) { return esc(c.engine ? c.engine.fuel : '—'); }));
       html += row('Mileage', chosen.map(function (c) { return esc(c.mileageKmpl || '—'); }));
-      html += row('0–100 km/h', chosen.map(function (c) { return c.performance && c.performance.zeroToHundred ? c.performance.zeroToHundred + ' s' : '—'; }));
-      html += row('Seating', chosen.map(function (c) { return c.seating ? c.seating + ' seats' : '—'; }));
-      html += row('Boot space', chosen.map(function (c) { return c.bootLitres ? c.bootLitres + ' litres' : '—'; }));
-
-      // Finance row (EMI for 5 years at 9.5%, 20% down, on ex-showroom max or min).
-      html += '<tr class="cat-head"><td colspan="' + (chosen.length + 1) + '">Finance</td></tr>';
-      html += row('EMI (5 yrs, 9.5%, 20% down)', chosen.map(function (c) {
+      html += row('0–100', chosen.map(function (c) { return c.performance && c.performance.zeroToHundred ? c.performance.zeroToHundred + ' s' : '—'; }));
+      html += row('Seats', chosen.map(function (c) { return c.seating ? String(c.seating) : '—'; }));
+      html += row('Boot', chosen.map(function (c) { return c.bootLitres ? c.bootLitres + ' L' : '—'; }));
+      html += row('EMI /mo', chosen.map(function (c) {
         var price = (c.priceExShowroom && (c.priceExShowroom.minLakh || c.priceExShowroom.maxLakh)) || null;
         if (price == null) return '—';
         var principal = price * 100000 * 0.8;
         var monthly = window.ChakraEMI.emi(principal, 9.5, 60);
-        return inr(monthly) + ' / month';
+        return inr(monthly);
       }));
 
       // Full spec sheet, category by category (union of category names).
@@ -100,39 +97,22 @@
               if (cat.name !== catName) return;
               cat.items.forEach(function (it) { if (it.label === label) val = it.value; });
             });
-            return esc(val);
+            return esc(window.Chakra3D.cleanValue(val));
           }));
         });
       });
 
       html += '</tbody></table></div>';
-      root.innerHTML = html + verdictHTML(chosen);
+      root.innerHTML = html;
       window.Chakra3D.initReveals();
     }).catch(function (err) {
-      root.innerHTML = '<div class="empty-state">Could not load the car list.</div>';
+      root.innerHTML = '<div class="empty-state">—</div>';
       console.error('Chakra3D compare failed', err);
     });
 
     function row(label, cells) {
       return '<tr><th class="row-label">' + esc(label) + '</th>' +
         cells.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
-    }
-
-    function verdictHTML(chosen) {
-      var priced = chosen.filter(function (c) { return c.priceExShowroom && c.priceExShowroom.minLakh != null; });
-      if (priced.length < 2) return '';
-      var cheapest = priced.slice().sort(function (a, b) { return a.priceExShowroom.minLakh - b.priceExShowroom.minLakh; })[0];
-      var priciest = priced.slice().sort(function (a, b) { return b.priceExShowroom.minLakh - a.priceExShowroom.minLakh; })[0];
-      var mostPowerful = chosen.filter(function (c) { return c.engine; })
-        .slice().sort(function (a, b) { return b.engine.powerBhp - a.engine.powerBhp; })[0];
-      var text = 'Hence the <b>' + esc(cheapest.name) + '</b> is the cheapest here, starting at ' +
-        esc(window.Chakra3D.formatLakh(cheapest.priceExShowroom.minLakh)) + ' ex-showroom, while the <b>' +
-        esc(priciest.name) + '</b> is the most expensive at ' +
-        esc(window.Chakra3D.formatLakh(priciest.priceExShowroom.minLakh)) + '.';
-      if (mostPowerful) {
-        text += ' The <b>' + esc(mostPowerful.name) + '</b> is the most powerful, with ' + mostPowerful.engine.powerBhp + ' bhp.';
-      }
-      return '<div class="verdict">' + text + '</div>';
     }
   }
 

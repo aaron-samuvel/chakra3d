@@ -73,6 +73,17 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /* Spec values sometimes carry research-source parentheticals
+     ("… (CarWale test, …)", "… (carandbike; CarWale does not list …)").
+     Those are internal notes, never UI copy: strip them at render time.
+     The data file itself is untouched. */
+  function cleanValue(v) {
+    return String(v == null ? '' : v)
+      .replace(/\s*\([^)]*(?:carwale|carandbike)[^)]*\)/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
   /* ---------- compare list (localStorage) ---------- */
   function getCompare() {
     try { return JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]'); } catch (e) { return []; }
@@ -126,32 +137,24 @@
 
   /* ---------- homepage ---------- */
   function carCardHTML(car) {
-    var badges = '';
-    badges += '<span class="badge ' + (car.segment === 'Indian' ? 'indian' : 'supercar') + '">' + esc(car.segment) + '</span>';
-    if (car.discontinued) badges += '<span class="badge discontinued">Discontinued</span>';
-    if (car.packStatus === 'coming-soon') badges += '<span class="badge coming">360° pack coming soon</span>';
-
-    var specBits = [];
-    if (car.engine) specBits.push('<span><b>' + esc(car.engine.powerBhp) + ' bhp</b></span>');
-    if (car.engine) specBits.push('<span>' + esc(car.engine.fuel) + '</span>');
-    if (car.mileageKmpl) specBits.push('<span><b>' + esc(car.mileageKmpl) + '</b> kmpl</span>');
-    if (car.seating) specBits.push('<span><b>' + car.seating + '</b> seats</span>');
+    // Name + price + one short spec line. Nothing else.
+    var spec = '';
+    if (car.engine && car.engine.powerBhp) spec = car.engine.powerBhp + ' bhp';
+    if (car.seating) spec += (spec ? ' · ' : '') + car.seating + ' seats';
 
     var compared = isCompared(car.slug);
     return '' +
       '<article class="car-card" data-slug="' + esc(car.slug) + '" data-segment="' + esc(car.segment) + '" data-body="' + esc(car.bodyType) + '" data-fuel="' + esc(car.engine ? car.engine.fuel : '') + '" data-name="' + esc(car.name.toLowerCase()) + '">' +
-        '<a class="poster" href="car.html?slug=' + esc(car.slug) + '" aria-label="' + esc(car.name) + ' — view 360°">' +
-          '<img src="assets/posters/' + esc(car.slug) + '.svg" alt="' + esc(car.name) + ' poster — 360° pack coming soon" loading="lazy">' +
-          '<span class="badge" style="position:absolute;top:12px;left:12px">' + badges + '</span>' +
+        '<a class="poster" href="car.html?slug=' + esc(car.slug) + '" aria-label="' + esc(car.name) + '">' +
+          '<img src="assets/posters/' + esc(car.slug) + '.svg" alt="' + esc(car.name) + '" loading="lazy">' +
         '</a>' +
         '<div class="body">' +
           '<h3><a href="car.html?slug=' + esc(car.slug) + '">' + esc(car.name) + '</a></h3>' +
-          '<p class="tagline">' + esc(car.tagline) + '</p>' +
-          '<div class="price">' + esc(formatPriceRange(car)) + ' <small>ex-showroom' + (car.lastRecorded ? ' · last recorded' : '') + '</small></div>' +
-          '<div class="spec-strip">' + specBits.join('') + '</div>' +
+          '<div class="price">' + esc(formatPriceRange(car)) + '</div>' +
+          (spec ? '<div class="spec-line">' + esc(spec) + '</div>' : '') +
           '<div class="card-actions">' +
-            '<a class="btn btn-primary btn-sm" href="car.html?slug=' + esc(car.slug) + '">Spin 360°</a>' +
-            '<button class="btn btn-sm compare-btn" data-compare="' + esc(car.slug) + '" type="button">' + (compared ? '✓ Comparing' : '+ Compare') + '</button>' +
+            '<a class="btn btn-primary btn-sm" href="car.html?slug=' + esc(car.slug) + '">360°</a>' +
+            '<button class="btn btn-sm compare-btn" data-compare="' + esc(car.slug) + '" type="button">' + (compared ? '✓ Compare' : '+ Compare') + '</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -174,7 +177,7 @@
         window.ChakraMotion.staggerCards(grid);
       });
     }).catch(function (err) {
-      grid.innerHTML = '<div class="empty-state">Could not load the car list. Check that the backend is running (<code>/api/cars</code>) or that <code>data/cars.json</code> is reachable.</div>';
+      grid.innerHTML = '<div class="empty-state">—</div>';
       console.error('Chakra3D: failed to load cars', err);
     });
 
@@ -183,10 +186,10 @@
         btn.addEventListener('click', function () {
           var res = toggleCompare(btn.getAttribute('data-compare'));
           if (res.full) {
-            alert('Compare holds up to ' + COMPARE_MAX + ' cars. Remove one first.');
+            alert('Max ' + COMPARE_MAX + ' cars.');
             return;
           }
-          btn.textContent = res.added ? '✓ Comparing' : '+ Compare';
+          btn.textContent = res.added ? '✓ Compare' : '+ Compare';
         });
       });
     }
@@ -242,6 +245,7 @@
     formatPriceRange: formatPriceRange,
     inr: inr,
     esc: esc,
+    cleanValue: cleanValue,
     getCompare: getCompare,
     setCompare: setCompare,
     toggleCompare: toggleCompare,

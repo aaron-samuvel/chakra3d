@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chakra3D — every car, every angle, one spin. 360° frame-pack car showcase: Indian cars and supercars you can drag around in your browser.">
-  <title>Chakra3D — Every car. Every angle. One spin.</title>
+  <meta name="description" content="Chakra3D — 360° cars. Drag to spin.">
+  <title>Chakra3D</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e0a63c' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e0a63c'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -26,7 +26,6 @@
       </a>
       <nav class="main-nav" aria-label="Main">
         <a href="index.html" class="active">Cars</a>
-        <a href="index.html#why-360">Why 360°</a>
         <a href="compare.html" class="compare-pill" id="compare-pill">Compare <span class="compare-count" data-compare-count>0</span></a>
       </nav>
     </div>
@@ -57,19 +56,10 @@
         </svg>
       </div>
       <div class="wrap">
-        <span class="hero-eyebrow">360° frame-pack showcase</span>
-        <h1>Every car. Every angle. <em>One spin.</em></h1>
-        <p class="lede">Six cars, photographed in 144 frames each — drag any of them around in your
-          browser. No app, no account. A light Three.js hero scene sets the mood; the viewer itself is plain frames.</p>
+        <h1>Every car. <em>One spin.</em></h1>
+        <p class="lede">Drag. Spin. 360°.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#cars">Browse the cars</a>
-          <a class="btn" href="compare.html">Compare up to 3 cars</a>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><b>6</b><span>launch cars</span></div>
-          <div class="hero-stat"><b>144</b><span>frames per spin</span></div>
-          <div class="hero-stat"><b>0</b><span>sign-ups or downloads</span></div>
-          <div class="hero-stat"><b>Three.js</b><span>hero, lazy-loaded</span></div>
+          <a class="btn btn-primary" href="#cars">Cars ↓</a>
         </div>
       </div>
     </section>
@@ -77,26 +67,20 @@
     <section class="section" id="cars">
       <div class="wrap">
         <div class="section-head">
-          <h2>The cars</h2>
-          <span class="count">3 Indian · 3 supercars · prices as of December 2026 (CarWale)</span>
+          <h2>Cars</h2>
         </div>
-        <p class="section-sub">Three Indian-market cars and three supercars to start. Each car page has the
-          360° viewer, specs in collapsible categories, variants, colours and an EMI calculator.</p>
 
         <div class="filters">
-          <span class="filter-label">Segment</span>
           <span data-filter-group="segment">
             <button class="chip active" type="button" data-value="All">All</button>
             <button class="chip" type="button" data-value="Indian">Indian</button>
             <button class="chip" type="button" data-value="Supercar">Supercar</button>
           </span>
-          <span class="filter-label">Body</span>
           <span data-filter-group="body">
             <button class="chip active" type="button" data-value="All">All</button>
             <button class="chip" type="button" data-value="SUV">SUV</button>
             <button class="chip" type="button" data-value="Supercar">Supercar</button>
           </span>
-          <span class="filter-label">Fuel</span>
           <span data-filter-group="fuel">
             <button class="chip active" type="button" data-value="All">All</button>
             <button class="chip" type="button" data-value="Petrol">Petrol</button>
@@ -104,39 +88,20 @@
           </span>
           <label class="search-box">
             <span aria-hidden="true">⌕</span>
-            <input id="car-search" type="search" placeholder="Search cars…" aria-label="Search cars">
+            <input id="car-search" type="search" placeholder="Search" aria-label="Search cars">
           </label>
         </div>
 
         <div class="car-grid" id="car-grid"></div>
-        <div class="empty-state" id="grid-empty" hidden>No cars match those filters.</div>
-      </div>
-    </section>
-
-    <section class="section" id="why-360" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head"><h2>Why 360°</h2></div>
-        <p class="section-sub">A photo shows you one angle. A 360° pack shows you the car — every line,
-          every panel, at your pace.</p>
-        <div class="why-grid">
-          <div class="why-card" data-motion-reveal><span class="why-num">01</span><h3>Drag to spin</h3>
-            <p>144 frames, one full turn. Drag with your mouse or finger, use the arrow keys, or let it auto-spin.</p></div>
-          <div class="why-card" data-motion-reveal><span class="why-num">02</span><h3>Hotspots that teach</h3>
-            <p>Numbered dots on the car open detail sheets — headlights, wheels, aero, roof — exactly where they sit.</p></div>
-          <div class="why-card" data-motion-reveal><span class="why-num">03</span><h3>Price next to the picture</h3>
-            <p>Ex-showroom and on-road prices beside the imagery, with an EMI calculator on every car page.</p></div>
-          <div class="why-card" data-motion-reveal><span class="why-num">04</span><h3>Light and fast</h3>
-            <p>Poster first, pack on demand. A light, lazy-loaded Three.js hero; no video hero, no account — the site loads fast on any connection.</p></div>
-        </div>
+        <div class="empty-state" id="grid-empty" hidden>No cars.</div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>Chakra3D — every car, every angle, one spin.</span>
-      <span>Prices: CarWale snapshots, December 2026. Imagery: our own 144-frame renders — never copied photos.</span>
-      <span><a href="compare.html">Compare</a> · <a href="index.html">All cars</a></span>
+      <span>Chakra3D</span>
+      <span><a href="compare.html">Compare</a> · <a href="index.html">Cars</a></span>
     </div>
   </footer>
 

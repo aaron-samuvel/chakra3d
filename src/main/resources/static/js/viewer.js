@@ -50,12 +50,12 @@
         if (!b) return;
         b.disabled = !ready;
         if (ready) b.removeAttribute('title');
-        else b.title = 'Available once the 360° pack is ready';
+        else b.title = 'No pack yet';
       });
       if (scrub) {
         scrub.disabled = !ready;
         if (ready) scrub.removeAttribute('title');
-        else scrub.title = 'Available once the 360° pack is ready';
+        else scrub.title = 'No pack yet';
       }
     }
     setPackControls(false);
@@ -68,6 +68,10 @@
     var packAttempted = false;
     var spinning = false;
     var spinTimer = null;
+    var spinPos = 1; // fractional frame position while auto-spinning
+    var spinLast = 0; // last rAF timestamp (ms) for elapsed-time advance
+    var dragRaf = null; // pending rAF id for drag application
+    var dragPending = null; // latest fractional drag target frame
     var zoom = 1;
     var drag = null; // {x, startFrame}
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,7 +113,7 @@
       if (!loadingEl || packReady) return;
       var pct = Math.round((loaded / FRAME_COUNT) * 100);
       if (loadingBar) loadingBar.style.width = pct + '%';
-      if (loadingText) loadingText.textContent = 'Loading 360° pack… ' + pct + '%';
+      if (loadingText) loadingText.textContent = pct + '%';
       if (loaded >= FRAME_COUNT || (loaded >= 24 && frames[current] && frames[current].complete)) {
         finishLoading();
       }
@@ -303,28 +307,44 @@
       previewDots = [];
     }
 
-    /* ---------- auto-spin ---------- */
+    /* ---------- auto-spin ----------
+       Driven by requestAnimationFrame with a fractional frame position
+       advanced from elapsed time (constant angular speed, one revolution
+       in ~13 s). Every display refresh renders the nearest frame, so on
+       120 Hz screens the frame flips land on the exact refresh with no
+       timer-quantisation jank. Hotspots are positioned by setFrame from
+       the displayed (rounded) frame, so dots stay glued to the image. */
+    var SPIN_SECONDS_PER_REV = 13;
     function startSpin() {
       if (spinning || reducedMotion || !packReady) return;
       spinning = true;
-      var last = performance.now();
+      spinPos = current;
+      spinLast = performance.now();
+      var framesPerMs = FRAME_COUNT / (SPIN_SECONDS_PER_REV * 1000);
       var tick = function (now) {
         if (!spinning) return;
-        if (now - last >= 90) { // ~11 fps spin
-          setFrame(current + 1);
-          last = now;
+        var dt = now - spinLast;
+        spinLast = now;
+        if (dt > 100) dt = 100; // tab was hidden / long stall: don't jump
+        spinPos += dt * framesPerMs;
+        if (spinPos > FRAME_COUNT + 0.5) spinPos -= FRAME_COUNT;
+        var nearest = Math.round(spinPos);
+        if (nearest !== current) {
+          setFrame(nearest);
+          preloadAround(current, 12);
         }
         spinTimer = requestAnimationFrame(tick);
       };
       spinTimer = requestAnimationFrame(tick);
       var spinBtn = root.querySelector('[data-spin-toggle]');
-      if (spinBtn) { spinBtn.classList.add('active'); spinBtn.textContent = '❚❚ Pause spin'; }
+      if (spinBtn) { spinBtn.classList.add('active'); spinBtn.textContent = '❚❚ Pause'; }
     }
     function stopSpin() {
       spinning = false;
       if (spinTimer) cancelAnimationFrame(spinTimer);
+      spinTimer = null;
       var spinBtn = root.querySelector('[data-spin-toggle]');
-      if (spinBtn) { spinBtn.classList.remove('active'); spinBtn.textContent = '▶ Auto-spin'; }
+      if (spinBtn) { spinBtn.classList.remove('active'); spinBtn.textContent = '▶ Spin'; }
     }
     function stopSpinOnInteraction() {
       if (spinning) stopSpin();
@@ -375,7 +395,7 @@
           if (loadingEl) loadingEl.hidden = true;
           if (comingEl) comingEl.hidden = false;
           buildPreviewHotspots();
-          if (frameLabel) frameLabel.textContent = 'Pack coming soon';
+          if (frameLabel) frameLabel.textContent = '360° soon';
           if (hintEl) hintEl.style.display = 'none';
         });
     }
@@ -403,11 +423,20 @@
     });
     stage.addEventListener('pointermove', function (e) {
       if (drag) {
-        var dx = e.clientX - drag.x;
-        var step = Math.floor(dx / 6); // 6 px per frame
-        if (step !== 0) {
-          setFrame(drag.frame + step);
-          preloadAround(current, 12);
+        // rAF-throttled scrubbing: record the latest fractional target and
+        // apply the nearest frame once per display refresh, however many
+        // pointermove events arrive in between.
+        dragPending = drag.frame + (e.clientX - drag.x) / 6; // 6 px per frame
+        if (!dragRaf) {
+          dragRaf = requestAnimationFrame(function () {
+            dragRaf = null;
+            if (dragPending == null) return;
+            var nearest = Math.round(dragPending);
+            if (nearest !== current) {
+              setFrame(nearest);
+              preloadAround(current, 12);
+            }
+          });
         }
         return;
       }
@@ -422,7 +451,17 @@
     stage.addEventListener('pointerleave', function () {
       stage.style.transform = '';
     });
-    function endDrag() { drag = null; stage.classList.remove('dragging'); }
+    function endDrag() {
+      // Land exactly on the final drag position, then stop.
+      if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = null; }
+      if (drag && dragPending != null) {
+        var nearest = Math.round(dragPending);
+        if (nearest !== current) setFrame(nearest);
+      }
+      drag = null;
+      dragPending = null;
+      stage.classList.remove('dragging');
+    }
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
 
@@ -458,10 +497,10 @@
     var shareBtn = root.querySelector('[data-share-frame]');
     if (shareBtn) shareBtn.addEventListener('click', function () {
       var url = location.origin + location.pathname + '?slug=' + slug + '&frame=' + current;
-      var done = function () { shareBtn.textContent = '✓ Link copied'; setTimeout(function () { shareBtn.textContent = 'Share this angle'; }, 2000); };
+      var done = function () { shareBtn.textContent = '✓ Copied'; setTimeout(function () { shareBtn.textContent = 'Share'; }, 2000); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
-      } else { prompt('Copy this link:', url); }
+        navigator.clipboard.writeText(url).then(done, function () { prompt('Link:', url); });
+      } else { prompt('Link:', url); }
     });
 
     /* Sound toggle: works with or without a pack (preview dots play sounds
@@ -469,7 +508,7 @@
     var soundBtn = root.querySelector('[data-sound-toggle]');
     function applySoundState() {
       if (!soundBtn) return;
-      soundBtn.textContent = soundMuted ? '🔇 Muted' : '🔊 Sound';
+      soundBtn.textContent = soundMuted ? '🔇' : '🔊';
       soundBtn.classList.toggle('muted', soundMuted);
       soundBtn.setAttribute('aria-pressed', String(!soundMuted));
     }
@@ -571,7 +610,9 @@
       startSpin: startSpin,
       stopSpin: stopSpin,
       initScrollScrub: initScrollScrub,
-      isReady: function () { return packReady; }
+      isReady: function () { return packReady; },
+      isSpinning: function () { return spinning; },
+      currentFrame: function () { return current; }
     };
   }
 

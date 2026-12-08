@@ -77,8 +77,8 @@
       var total = principal + s.totalInterest;
 
       outDown.textContent = inr(down);
-      outTenure.textContent = tenureYears + (tenureYears === 1 ? ' year' : ' years');
-      outRate.textContent = rate.toFixed(1) + '% p.a.';
+      outTenure.textContent = tenureYears + ' yr';
+      outRate.textContent = rate.toFixed(1) + '%';
       outEmi.textContent = inr(monthly);
       outLoan.textContent = inr(principal);
       outInterest.textContent = inr(s.totalInterest);
@@ -88,7 +88,7 @@
       if (barI) barI.style.width = (100 - pPct) + '%';
       if (tableBody) {
         tableBody.innerHTML = s.rows.map(function (row) {
-          return '<tr><td>Year ' + row.year + '</td><td>' + inr(row.principal) + '</td><td>' + inr(row.interest) + '</td><td>' + inr(row.balance) + '</td></tr>';
+          return '<tr><td>' + row.year + '</td><td>' + inr(row.principal) + '</td><td>' + inr(row.interest) + '</td><td>' + inr(row.balance) + '</td></tr>';
         }).join('');
       }
     }
