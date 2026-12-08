@@ -1,5 +1,7 @@
 # Chakra3D — every car, every angle, one spin
 
+[Try the Lamborghini Revuelto 360° demo](https://chakra3d.onrender.com/car.html?slug=lamborghini-revuelto)
+
 > **Chakra** means wheel. Chakra3D is a 360° car showroom that runs entirely
 > in the browser: pick a car, drag it around, and see every angle — no app,
 > no account, no downloads. Each car is photographed as 144 frames (one full
@@ -21,10 +23,9 @@ touching any code.
 **Launch lineup:** 3 Indian cars + 3 supercars — Mahindra Thar, Tata Nexon,
 Toyota Fortuner, Lamborghini Revuelto, Porsche 911 (992) and Ford Mustang.
 
-**Status (5 Dec 2026): the site is complete and runnable. No frame packs
-exist yet** (no 3D models have been downloaded), so every car page shows a
-clean "360° pack coming soon" state with a generated SVG poster. Add a pack
-and the viewer lights up — no code changes needed.
+The Lamborghini Revuelto has a live 144-frame pack. Cars without a pack show
+a "360° pack coming soon" state with a generated poster. The Spring Boot pack
+status endpoint tells the viewer when a pack is ready.
 
 ## Launch lineup
 
@@ -33,7 +34,7 @@ and the viewer lights up — no code changes needed.
 | Indian | Mahindra Thar (Thar OG) | ₹10.32 – 18.99 Lakh | coming soon |
 | Indian | Tata Nexon | ₹8.00 – 15.60 Lakh* | coming soon |
 | Indian | Toyota Fortuner | ₹35.11 – 50.97 Lakh | coming soon |
-| Supercar | Lamborghini Revuelto | ₹8.70 Cr (avg) | coming soon |
+| Supercar | Lamborghini Revuelto | ₹8.70 Cr (avg) | 144 frames available |
 | Supercar | Porsche 911 Carrera 4 GTS (992) | ₹3.34 Cr | coming soon |
 | Supercar | Ford Mustang GT Fastback | ₹74.61 Lakh (last recorded) | coming soon |
 
