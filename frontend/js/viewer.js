@@ -26,6 +26,20 @@
     var posterEl = root.querySelector('[data-viewer-poster]');
     var posterWrap = root.querySelector('[data-viewer-poster-wrap]');
     var frameImg = root.querySelector('[data-viewer-frame]');
+    /* Crossfade layer: a second frame image stacked on the first. During
+       auto-spin (and drag) it shows the NEXT frame at opacity = fractional
+       part of the position, so 144 stills read as continuous motion at any
+       refresh rate instead of ~24 visible steps/s. Created here so the
+       markup stays untouched; exact frames hide it again. */
+    var fadeImg = null;
+    if (frameImg) {
+      fadeImg = frameImg.cloneNode(false);
+      fadeImg.removeAttribute('data-viewer-frame');
+      fadeImg.setAttribute('aria-hidden', 'true');
+      fadeImg.style.opacity = '0';
+      fadeImg.hidden = true;
+      frameImg.parentNode.insertBefore(fadeImg, frameImg.nextSibling);
+    }
     var loadingEl = root.querySelector('[data-viewer-loading]');
     var loadingText = root.querySelector('[data-viewer-loading-text]');
     var loadingBar = root.querySelector('[data-viewer-loading-bar]');
@@ -79,17 +93,63 @@
 
     /* ---------- helpers ---------- */
     function frameUrl(i) { return API_BASE + '/packs/' + slug + '/rotate/' + pad(i) + '.webp'; }
-    function setFrame(i, opts) {
-      current = ((i - 1) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT + 1;
-      var img = frames[current];
-      if (img && img.complete && img.naturalWidth) {
-        frameImg.src = img.src;
-        frameImg.hidden = false;
-        if (posterEl) posterEl.style.opacity = '0';
-      }
+    function wrapFrame(i) { return ((i - 1) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT + 1; }
+    function frameReady(i) {
+      var img = frames[i];
+      return !!(img && img.complete && img.naturalWidth);
+    }
+    function syncFrameUI() {
       if (frameLabel) frameLabel.textContent = 'Frame ' + pad(current) + ' / ' + FRAME_COUNT;
       if (scrub && scrub.value !== String(current)) scrub.value = String(current);
       positionHotspots();
+    }
+    /* Exact frame, no blend — keyboard, scrub, scroll, drag landing, pause. */
+    function setFrame(i, opts) {
+      current = wrapFrame(i);
+      if (frameReady(current)) {
+        frameImg.src = frames[current].src;
+        frameImg.dataset.blendFrame = String(current);
+        frameImg.hidden = false;
+        if (posterEl) posterEl.style.opacity = '0';
+      }
+      if (fadeImg) { fadeImg.style.opacity = '0'; fadeImg.hidden = true; }
+      syncFrameUI();
+    }
+    /* Blended frame for continuous motion: base = floor frame, crossfade
+       layer = next frame at opacity = fractional part. `current` (and so
+       the hotspot dots, scrub and download) tracks the NEAREST frame, so
+       dots stay glued to the angle on screen. Falls back to the exact
+       nearest frame until both neighbours are decoded. */
+    function renderBlend(pos) {
+      var p = pos;
+      while (p >= FRAME_COUNT + 1) p -= FRAME_COUNT;
+      while (p < 1) p += FRAME_COUNT;
+      var floor = Math.floor(p);
+      var frac = p - floor;
+      var next = wrapFrame(floor + 1);
+      var nearest = wrapFrame(Math.round(p));
+      if (fadeImg && frameReady(floor) && frameReady(next)) {
+        if (frameImg.dataset.blendFrame !== String(floor)) {
+          frameImg.src = frames[floor].src;
+          frameImg.dataset.blendFrame = String(floor);
+        }
+        if (fadeImg.dataset.blendFrame !== String(next)) {
+          fadeImg.src = frames[next].src;
+          fadeImg.dataset.blendFrame = String(next);
+        }
+        frameImg.hidden = false;
+        fadeImg.hidden = false;
+        fadeImg.style.opacity = frac.toFixed(3);
+        if (posterEl) posterEl.style.opacity = '0';
+      } else if (nearest !== current || (fadeImg && !fadeImg.hidden)) {
+        setFrame(nearest);
+        return;
+      }
+      if (nearest !== current) {
+        current = nearest;
+        syncFrameUI();
+        preloadAround(current, 12);
+      }
     }
     function preloadAround(center, radius) {
       for (var d = 0; d <= radius; d++) {
@@ -310,11 +370,11 @@
     /* ---------- auto-spin ----------
        Driven by requestAnimationFrame with a fractional frame position
        advanced from elapsed time (constant angular speed, one revolution
-       in ~13 s). Every display refresh renders the nearest frame, so on
-       120 Hz screens the frame flips land on the exact refresh with no
-       timer-quantisation jank. Hotspots are positioned by setFrame from
-       the displayed (rounded) frame, so dots stay glued to the image. */
-    var SPIN_SECONDS_PER_REV = 13;
+       in ~6 s ≈ 24 frames/s). No fps cap: every display refresh renders
+       the crossfade for the exact fractional position, so motion is
+       continuous at 60/120/144/240 Hz. Hotspots track the nearest frame,
+       so dots stay glued to the image. */
+    var SPIN_SECONDS_PER_REV = 6;
     function startSpin() {
       if (spinning || reducedMotion || !packReady) return;
       spinning = true;
@@ -327,12 +387,8 @@
         spinLast = now;
         if (dt > 100) dt = 100; // tab was hidden / long stall: don't jump
         spinPos += dt * framesPerMs;
-        if (spinPos > FRAME_COUNT + 0.5) spinPos -= FRAME_COUNT;
-        var nearest = Math.round(spinPos);
-        if (nearest !== current) {
-          setFrame(nearest);
-          preloadAround(current, 12);
-        }
+        if (spinPos >= FRAME_COUNT + 1) spinPos -= FRAME_COUNT;
+        renderBlend(spinPos);
         spinTimer = requestAnimationFrame(tick);
       };
       spinTimer = requestAnimationFrame(tick);
@@ -340,9 +396,11 @@
       if (spinBtn) { spinBtn.classList.add('active'); spinBtn.textContent = '❚❚ Pause'; }
     }
     function stopSpin() {
+      var wasSpinning = spinning;
       spinning = false;
       if (spinTimer) cancelAnimationFrame(spinTimer);
       spinTimer = null;
+      if (wasSpinning && packReady) setFrame(current); // land exact, no frozen blend
       var spinBtn = root.querySelector('[data-spin-toggle]');
       if (spinBtn) { spinBtn.classList.remove('active'); spinBtn.textContent = '▶ Spin'; }
     }
@@ -424,18 +482,14 @@
     stage.addEventListener('pointermove', function (e) {
       if (drag) {
         // rAF-throttled scrubbing: record the latest fractional target and
-        // apply the nearest frame once per display refresh, however many
-        // pointermove events arrive in between.
+        // render its crossfade once per display refresh, however many
+        // pointermove events arrive in between. Release lands exact.
         dragPending = drag.frame + (e.clientX - drag.x) / 6; // 6 px per frame
         if (!dragRaf) {
           dragRaf = requestAnimationFrame(function () {
             dragRaf = null;
             if (dragPending == null) return;
-            var nearest = Math.round(dragPending);
-            if (nearest !== current) {
-              setFrame(nearest);
-              preloadAround(current, 12);
-            }
+            renderBlend(dragPending);
           });
         }
         return;
@@ -455,8 +509,7 @@
       // Land exactly on the final drag position, then stop.
       if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = null; }
       if (drag && dragPending != null) {
-        var nearest = Math.round(dragPending);
-        if (nearest !== current) setFrame(nearest);
+        setFrame(Math.round(dragPending)); // exact landing, blend cleared
       }
       drag = null;
       dragPending = null;
@@ -480,6 +533,7 @@
     var zoomOut = root.querySelector('[data-zoom-out]');
     function applyZoom() {
       frameImg.style.transform = 'scale(' + zoom + ')';
+      if (fadeImg) fadeImg.style.transform = 'scale(' + zoom + ')';
       if (posterEl) posterEl.style.transform = 'scale(' + zoom + ')';
       if (zoomLabel) zoomLabel.textContent = zoom.toFixed(1) + '×';
     }
