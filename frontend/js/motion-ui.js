@@ -8,7 +8,7 @@
    (offline, blocked CDN, old browser), the site is fully usable with zero
    errors and the CSS reveal system covers scroll reveals.
    Division of labour: Motion owns page-enter transitions, staggered
-   car-card entrances, tab transitions, hotspot-sheet transitions, viewer
+   car-card entrances, tab transitions, viewer
    entrances, button micro-interactions and scroll reveals. GSAP +
    ScrollTrigger stay for the scroll-driven chapters (scroll-to-rotate).
    The Three.js ring wipe keeps owning page-EXIT transitions.
@@ -147,23 +147,6 @@
     } catch (e) {}
   }
 
-  /* ---------- hotspot sheet open/close ---------- */
-  function sheet(el, show) {
-    if (!ready || reducedMotion || !el) return false;
-    try {
-      if (show) {
-        el.hidden = false;
-        Motion().animate(el, { opacity: [0, 1], scale: [0.94, 1], y: [8, 0] }, { duration: 0.25, ease: 'easeOut' });
-      } else {
-        var anim = Motion().animate(el, { opacity: [1, 0] }, { duration: 0.15, ease: 'easeOut' });
-        if (anim && anim.finished) {
-          anim.finished.then(function () { el.hidden = true; }).catch(function () { el.hidden = true; });
-        } else { el.hidden = true; }
-      }
-      return true;
-    } catch (e) { return false; }
-  }
-
   /* ---------- viewer entrance ---------- */
   function viewerIn(el) {
     if (!ready || reducedMotion || !el || !freshEnough()) return;
@@ -239,7 +222,6 @@
     pageEnter: pageEnter,
     staggerCards: staggerCards,
     tabPanel: tabPanel,
-    sheet: sheet,
     viewerIn: viewerIn,
     press: press,
     initScrollReveals: initScrollReveals

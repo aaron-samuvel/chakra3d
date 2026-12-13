@@ -2,8 +2,7 @@
    Chakra3D — 360° frame-pack viewer (custom vanilla JS, no libraries)
    Pack layout: /packs/{slug}/manifest.json, /packs/{slug}/poster.webp,
    /packs/{slug}/rotate/0001.webp … 0144.webp
-   Manifest shape: { slug, name, frames: 144, background, hotspots: [
-     { id, title, text, points: [[x, y], …144…] } ] }
+   Manifest shape: { slug, name, frames: 144, background }
    Behaviour (model-viewer / CarDekho grammar):
    - Poster first; the pack loads only on demand (click / scroll into view).
    - Drag to scrub, auto-spin that stops on interaction, keyboard: ←/→ step,
@@ -46,9 +45,6 @@
     var frameLabel = root.querySelector('[data-viewer-frame-label]');
     var hintEl = root.querySelector('[data-viewer-hint]');
     var comingEl = root.querySelector('[data-viewer-coming]');
-    var sheetEl = root.querySelector('[data-hotspot-sheet]');
-    var sheetTitle = root.querySelector('[data-sheet-title]');
-    var sheetText = root.querySelector('[data-sheet-text]');
     var scrub = root.querySelector('[data-viewer-scrub]');
     var zoomLabel = root.querySelector('[data-zoom-label]');
     var spinBtnEl = root.querySelector('[data-spin-toggle]');
@@ -99,7 +95,6 @@
     var explodeAnim = null; // rAF id while playing forward/reverse
     var wasSpinning = false; // auto-spin state to restore after Assemble
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var previewDots = [];
 
     /* ---------- helpers ---------- */
     function frameUrl(i) { return API_BASE + '/packs/' + slug + '/rotate/' + pad(i) + '.webp'; }
@@ -111,7 +106,6 @@
     function syncFrameUI() {
       if (frameLabel) frameLabel.textContent = 'Frame ' + pad(current) + ' / ' + FRAME_COUNT;
       if (scrub && scrub.value !== String(current)) scrub.value = String(current);
-      positionHotspots();
     }
     /* Exact frame, no blend — keyboard, scrub, scroll, drag landing, pause. */
     function setFrame(i, opts) {
@@ -127,8 +121,8 @@
     }
     /* Blended frame for continuous motion: base = floor frame, crossfade
        layer = next frame at opacity = fractional part. `current` (and so
-       the hotspot dots, scrub and download) tracks the NEAREST frame, so
-       dots stay glued to the angle on screen. Falls back to the exact
+       the scrub and download) tracks the NEAREST frame, so the UI stays
+       glued to the angle on screen. Falls back to the exact
        nearest frame until both neighbours are decoded. */
     function renderBlend(pos) {
       var p = pos;
@@ -192,7 +186,6 @@
       packReady = true;
       setPackControls(true);
       if (loadingEl) loadingEl.hidden = true;
-      removePreviewHotspots();
       stopPosterDrift();
       setFrame(current);
       preloadAround(current, FRAME_COUNT); // keep filling the cache in the background
@@ -207,184 +200,13 @@
       if (posterWrap) posterWrap.classList.remove('poster-drift');
     }
 
-    /* ---------- hotspot sounds (real recordings, one per part) ----------
-       Sounds are embedded as base64 in js/sounds-data.js (see SOUNDS.md
-       for sources/licences) — the GitHub snapshot push rejects binary
-       files, so no .mp3 ships in the repo. The module is dynamically
-       imported ONLY on the first hotspot click, so it is never fetched on
-       page load and the viewer stays fast; a click is a user gesture, so
-       there is no autoplay block. The needed sound is decoded per click
-       into a Blob URL and cached. Mapping is by hotspot id keyword, in
-       priority order, so it works for every car, the preview dots and
-       future packs. Parts with no natural sound get the subtle switch
-       click; nothing gets a silly forced sound. */
-    var SOUND_MAP = [
-      [['exhaust', 'powertrain', 'engine', 'launch'], 'engine-rev.mp3'],
-      [['horn'], 'horn.mp3'],
-      [['tailgate', 'door'], 'door-close.mp3'],
-      [['wheel'], 'tyre-roll.mp3'],
-      [['camera'], 'camera-shutter.mp3'],
-      [['seat'], 'seatbelt-click.mp3'],
-      [['intake'], 'intake-whoosh.mp3'],
-      [['audio', 'chime'], 'audio-chime.mp3'],
-      [['light', 'headlight', 'touchscreen', 'screen', 'chrono', 'awd', 'steering', 'lift', 'terrain', 'brake', 'glass', 'canopy'], 'switch-click.mp3']
-    ];
-    var SOUND_DEFAULT = 'switch-click.mp3';
-    var soundCache = {}; // file -> Audio (decoded once, reused)
-    var soundDataPromise = null; // promise for the one dynamic import
-    var currentSound = null;
-    var soundMuted = false;
-    try { soundMuted = localStorage.getItem('chakra3d-sound-muted') === '1'; } catch (e) { soundMuted = false; }
-    function soundFileFor(id) {
-      var s = String(id || '').toLowerCase();
-      for (var i = 0; i < SOUND_MAP.length; i++) {
-        var kws = SOUND_MAP[i][0];
-        for (var j = 0; j < kws.length; j++) {
-          if (s.indexOf(kws[j]) !== -1) return SOUND_MAP[i][1];
-        }
-      }
-      return SOUND_DEFAULT;
-    }
-    function loadSoundData() {
-      if (!soundDataPromise) {
-        var url = 'js/sounds-data.js';
-        try {
-          var s = document.querySelector('script[src*="viewer.js"]');
-          if (s && s.src) url = new URL('sounds-data.js', s.src).href;
-        } catch (e) { /* fall back to the relative path */ }
-        soundDataPromise = import(url);
-      }
-      return soundDataPromise;
-    }
-    function decodeSound(file, b64) {
-      var bin = atob(b64);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      var audio = new Audio();
-      audio.preload = 'auto';
-      audio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
-      audio.dataset.soundFile = file;
-      return audio;
-    }
-    function playHotspotSound(id) {
-      if (soundMuted) return;
-      var file = soundFileFor(id);
-      var cached = soundCache[file];
-      if (cached) {
-        try {
-          if (currentSound && currentSound !== cached) currentSound.pause();
-          currentSound = cached;
-          cached.currentTime = 0;
-          var p0 = cached.play();
-          if (p0 && p0.catch) p0.catch(function () { /* autoplay policy: stay silent */ });
-        } catch (e) { /* no audio support: stay silent */ }
-        return;
-      }
-      loadSoundData().then(function (mod) {
-        if (soundMuted) return; // muted while the module was loading
-        var b64 = mod.SOUND_DATA && mod.SOUND_DATA[file];
-        if (!b64) return;
-        var audio = decodeSound(file, b64);
-        soundCache[file] = audio;
-        try {
-          if (currentSound && currentSound !== audio) currentSound.pause();
-          currentSound = audio;
-          var p = audio.play();
-          if (p && p.catch) p.catch(function () { /* autoplay policy or load error: stay silent */ });
-        } catch (e) { /* no audio support: stay silent */ }
-      }).catch(function () { /* module failed to load: stay silent */ });
-    }
-
-    /* ---------- hotspots ---------- */
-    function openSheet() {
-      if (!sheetEl) return;
-      if (window.ChakraMotion && window.ChakraMotion.sheet(sheetEl, true)) return;
-      sheetEl.hidden = false;
-    }
-    function closeSheet() {
-      if (!sheetEl || sheetEl.hidden) return;
-      if (window.ChakraMotion && window.ChakraMotion.sheet(sheetEl, false)) return;
-      sheetEl.hidden = true;
-    }
-    function buildHotspots() {
-      if (!manifest || !manifest.hotspots) return;
-      manifest.hotspots.forEach(function (hs, idx) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hotspot';
-        btn.textContent = String(idx + 1);
-        btn.setAttribute('aria-label', hs.title);
-        btn.hidden = true;
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          stopSpinOnInteraction();
-          playHotspotSound(hs.id);
-          sheetTitle.textContent = hs.title;
-          sheetText.textContent = hs.text || '';
-          var tag = sheetEl.querySelector('[data-sheet-tag]');
-          if (tag) tag.hidden = true;
-          openSheet();
-        });
-        btn.dataset.hotspotId = hs.id;
-        stage.appendChild(btn);
-      });
-    }
-    function positionHotspots() {
-      if (!manifest || !manifest.hotspots) return;
-      stage.querySelectorAll('.hotspot').forEach(function (btn) {
-        if (explodeMode) { btn.hidden = true; return; }
-        var hs = null;
-        for (var i = 0; i < manifest.hotspots.length; i++) {
-          if (manifest.hotspots[i].id === btn.dataset.hotspotId) { hs = manifest.hotspots[i]; break; }
-        }
-        if (!hs || !hs.points || !hs.points[current - 1]) { btn.hidden = true; return; }
-        var pt = hs.points[current - 1];
-        if (pt == null) { btn.hidden = true; return; } // occluded on this frame
-        btn.style.left = (pt[0] * 100) + '%';
-        btn.style.top = (pt[1] * 100) + '%';
-        btn.hidden = false;
-      });
-    }
-    var closeBtn = root.querySelector('[data-sheet-close]');
-    if (closeBtn) closeBtn.addEventListener('click', closeSheet);
-
-    /* ---------- preview hotspots (coming-soon: feature callouts on the poster) ---------- */
-    function buildPreviewHotspots() {
-      if (!car || !car.hotspotPreview || !car.hotspotPreview.length) return;
-      car.hotspotPreview.forEach(function (ph, idx) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hotspot hotspot-preview';
-        btn.textContent = String(idx + 1);
-        btn.setAttribute('aria-label', ph.title + ' (preview)');
-        btn.style.left = (ph.x * 100) + '%';
-        btn.style.top = (ph.y * 100) + '%';
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          stopSpinOnInteraction();
-          playHotspotSound(ph.id);
-          sheetTitle.textContent = ph.title;
-          sheetText.textContent = ph.text || '';
-          var tag = sheetEl.querySelector('[data-sheet-tag]');
-          if (tag) tag.hidden = false;
-          openSheet();
-        });
-        stage.appendChild(btn);
-        previewDots.push(btn);
-      });
-    }
-    function removePreviewHotspots() {
-      previewDots.forEach(function (b) { b.remove(); });
-      previewDots = [];
-    }
-
     /* ---------- auto-spin ----------
        Driven by requestAnimationFrame with a fractional frame position
        advanced from elapsed time (constant angular speed, one revolution
        in ~6 s ≈ 24 frames/s). No fps cap: every display refresh renders
        the crossfade for the exact fractional position, so motion is
-       continuous at 60/120/144/240 Hz. Hotspots track the nearest frame,
-       so dots stay glued to the image. */
+       continuous at 60/120/144/240 Hz. The scrub tracks the nearest
+       frame, so it stays glued to the image. */
     var SPIN_SECONDS_PER_REV = 6;
     function startSpin() {
       if (spinning || reducedMotion || !packReady) return;
@@ -424,8 +246,8 @@
        Same crossfade grammar as the spin: fractional position, base frame
        + next frame at opacity = fraction. Drag and the scrub slider scrub
        it; the toolbar button plays forward (Explode) / reverse (Assemble).
-       Hotspot dots hide for the whole mode; leaving restores the exact
-       spin frame, hotspots and the previous auto-spin state. */
+       Leaving restores the exact spin frame and the previous auto-spin
+       state. */
     function explodeUrl(i) { return API_BASE + '/packs/' + slug + '/explode/' + pad(i) + '.webp'; }
     function loadExplodeFrame(i) {
       if (explodeFrames[i]) return explodeFrames[i];
@@ -503,14 +325,12 @@
       if (!explodeCount || explodeMode || !packReady) return;
       wasSpinning = spinning;
       stopSpin();
-      closeSheet();
       explodeMode = true;
       explodePos = 1;
       preloadExplode();
       if (explodeBtnEl) { explodeBtnEl.textContent = 'Assemble'; explodeBtnEl.classList.add('active'); }
       if (scrub) { scrub.max = String(explodeCount); scrub.value = '1'; scrub.setAttribute('aria-label', 'Explode scrubber'); }
       if (hintEl) { hintEl.textContent = 'Drag to scrub'; hintEl.style.display = ''; }
-      positionHotspots(); // hides every dot in explode mode
       if (instant) renderExplode(explodeCount);
       else animateExplode(explodeCount);
     }
@@ -521,7 +341,7 @@
         if (explodeBtnEl) { explodeBtnEl.textContent = 'Explode'; explodeBtnEl.classList.remove('active'); }
         if (scrub) { scrub.max = String(FRAME_COUNT); scrub.setAttribute('aria-label', 'Frame scrubber'); }
         if (hintEl) hintEl.textContent = 'Drag to spin';
-        setFrame(current); // exact spin frame back, hotspots repositioned
+        setFrame(current); // exact spin frame back
         if (wasSpinning && !reducedMotion) startSpin();
         wasSpinning = false;
       });
@@ -572,17 +392,14 @@
             explodeFrames = new Array(explodeCount + 1);
             if (explodeBtnEl) explodeBtnEl.hidden = false;
           }
-          buildHotspots();
           // Preload the first frames around frame 1, then fill the rest.
           for (var i = 1; i <= 24; i++) loadFrame(i);
           setTimeout(function () { if (!packReady) finishLoading(); }, 4000); // don't hang forever
         })
         .catch(function () {
-          // No pack yet — stay in the "coming soon" state, with preview
-          // hotspot callouts on the poster so the viewer still teaches.
+          // No pack yet — stay in the "coming soon" state.
           if (loadingEl) loadingEl.hidden = true;
           if (comingEl) comingEl.hidden = false;
-          buildPreviewHotspots();
           if (frameLabel) frameLabel.textContent = '360° soon';
           if (hintEl) hintEl.style.display = 'none';
         });
@@ -596,12 +413,11 @@
     // images (car-page.js) is the first layer; this is the second.
     stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
     stage.addEventListener('pointerdown', function (e) {
-      // Clicks on interactive elements inside the stage (hotspot dots,
-      // the detail sheet and its close button, the pack button) must reach
-      // those controls: starting a drag here calls setPointerCapture on
-      // the stage, which retargets the click to the stage — so the dot's
-      // click handler would never run and the sheet would never open.
-      if (e.target.closest && e.target.closest('.hotspot-sheet, button, a, input, select, textarea')) return;
+      // Clicks on interactive elements inside the stage (the pack
+      // button) must reach those controls: starting a drag here calls
+      // setPointerCapture on the stage, which retargets the click to the
+      // stage — so the control's click handler would never run.
+      if (e.target.closest && e.target.closest('button, a, input, select, textarea')) return;
       stopPosterDrift(); // once the user grabs it, the drift stops
       if (!packReady) return;
       if (explodeMode) {
@@ -701,36 +517,6 @@
         navigator.clipboard.writeText(url).then(done, function () { prompt('Link:', url); });
       } else { prompt('Link:', url); }
     });
-
-    /* Sound toggle: works with or without a pack (preview dots play sounds
-       too), and the choice is remembered in localStorage. */
-    var soundBtn = root.querySelector('[data-sound-toggle]');
-    function applySoundState() {
-      if (!soundBtn) return;
-      soundBtn.textContent = soundMuted ? '🔇' : '🔊';
-      soundBtn.classList.toggle('muted', soundMuted);
-      soundBtn.setAttribute('aria-pressed', String(!soundMuted));
-    }
-    if (soundBtn) {
-      applySoundState();
-      soundBtn.addEventListener('click', function () {
-        soundMuted = !soundMuted;
-        try { localStorage.setItem('chakra3d-sound-muted', soundMuted ? '1' : '0'); } catch (e) {}
-        if (soundMuted && currentSound) { try { currentSound.pause(); } catch (e) {} }
-        applySoundState();
-      });
-    }
-
-    /* Read-only debug handle for the hotspot sounds (used by automated
-       checks to confirm the right file is playing; it changes nothing
-       on the page). */
-    window.ChakraViewerSounds = {
-      muted: function () { return soundMuted; },
-      playing: function () {
-        if (!currentSound) return null;
-        return { file: (currentSound.dataset && currentSound.dataset.soundFile) || null, src: currentSound.currentSrc || currentSound.src, paused: currentSound.paused, readyState: currentSound.readyState, currentTime: currentSound.currentTime };
-      }
-    };
 
     if (scrub) scrub.addEventListener('input', function () {
       if (!packReady) return;

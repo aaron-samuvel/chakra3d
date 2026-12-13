@@ -151,10 +151,6 @@
             '<button class="btn btn-primary btn-sm" type="button" data-load-pack>Load</button>' +
           '</div>' +
           '<div class="viewer-hint" data-viewer-hint>Drag to spin</div>' +
-          '<div class="hotspot-sheet" data-hotspot-sheet hidden>' +
-            '<button class="close-sheet" type="button" data-sheet-close aria-label="Close">✕</button>' +
-            '<h4 data-sheet-title></h4><p data-sheet-text></p>' +
-          '</div>' +
         '</div>' +
         '<div class="viewer-toolbar">' +
           '<button class="tool-btn" type="button" data-spin-toggle>▶ Spin</button>' +
@@ -166,7 +162,6 @@
           '<span class="spacer"></span>' +
           '<button class="tool-btn" type="button" data-download-frame aria-label="Download frame">↓</button>' +
           '<button class="tool-btn" type="button" data-share-frame>Share</button>' +
-          '<button class="tool-btn" type="button" data-sound-toggle aria-label="Sound">🔊</button>' +
         '</div>' +
         '<div class="viewer-scrub">' +
           '<input type="range" min="1" max="144" value="1" step="1" data-viewer-scrub aria-label="Frame scrubber">' +
