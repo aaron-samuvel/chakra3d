@@ -157,6 +157,7 @@
         '</div>' +
         '<div class="viewer-toolbar">' +
           '<button class="tool-btn" type="button" data-spin-toggle>▶ Spin</button>' +
+          '<button class="tool-btn" type="button" data-explode-toggle hidden>Explode</button>' +
           '<button class="tool-btn" type="button" data-zoom-out aria-label="Zoom out">−</button>' +
           '<span class="zoom-label" data-zoom-label>1.0×</span>' +
           '<button class="tool-btn" type="button" data-zoom-in aria-label="Zoom in">+</button>' +

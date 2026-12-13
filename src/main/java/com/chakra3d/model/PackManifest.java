@@ -26,4 +26,16 @@ public class PackManifest {
     public List<Hotspot> hotspots;
     /** Optional credit for the 3D model author (CC-BY attribution). */
     public String modelCredit;
+    /** Optional exploded-view sequence (explode/0001.webp …), or null. */
+    public Explode explode;
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class Explode {
+        /** Explode frame count, e.g. 48. */
+        public int frames;
+        /** Folder inside the pack, e.g. "explode/". */
+        public String path;
+        /** Part groups that separate, in render order. */
+        public List<String> groups;
+    }
 }

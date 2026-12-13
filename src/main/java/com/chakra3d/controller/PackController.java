@@ -69,6 +69,7 @@ public class PackController {
             body.put("colour", m.colour);
             body.put("poster", resolve(slug, "poster.webp") != null);
             body.put("hotspots", m.hotspots == null ? 0 : m.hotspots.size());
+            body.put("explodeFrames", m.explode == null ? 0 : m.explode.frames);
         } catch (IOException e) {
             log.warn("Pack {} has an unreadable manifest: {}", slug, e.getMessage());
             body.put("ready", false);
@@ -101,9 +102,21 @@ public class PackController {
             @PathVariable String slug,
             @PathVariable String file,
             HttpServletRequest request) {
+        return frameFile(slug, "rotate", file);
+    }
+
+    @GetMapping("/packs/{slug}/explode/{file}")
+    public ResponseEntity<Resource> explodeFrame(
+            @PathVariable String slug,
+            @PathVariable String file,
+            HttpServletRequest request) {
+        return frameFile(slug, "explode", file);
+    }
+
+    private ResponseEntity<Resource> frameFile(String slug, String folder, String file) {
         // Reject anything that is not a frame filename (path traversal guard).
         if (!file.matches("\\d{4}\\.webp")) return ResponseEntity.notFound().build();
-        Resource r = resolve(slug, "rotate/" + file);
+        Resource r = resolve(slug, folder + "/" + file);
         if (r == null || !r.exists()) return ResponseEntity.notFound().build();
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("image/webp"))

@@ -52,6 +52,7 @@
     var scrub = root.querySelector('[data-viewer-scrub]');
     var zoomLabel = root.querySelector('[data-zoom-label]');
     var spinBtnEl = root.querySelector('[data-spin-toggle]');
+    var explodeBtnEl = root.querySelector('[data-explode-toggle]');
     var dlBtnEl = root.querySelector('[data-download-frame]');
 
     /* Pack-dependent controls (Auto-spin, Download frame, scrub) start
@@ -88,6 +89,15 @@
     var dragPending = null; // latest fractional drag target frame
     var zoom = 1;
     var drag = null; // {x, startFrame}
+    /* Exploded view (packs with manifest.explode only): a short hero-angle
+       sequence, frame 1 assembled → last frame fully exploded. The button
+       stays hidden until the manifest proves the pack has one. */
+    var explodeCount = 0;
+    var explodeFrames = [];
+    var explodeMode = false;
+    var explodePos = 1; // fractional position 1..explodeCount
+    var explodeAnim = null; // rAF id while playing forward/reverse
+    var wasSpinning = false; // auto-spin state to restore after Assemble
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var previewDots = [];
 
@@ -322,6 +332,7 @@
     function positionHotspots() {
       if (!manifest || !manifest.hotspots) return;
       stage.querySelectorAll('.hotspot').forEach(function (btn) {
+        if (explodeMode) { btn.hidden = true; return; }
         var hs = null;
         for (var i = 0; i < manifest.hotspots.length; i++) {
           if (manifest.hotspots[i].id === btn.dataset.hotspotId) { hs = manifest.hotspots[i]; break; }
@@ -409,6 +420,120 @@
       if (hintEl) hintEl.style.display = 'none';
     }
 
+    /* ---------- exploded view ----------
+       Same crossfade grammar as the spin: fractional position, base frame
+       + next frame at opacity = fraction. Drag and the scrub slider scrub
+       it; the toolbar button plays forward (Explode) / reverse (Assemble).
+       Hotspot dots hide for the whole mode; leaving restores the exact
+       spin frame, hotspots and the previous auto-spin state. */
+    function explodeUrl(i) { return API_BASE + '/packs/' + slug + '/explode/' + pad(i) + '.webp'; }
+    function loadExplodeFrame(i) {
+      if (explodeFrames[i]) return explodeFrames[i];
+      var img = new Image();
+      img.decoding = 'async';
+      img.src = explodeUrl(i);
+      explodeFrames[i] = img;
+      return img;
+    }
+    function preloadExplode() {
+      for (var i = 1; i <= explodeCount; i++) loadExplodeFrame(i);
+    }
+    function explodeReady(i) {
+      var img = explodeFrames[i];
+      return !!(img && img.complete && img.naturalWidth);
+    }
+    function syncExplodeUI() {
+      var nearest = Math.max(1, Math.min(explodeCount, Math.round(explodePos)));
+      if (frameLabel) frameLabel.textContent = 'Explode ' + pad(nearest) + ' / ' + explodeCount;
+      if (scrub && scrub.value !== String(nearest)) scrub.value = String(nearest);
+    }
+    function renderExplode(pos) {
+      explodePos = Math.max(1, Math.min(explodeCount, pos));
+      var floor = Math.min(explodeCount - 1, Math.floor(explodePos));
+      var frac = explodePos - floor;
+      if (explodePos >= explodeCount) { floor = explodeCount; frac = 0; }
+      var next = Math.min(explodeCount, floor + 1);
+      if (fadeImg && frac > 0 && explodeReady(floor) && explodeReady(next)) {
+        if (frameImg.dataset.blendFrame !== 'x' + floor) {
+          frameImg.src = explodeFrames[floor].src;
+          frameImg.dataset.blendFrame = 'x' + floor;
+        }
+        if (fadeImg.dataset.blendFrame !== 'x' + next) {
+          fadeImg.src = explodeFrames[next].src;
+          fadeImg.dataset.blendFrame = 'x' + next;
+        }
+        frameImg.hidden = false;
+        fadeImg.hidden = false;
+        fadeImg.style.opacity = frac.toFixed(3);
+        if (posterEl) posterEl.style.opacity = '0';
+      } else {
+        var nearest = Math.round(explodePos);
+        if (explodeReady(nearest)) {
+          if (frameImg.dataset.blendFrame !== 'x' + nearest) {
+            frameImg.src = explodeFrames[nearest].src;
+            frameImg.dataset.blendFrame = 'x' + nearest;
+          }
+          frameImg.hidden = false;
+          if (posterEl) posterEl.style.opacity = '0';
+        }
+        if (fadeImg) { fadeImg.style.opacity = '0'; fadeImg.hidden = true; }
+      }
+      syncExplodeUI();
+    }
+    function stopExplodeAnim() {
+      if (explodeAnim) cancelAnimationFrame(explodeAnim);
+      explodeAnim = null;
+    }
+    function animateExplode(target, done) {
+      stopExplodeAnim();
+      if (reducedMotion) { renderExplode(target); if (done) done(); return; }
+      var from = explodePos;
+      var start = performance.now();
+      var duration = Math.max(300, Math.abs(target - from) / explodeCount * 2600);
+      var tick = function (now) {
+        var t = Math.min(1, (now - start) / duration);
+        var ease = t * t * (3 - 2 * t); // smoothstep, matches the render ease
+        renderExplode(from + (target - from) * ease);
+        if (t < 1) { explodeAnim = requestAnimationFrame(tick); }
+        else { explodeAnim = null; renderExplode(target); if (done) done(); }
+      };
+      explodeAnim = requestAnimationFrame(tick);
+    }
+    function enterExplode(instant) {
+      if (!explodeCount || explodeMode || !packReady) return;
+      wasSpinning = spinning;
+      stopSpin();
+      closeSheet();
+      explodeMode = true;
+      explodePos = 1;
+      preloadExplode();
+      if (explodeBtnEl) { explodeBtnEl.textContent = 'Assemble'; explodeBtnEl.classList.add('active'); }
+      if (scrub) { scrub.max = String(explodeCount); scrub.value = '1'; scrub.setAttribute('aria-label', 'Explode scrubber'); }
+      if (hintEl) { hintEl.textContent = 'Drag to scrub'; hintEl.style.display = ''; }
+      positionHotspots(); // hides every dot in explode mode
+      if (instant) renderExplode(explodeCount);
+      else animateExplode(explodeCount);
+    }
+    function exitExplode() {
+      if (!explodeMode) return;
+      animateExplode(1, function () {
+        explodeMode = false;
+        if (explodeBtnEl) { explodeBtnEl.textContent = 'Explode'; explodeBtnEl.classList.remove('active'); }
+        if (scrub) { scrub.max = String(FRAME_COUNT); scrub.setAttribute('aria-label', 'Frame scrubber'); }
+        if (hintEl) hintEl.textContent = 'Drag to spin';
+        setFrame(current); // exact spin frame back, hotspots repositioned
+        if (wasSpinning && !reducedMotion) startSpin();
+        wasSpinning = false;
+      });
+    }
+    if (explodeBtnEl) {
+      explodeBtnEl.addEventListener('pointerenter', preloadExplode);
+      explodeBtnEl.addEventListener('focus', preloadExplode);
+      explodeBtnEl.addEventListener('click', function () {
+        if (explodeMode) exitExplode(); else enterExplode(false);
+      });
+    }
+
     /* ---------- pack loading ---------- */
     function loadPack() {
       if (packAttempted) return;
@@ -442,6 +567,11 @@
         .then(function (m) {
           manifest = m;
           if (m.frames && m.frames !== FRAME_COUNT) FRAME_COUNT = m.frames;
+          if (m.explode && m.explode.frames > 1) {
+            explodeCount = m.explode.frames;
+            explodeFrames = new Array(explodeCount + 1);
+            if (explodeBtnEl) explodeBtnEl.hidden = false;
+          }
           buildHotspots();
           // Preload the first frames around frame 1, then fill the rest.
           for (var i = 1; i <= 24; i++) loadFrame(i);
@@ -474,6 +604,13 @@
       if (e.target.closest && e.target.closest('.hotspot-sheet, button, a, input, select, textarea')) return;
       stopPosterDrift(); // once the user grabs it, the drift stops
       if (!packReady) return;
+      if (explodeMode) {
+        stopExplodeAnim();
+        drag = { x: e.clientX, frame: explodePos, explode: true };
+        stage.classList.add('dragging');
+        stage.setPointerCapture(e.pointerId);
+        return;
+      }
       stopSpinOnInteraction();
       drag = { x: e.clientX, frame: current };
       stage.classList.add('dragging');
@@ -489,7 +626,8 @@
           dragRaf = requestAnimationFrame(function () {
             dragRaf = null;
             if (dragPending == null) return;
-            renderBlend(dragPending);
+            if (drag && drag.explode) renderExplode(dragPending);
+            else renderBlend(dragPending);
           });
         }
         return;
@@ -509,7 +647,8 @@
       // Land exactly on the final drag position, then stop.
       if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = null; }
       if (drag && dragPending != null) {
-        setFrame(Math.round(dragPending)); // exact landing, blend cleared
+        if (drag.explode) renderExplode(Math.round(dragPending));
+        else setFrame(Math.round(dragPending)); // exact landing, blend cleared
       }
       drag = null;
       dragPending = null;
@@ -521,7 +660,7 @@
     /* ---------- toolbar ---------- */
     var spinBtn = root.querySelector('[data-spin-toggle]');
     if (spinBtn) spinBtn.addEventListener('click', function () {
-      if (!packReady) return;
+      if (!packReady || explodeMode) return;
       if (spinning) stopSpin(); else startSpin();
     });
     var fsBtn = root.querySelector('[data-fullscreen]');
@@ -544,8 +683,14 @@
     if (dlBtn) dlBtn.addEventListener('click', function () {
       if (!packReady) return;
       var a = document.createElement('a');
-      a.href = frameUrl(current);
-      a.download = slug + '-frame-' + pad(current) + '.webp';
+      if (explodeMode) {
+        var ef = Math.max(1, Math.min(explodeCount, Math.round(explodePos)));
+        a.href = explodeUrl(ef);
+        a.download = slug + '-explode-' + pad(ef) + '.webp';
+      } else {
+        a.href = frameUrl(current);
+        a.download = slug + '-frame-' + pad(current) + '.webp';
+      }
       document.body.appendChild(a); a.click(); a.remove();
     });
     var shareBtn = root.querySelector('[data-share-frame]');
@@ -589,6 +734,7 @@
 
     if (scrub) scrub.addEventListener('input', function () {
       if (!packReady) return;
+      if (explodeMode) { stopExplodeAnim(); renderExplode(parseInt(scrub.value, 10)); return; }
       stopSpinOnInteraction();
       setFrame(parseInt(scrub.value, 10));
       preloadAround(current, 12);
@@ -598,7 +744,15 @@
     root.setAttribute('tabindex', '0');
     root.addEventListener('keydown', function (e) {
       if (!packReady) return;
-      if (e.key === 'ArrowRight') { stopSpinOnInteraction(); setFrame(current + 1); e.preventDefault(); }
+      if (explodeMode && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End')) {
+        stopExplodeAnim();
+        if (e.key === 'ArrowRight') renderExplode(Math.round(explodePos) + 1);
+        else if (e.key === 'ArrowLeft') renderExplode(Math.round(explodePos) - 1);
+        else if (e.key === 'Home') renderExplode(1);
+        else renderExplode(explodeCount);
+        e.preventDefault();
+      }
+      else if (e.key === 'ArrowRight') { stopSpinOnInteraction(); setFrame(current + 1); e.preventDefault(); }
       else if (e.key === 'ArrowLeft') { stopSpinOnInteraction(); setFrame(current - 1); e.preventDefault(); }
       else if (e.key === 'Home') { stopSpinOnInteraction(); setFrame(1); e.preventDefault(); }
       else if (e.key === 'Escape' && document.fullscreenElement) { document.exitFullscreen(); }
@@ -632,6 +786,15 @@
         if (packReady) { setFrame(deepFrame); clearInterval(wait); }
       }, 300);
     }
+    // Deep-link to the exploded view: ?explode=1
+    if (params.get('explode')) {
+      loadPack();
+      var waitExplode = setInterval(function () {
+        if (packReady && explodeCount) { enterExplode(true); clearInterval(waitExplode); }
+        else if (packReady) { clearInterval(waitExplode); } // pack has no explode
+      }, 300);
+      setTimeout(function () { clearInterval(waitExplode); }, 30000);
+    }
 
     // The poster drifts gently (auto-rotate feel) until a pack loads or
     // the user grabs the viewer.
@@ -650,7 +813,7 @@
         end: 'bottom 30%',
         scrub: true,
         onUpdate: function (self) {
-          if (!packReady) return;
+          if (!packReady || explodeMode) return;
           stopSpin();
           setFrame(1 + Math.round(self.progress * (FRAME_COUNT - 1)));
         }
@@ -666,7 +829,10 @@
       initScrollScrub: initScrollScrub,
       isReady: function () { return packReady; },
       isSpinning: function () { return spinning; },
-      currentFrame: function () { return current; }
+      currentFrame: function () { return current; },
+      isExploded: function () { return explodeMode; },
+      explodeFrame: function () { return Math.round(explodePos); },
+      hasExplode: function () { return explodeCount > 0; }
     };
   }
 
