@@ -1417,6 +1417,120 @@
         }
       ],
       "year": 2018
+    },
+    {
+      "bodyType": "SUV",
+      "bootLitres": null,
+      "brand": "Brabus",
+      "colours": [
+        "Grey"
+      ],
+      "dataSource": "Brabus published figures",
+      "dataStatus": "indicative",
+      "dimensions": {
+        "heightMm": null,
+        "lengthMm": null,
+        "wheelbaseMm": null,
+        "widthMm": null
+      },
+      "discontinued": false,
+      "emiFrom": null,
+      "emiNote": null,
+      "engine": {
+        "displacementCc": 4000,
+        "fuel": "Petrol",
+        "powerBhp": 900,
+        "torqueNm": null,
+        "type": "4.0-litre V8 biturbo (900 hp / 662 kW)"
+      },
+      "features": [
+        "Carbon-fibre hood",
+        "Widebody arches",
+        "Roof spoiler",
+        "Side-exit exhausts",
+        "Leather interior"
+      ],
+      "fuelTankLitres": null,
+      "generation": "G900 Rocket Edition",
+      "groundClearanceMm": null,
+      "hotspotPreview": [],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": null,
+      "name": "Brabus G900 Rocket",
+      "notes": "No Indian ex-showroom price exists for the Brabus G900 Rocket, so no INR price is shown (priceExShowroom null renders as 'Price on request'). Figures are Brabus published figures; dataStatus indicative until Codex/Aaron confirm the final data entry. EMI calculator falls back to a placeholder loan amount in the current frontend when no price is set - hide or seed it deliberately at integration.",
+      "packColour": "Grey",
+      "packStatus": "ready",
+      "performance": {
+        "topSpeedKmph": 280,
+        "zeroToHundred": 3.7
+      },
+      "priceExShowroom": {
+        "maxLakh": null,
+        "minLakh": null
+      },
+      "priceNote": "No Indian ex-showroom price; price on request.",
+      "priceOnRoad": null,
+      "seating": 5,
+      "segment": "Supercar",
+      "similar": [
+        "lamborghini-revuelto",
+        "toyota-fortuner"
+      ],
+      "slug": "brabus-g900",
+      "specCategories": [
+        {
+          "items": [
+            {
+              "label": "Engine",
+              "value": "4.0-litre V8 biturbo, 4000 cc"
+            },
+            {
+              "label": "Power",
+              "value": "900 hp (662 kW)"
+            },
+            {
+              "label": "0–100 km/h",
+              "value": "3.7 s (claimed)"
+            },
+            {
+              "label": "Top speed",
+              "value": "280 kmph"
+            }
+          ],
+          "name": "Engine & Performance"
+        },
+        {
+          "items": [
+            {
+              "label": "Seating",
+              "value": "5 seats"
+            },
+            {
+              "label": "Body type",
+              "value": "Luxury SUV"
+            }
+          ],
+          "name": "Capacity & Dimensions"
+        }
+      ],
+      "status": "current",
+      "tagline": "900 horsepower. One spin.",
+      "transmission": "Automatic",
+      "variants": [
+        {
+          "adds": [
+            "4.0L V8 biturbo, 900 hp",
+            "Carbon-fibre hood",
+            "Widebody arches",
+            "Roof spoiler"
+          ],
+          "name": "Rocket Edition",
+          "priceMaxLakh": null,
+          "priceMinLakh": null
+        }
+      ],
+      "year": null
     }
   ],
   "site": {

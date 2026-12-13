@@ -102,12 +102,13 @@
       }
 
       // EMI calculator — on-road price if known, else ex-showroom max.
+      // Price-on-request cars (no price) get no EMI panel (see variantsHTML).
       var emiRoot = root.querySelector('[data-emi]');
       if (emiRoot && window.ChakraEMI) {
-        var onRoadPrice;
+        var onRoadPrice = null;
         if (car.priceOnRoad && car.priceOnRoad.maxLakh) onRoadPrice = car.priceOnRoad.maxLakh * 100000;
-        else onRoadPrice = (car.priceExShowroom.maxLakh || 10) * 100000 * 1.15;
-        window.ChakraEMI.init(emiRoot, Math.round(onRoadPrice));
+        else if (car.priceExShowroom && car.priceExShowroom.maxLakh) onRoadPrice = car.priceExShowroom.maxLakh * 100000 * 1.15;
+        if (onRoadPrice) window.ChakraEMI.init(emiRoot, Math.round(onRoadPrice));
       }
     }
 
@@ -192,8 +193,10 @@
         var adds = (v.adds || []).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('');
         return '<tr><td><b>' + esc(v.name) + '</b></td><td class="v-price">' + price + '</td><td><ul class="v-adds">' + adds + '</ul></td></tr>';
       }).join('');
+      var hasPrice = (car.priceOnRoad && car.priceOnRoad.maxLakh) ||
+        (car.priceExShowroom && car.priceExShowroom.maxLakh);
       return '<div class="table-scroll"><table class="variant-table"><thead><tr><th>Variant</th><th>Price</th><th>Adds</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<div class="emi-panel" data-emi style="margin-top:22px">' + emiHTML(car) + '</div>';
+        (hasPrice ? '<div class="emi-panel" data-emi style="margin-top:22px">' + emiHTML(car) + '</div>' : '');
     }
 
     function emiHTML(car) {
