@@ -4,7 +4,8 @@
 > in the browser: pick a car, drag it around, and see every angle — no app,
 > no account, no downloads. Each car is photographed as 144 frames (one full
 > spin, 2.5° per frame) and the site plays those frames back as a smooth,
-> scrubbable turntable, with hotspots that explain the details that matter.
+> scrubbable turntable — drag, auto-spin, zoom, fullscreen, download or share
+> the current frame.
 
 Built by **Aaron Samuvel** — a production-ready showcase with a Spring Boot
 backend, a custom vanilla-JS 360° viewer, a lazy-loaded Three.js hero, and
@@ -18,13 +19,18 @@ connection. Specs, prices, variants and EMI come from CarWale snapshots
 (December 2026) and live in one data file, so the lineup can change without
 touching any code.
 
-**Launch lineup:** 3 Indian cars + 3 supercars — Mahindra Thar, Tata Nexon,
-Toyota Fortuner, Lamborghini Revuelto, Porsche 911 (992) and Ford Mustang.
+**Live:** https://chakra3d.onrender.com (Render free tier — first visit
+after ~15 min idle can take up to a minute to wake; after that it is fast).
 
-**Status (5 Dec 2026): the site is complete and runnable. No frame packs
-exist yet** (no 3D models have been downloaded), so every car page shows a
-clean "360° pack coming soon" state with a generated SVG poster. Add a pack
-and the viewer lights up — no code changes needed.
+**Launch lineup:** 3 Indian cars + 3 supercars — Mahindra Thar, Tata Nexon,
+Toyota Fortuner, Lamborghini Revuelto, Porsche 911 (992) and Ford Mustang —
+plus luxury additions as their packs finish.
+
+**Status (14 Dec 2026): live, with finished 360° packs.** The Lamborghini
+Revuelto (144 frames + a 48-frame explode view), Brabus G900 (144 frames)
+and Ferrari Daytona SP3 (144 frames) are live and spinning; the remaining cars show a clean "360° pack coming
+soon" state until their packs land. Finished cars sort first on the homepage
+automatically. Add a pack and the viewer lights up — no code changes needed.
 
 ## Launch lineup
 
@@ -33,9 +39,11 @@ and the viewer lights up — no code changes needed.
 | Indian | Mahindra Thar (Thar OG) | ₹10.32 – 18.99 Lakh | coming soon |
 | Indian | Tata Nexon | ₹8.00 – 15.60 Lakh* | coming soon |
 | Indian | Toyota Fortuner | ₹35.11 – 50.97 Lakh | coming soon |
-| Supercar | Lamborghini Revuelto | ₹8.70 Cr (avg) | coming soon |
+| Supercar | Lamborghini Revuelto | ₹8.70 Cr (avg) | **live — 144 frames + explode view** |
 | Supercar | Porsche 911 Carrera 4 GTS (992) | ₹3.34 Cr | coming soon |
 | Supercar | Ford Mustang GT Fastback | ₹74.61 Lakh (last recorded) | coming soon |
+| Luxury | Brabus G900 Rocket | Price on request | **live — 144 frames** |
+| Luxury | Ferrari Daytona SP3 | Price on request | **live — 144 frames** |
 
 \* Nexon figures are **indicative** — confirm on CarWale before
 launch (flagged `dataStatus: "indicative"` in `frontend/data/cars.json` and
@@ -44,11 +52,10 @@ from **December 2026**; the site shows a "prices as of" date on every page.
 The 911 is now the current **992 generation**, which fixes the earlier
 CarWale generation mismatch (the old 991.2 figures are gone).
 
-**Model/licence state** (see `../files/car-model-shortlist-free-only.md`):
-the approved free lineup is Thar, Nexon (via Blendkit), Fortuner VRZ,
-Lamborghini Revuelto (Blendkit, $0 verified), Porsche 911 992 (Blendkit),
-Ford Mustang (Blendkit). Nexon + Fortuner VRZ still need live $0
-verification; the lineup is conditional on the models verifying/working well.
+**Model/licence state:** the lineup uses free models only ($0 total) —
+Thar, Nexon, Fortuner VRZ, Lamborghini Revuelto, Porsche 911 992 and Ford
+Mustang, plus the Brabus G900 and Ferrari Daytona SP3. Each pack's `manifest.json` carries its model
+credit; BlendSwap models are CC-BY and credited to their authors.
 
 ## Project structure
 
@@ -72,7 +79,7 @@ chakra3d/
 │   │   ├── car-page.js       ← car detail rendering
 │   │   ├── emi.js            ← EMI calculator + amortisation
 │   │   └── compare.js        ← compare table + verdict
-│   ├── data/cars.json        ← THE catalogue: all 6 cars, one file
+│   ├── data/cars.json        ← THE catalogue: all cars, one file
 │   └── assets/posters/       ← generated SVG posters (placeholders)
 ├── src/                      ← Spring Boot source (standard Maven layout)
 │   └── main/java/com/chakra3d/
@@ -80,7 +87,7 @@ chakra3d/
 │       ├── config/WebConfig.java        ← CORS + pack cache policy
 │       ├── controller/CarController.java  ← GET /api/cars[/{slug}]
 │       ├── controller/PackController.java ← GET /packs/… + /api/packs/{slug}/status
-│       ├── model/ (Car, PackManifest, Hotspot)
+│       ├── model/ (Car, PackManifest)
 │       └── service/CarService.java    ← loads data/cars.json
 │   └── main/resources/
 │       ├── application.properties     ← port, CORS, packs dir, logging
@@ -88,7 +95,7 @@ chakra3d/
 │       └── static/                    ← synced copy of frontend/ + packs/
 ├── packs/
 │   ├── README.md             ← pack format + how to add a car
-│   └── _template/manifest.json ← example manifest (144-point hotspots)
+│   └── _template/manifest.json ← example manifest
 └── tools/
     └── generate_posters.py   ← regenerate the SVG posters
 ```
@@ -104,8 +111,8 @@ python3 -m http.server 8000
 ```
 
 The pages load the catalogue from `data/cars.json` when the API is absent,
-so the whole site works as plain static files. The viewer shows
-"pack coming soon" until packs exist.
+so the whole site works as plain static files. Cars without a pack yet show
+"pack coming soon"; cars with a pack spin.
 
 ### Option B — full stack (Spring Boot)
 
@@ -117,21 +124,10 @@ cd chakra3d
 mvn spring-boot:run       # serves on http://localhost:8080
 ```
 
-**On this VM only:** Maven cannot download through the egress proxy (its
-HTTP clients cannot use the proxy — curl can), so the local Maven repo is
-pre-seeded with everything the build needs. Run Maven offline against it:
-
 ```bash
-export JAVA_HOME=~/workspace/tools/jdk-17
-~/workspace/tools/maven-3.9.9/bin/mvn -o -Dmaven.repo.local=$HOME/.m2/repository \
-  -s $HOME/.m2/settings.xml clean package   # 5 tests, 0 failures
+mvn clean package
 java -jar target/chakra3d-0.1.0.jar          # serves on http://localhost:8080
 ```
-
-If the repo ever needs re-seeding (new dependency added), run
-`python3 ~/workspace/tools/seed-m2.py .` — it resolves the dependency trees
-itself and downloads every artifact with curl. On a normal machine (and on
-Render) plain `mvn spring-boot:run` / `mvn package` work — no seeding needed.
 
 Endpoints to try:
 
@@ -153,9 +149,6 @@ mvn -DskipTests package        # or `mvn package` to run the 5 smoke tests
 java -jar target/chakra3d-0.1.0.jar
 ```
 
-(On this VM use the offline form above — plain `mvn package` cannot reach
-Maven Central through the egress proxy.)
-
 ## Add a frame pack (no code changes)
 
 1. Render the car into 144 frames (1600×900 WebP q82), `rotate/0001.webp` …
@@ -166,8 +159,9 @@ Maven Central through the egress proxy.)
 3. Restart the backend (or just refresh — the manifest is served no-cache).
 4. Check `GET /api/packs/{slug}/status` → `{"ready": true}`.
 
-Hotspots: each hotspot needs exactly 144 projected points (real 3D
-projection + occlusion, never guessed); `null` where the feature faces away.
+Explode view (optional): a pack may add `explode/0001.webp` …
+`explode/0048.webp` and `explodeFrames: 48` in the manifest; the viewer then
+shows an Explode/Assemble control with play and scrub.
 
 ## Swap a car (data-driven)
 
@@ -215,8 +209,8 @@ to `packs/`, re-run `./sync-static.sh`, and redeploy.
 ## What the site borrows (and what it skips)
 
 Borrowed from the reference research: poster-first lazy loading, drag scrub
-+ auto-spin that stops on interaction + keyboard controls, hotspot dots with
-detail sheets, GSAP scroll chapters (including scroll-to-rotate), compare up
++ auto-spin that stops on interaction + keyboard controls, GSAP scroll
+chapters (including scroll-to-rotate), compare up
 to 3 cars, colour swatches + variant lists, download/share current frame,
 EMI calculator with amortisation schedule, price + EMI shown together.
 Skipped: live 3D engines for the cars (the 360° viewer is frame packs, not

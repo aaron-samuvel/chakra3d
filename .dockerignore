@@ -8,3 +8,7 @@ target/
 !packs/*-pack.zip
 tools/
 node_modules/
+
+# Dead since hotspot sounds were removed; snapshot push cannot delete repo files
+src/main/resources/static/js/sounds-data.js
+frontend/js/sounds-data.js

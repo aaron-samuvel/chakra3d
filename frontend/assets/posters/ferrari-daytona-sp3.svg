@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ferrari Daytona SP3 poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20242a"/><stop offset="1" stop-color="#101215"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c1271f"/><stop offset="1" stop-color="#7d130e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#c9a227" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c9a227" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <ellipse cx="800" cy="655" rx="560" ry="26" fill="#000" opacity="0.45"/>
+  <path d="M300 640 L310 585 Q315 555 380 540 L560 505 Q640 420 760 415 Q900 412 990 490 L1230 525 Q1300 540 1305 585 L1305 640 L1180 640 A95 95 0 0 0 990 640 L700 640 A95 95 0 0 0 510 640 L350 640 Q300 640 300 640 Z" fill="url(#body)" stroke="#e0524a" stroke-width="2"/>
+  <path d="M620 500 Q690 435 780 432 Q880 430 950 495 Z" fill="#14161a"/>
+  <circle cx="605" cy="640" r="88" fill="#14161a" stroke="#2e333b" stroke-width="3"/>
+  <circle cx="605" cy="640" r="34" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <circle cx="1085" cy="640" r="88" fill="#14161a" stroke="#2e333b" stroke-width="3"/>
+  <circle cx="1085" cy="640" r="34" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <g fill="none" stroke="#c9a227" stroke-width="2" opacity="0.85">
+    <line x1="605" y1="560" x2="605" y2="720"/><line x1="525" y1="640" x2="685" y2="640"/>
+    <line x1="1085" y1="560" x2="1085" y2="720"/><line x1="1005" y1="640" x2="1165" y2="640"/>
+  </g>
+</svg>

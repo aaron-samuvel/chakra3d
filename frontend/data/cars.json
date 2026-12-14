@@ -1531,6 +1531,122 @@
         }
       ],
       "year": null
+    },
+    {
+      "bodyType": "Coupe",
+      "bootLitres": null,
+      "brand": "Ferrari",
+      "colours": [
+        "Rosso"
+      ],
+      "dataSource": "Ferrari published figures",
+      "dataStatus": "indicative",
+      "dimensions": {
+        "heightMm": null,
+        "lengthMm": null,
+        "wheelbaseMm": null,
+        "widthMm": null
+      },
+      "discontinued": false,
+      "emiFrom": null,
+      "emiNote": null,
+      "engine": {
+        "displacementCc": 6496,
+        "fuel": "Petrol",
+        "powerBhp": 829,
+        "torqueNm": 697,
+        "type": "6.5-litre naturally aspirated V12 (840 PS / 829 hp)"
+      },
+      "features": [
+        "Naturally aspirated V12",
+        "Carbon-fibre monocoque",
+        "Butterfly doors",
+        "Limited to 599 units"
+      ],
+      "fuelTankLitres": null,
+      "generation": "Icona series, limited to 599",
+      "groundClearanceMm": null,
+      "hotspotPreview": [],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": null,
+      "name": "Ferrari Daytona SP3",
+      "notes": "Limited-production Icona model with no Indian ex-showroom price, so no INR price is shown (priceExShowroom null renders as 'Price on request'). Figures are Ferrari published figures; dataStatus indicative.",
+      "packColour": "Rosso",
+      "packStatus": "ready",
+      "performance": {
+        "topSpeedKmph": 340,
+        "zeroToHundred": 2.85
+      },
+      "priceExShowroom": {
+        "maxLakh": null,
+        "minLakh": null
+      },
+      "priceNote": "No Indian ex-showroom price; price on request.",
+      "priceOnRoad": null,
+      "seating": 2,
+      "segment": "Supercar",
+      "similar": [
+        "lamborghini-revuelto",
+        "brabus-g900"
+      ],
+      "slug": "ferrari-daytona-sp3",
+      "specCategories": [
+        {
+          "name": "Engine & Performance",
+          "items": [
+            {
+              "label": "Engine",
+              "value": "6.5-litre naturally aspirated V12, 6496 cc"
+            },
+            {
+              "label": "Power",
+              "value": "840 PS (829 hp)"
+            },
+            {
+              "label": "Torque",
+              "value": "697 Nm"
+            },
+            {
+              "label": "0–100 km/h",
+              "value": "2.85 s (claimed)"
+            },
+            {
+              "label": "Top speed",
+              "value": "340 kmph"
+            }
+          ]
+        },
+        {
+          "name": "Capacity & Dimensions",
+          "items": [
+            {
+              "label": "Seating",
+              "value": "2 seats"
+            },
+            {
+              "label": "Body type",
+              "value": "Coupe"
+            }
+          ]
+        }
+      ],
+      "status": "current",
+      "tagline": "V12. One spin.",
+      "transmission": "7-speed dual-clutch automatic",
+      "variants": [
+        {
+          "name": "SP3",
+          "priceMaxLakh": null,
+          "priceMinLakh": null,
+          "adds": [
+            "6.5L V12, 840 PS",
+            "Carbon-fibre monocoque",
+            "Limited to 599 units"
+          ]
+        }
+      ],
+      "year": null
     }
   ],
   "site": {
