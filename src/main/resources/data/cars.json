@@ -268,25 +268,26 @@
     },
     {
       "bodyType": "SUV",
-      "bootLitres": 382,
+      "bootLitres": 350,
       "brand": "Tata",
       "colours": [
+        "Etna Orange",
         "Calgary White",
         "Daytona Grey",
-        "Pristine White",
         "Flame Red",
-        "Creative Ocean",
-        "Fearless Purple"
+        "Pure Silver",
+        "Tectonic Blue",
+        "Foliage Green"
       ],
-      "dataSource": "CarWale (to be verified)",
-      "dataStatus": "indicative",
+      "dataSource": "Tata Motors brochure (2020-2023) + HT Auto",
+      "dataStatus": "verified",
       "dimensions": {
-        "heightMm": 1620,
-        "lengthMm": 3995,
+        "heightMm": 1606,
+        "lengthMm": 3993,
         "wheelbaseMm": 2498,
-        "widthMm": 1804
+        "widthMm": 1811
       },
-      "discontinued": false,
+      "discontinued": true,
       "emiFrom": null,
       "emiNote": null,
       "engine": {
@@ -298,64 +299,35 @@
       },
       "features": [
         "5-star Global NCAP safety rating",
-        "6 airbags standard",
-        "10.25-inch touchscreen",
-        "360° surround-view camera",
-        "Ventilated front seats",
-        "JBL premium audio",
-        "Wireless Apple CarPlay / Android Auto",
-        "Sunroof",
-        "Connected-car tech"
+        "Tri-arrow DRLs with projector headlamps",
+        "7-inch touchscreen infotainment",
+        "Harman audio system",
+        "Drive modes: Eco, City, Sport",
+        "Rear parking camera",
+        "Electric sunroof (higher trims)",
+        "Connected-car tech (iRA, higher trims)",
+        "Cruise control"
       ],
       "fuelTankLitres": 44,
-      "generation": "2023 facelift",
-      "groundClearanceMm": 208,
-      "hotspotPreview": [
-        {
-          "id": "camera",
-          "text": "360° surround-view camera on the higher trims.",
-          "title": "360° surround-view camera",
-          "x": 0.77,
-          "y": 0.52
-        },
-        {
-          "id": "seats",
-          "text": "Ventilated front seats with leatherette upholstery.",
-          "title": "Ventilated front seats",
-          "x": 0.5,
-          "y": 0.4
-        },
-        {
-          "id": "audio",
-          "text": "JBL premium audio system on the top trims.",
-          "title": "JBL premium audio",
-          "x": 0.24,
-          "y": 0.55
-        },
-        {
-          "id": "wheels",
-          "text": "16-inch alloy wheels on the Pure trim and above.",
-          "title": "16-inch alloy wheels",
-          "x": 0.669,
-          "y": 0.711
-        }
-      ],
+      "generation": "2020-2023 (pre-facelift)",
+      "groundClearanceMm": 209,
+      "hotspotPreview": [],
       "hotspots": [],
-      "lastRecorded": false,
-      "mileageKmpl": "17–19 (petrol, ARAI)",
+      "lastRecorded": true,
+      "mileageKmpl": "17 (petrol) / 21.5 (diesel), ARAI",
       "name": "Tata Nexon",
-      "notes": "Data is indicative — confirm specs and prices on CarWale before launch. Strongest free-model candidate (474k polygons, rigged, textured) but the CGTrader price is $4.50, not free — see the model shortlist.",
-      "packColour": "Fearless Purple",
-      "packStatus": "coming-soon",
+      "notes": "Pre-facelift Nexon (2020-2023), discontinued when the 2023 facelift launched. The 360 pack renders this generation in orange with a white roof; specs and prices are for the 2020-2023 car, not the current facelift.",
+      "packColour": "Orange",
+      "packStatus": "ready",
       "performance": {
         "topSpeedKmph": null,
         "zeroToHundred": null
       },
       "priceExShowroom": {
-        "maxLakh": 15.6,
-        "minLakh": 8.0
+        "maxLakh": 13.24,
+        "minLakh": 7.0
       },
-      "priceNote": "Indicative ex-showroom range — verify on CarWale before launch.",
+      "priceNote": "Last recorded ex-showroom range for the 2020-2023 Nexon (discontinued).",
       "priceOnRoad": {
         "city": "Mumbai",
         "maxLakh": null,
@@ -370,14 +342,15 @@
       "slug": "tata-nexon",
       "specCategories": [
         {
+          "name": "Engine & Performance",
           "items": [
             {
               "label": "Engines",
-              "value": "1.2L Revotron turbo petrol (120 PS); 1.5L Revotorq diesel (115 PS)"
+              "value": "1.2L Revotron turbo petrol (120 PS); 1.5L Revotorq diesel (110 PS)"
             },
             {
               "label": "Max power",
-              "value": "120 PS (petrol) / 115 PS (diesel)"
+              "value": "120 PS (petrol) / 110 PS (diesel)"
             },
             {
               "label": "Max torque",
@@ -385,16 +358,16 @@
             },
             {
               "label": "Transmission",
-              "value": "6-speed manual / 6-speed AMT / 7-speed DCA"
+              "value": "6-speed manual / 6-speed AMT"
             },
             {
               "label": "Mileage (ARAI)",
-              "value": "17–19 kmpl (petrol)"
+              "value": "17 kmpl (petrol) / 21.5 kmpl (diesel)"
             }
-          ],
-          "name": "Engine & Performance"
+          ]
         },
         {
+          "name": "Capacity & Dimensions",
           "items": [
             {
               "label": "Seating",
@@ -402,11 +375,11 @@
             },
             {
               "label": "Boot space",
-              "value": "382 litres"
+              "value": "350 litres"
             },
             {
               "label": "Ground clearance",
-              "value": "208 mm"
+              "value": "209 mm"
             },
             {
               "label": "Fuel tank",
@@ -414,16 +387,16 @@
             },
             {
               "label": "Length × Width × Height",
-              "value": "3995 × 1804 × 1620 mm"
+              "value": "3993 × 1811 × 1606 mm"
             },
             {
               "label": "Wheelbase",
               "value": "2498 mm"
             }
-          ],
-          "name": "Capacity & Dimensions"
+          ]
         },
         {
+          "name": "Safety",
           "items": [
             {
               "label": "Global NCAP",
@@ -431,67 +404,65 @@
             },
             {
               "label": "Airbags",
-              "value": "6 standard"
+              "value": "Dual front standard"
             },
             {
-              "label": "360° camera",
+              "label": "Rear camera",
               "value": "Yes (higher trims)"
             },
             {
               "label": "ESP",
               "value": "Yes"
             }
-          ],
-          "name": "Safety"
+          ]
         }
       ],
-      "status": "current",
+      "status": "discontinued",
       "tagline": "Five stars. Every drive.",
-      "transmission": "6-speed manual / 6-speed AMT / 7-speed DCA",
+      "transmission": "6-speed manual / 6-speed AMT",
       "variants": [
         {
           "adds": [
             "Base trim",
-            "6 airbags",
-            "10.25-inch touchscreen (higher trims)"
+            "Tri-arrow DRLs",
+            "Drive modes"
           ],
-          "name": "Smart",
+          "name": "XE",
+          "priceMaxLakh": null,
+          "priceMinLakh": 7.0
+        },
+        {
+          "adds": [
+            "Touchscreen infotainment",
+            "Rear power windows",
+            "Roof rails"
+          ],
+          "name": "XM",
           "priceMaxLakh": null,
           "priceMinLakh": null
         },
         {
           "adds": [
-            "Sunroof option",
-            "Rear camera",
-            "16-inch alloys"
+            "16-inch diamond-cut alloys",
+            "Harman audio",
+            "Rear camera"
           ],
-          "name": "Pure",
-          "priceMaxLakh": null,
-          "priceMinLakh": null
-        },
-        {
-          "adds": [
-            "360° camera",
-            "Ventilated front seats",
-            "10.25-inch digital cluster"
-          ],
-          "name": "Creative",
+          "name": "XZ",
           "priceMaxLakh": null,
           "priceMinLakh": null
         },
         {
           "adds": [
             "Top trim",
-            "JBL audio",
-            "Connected-car tech",
-            "Leatherette upholstery"
+            "Sunroof options",
+            "Connected-car tech"
           ],
-          "name": "Fearless",
-          "priceMaxLakh": null,
+          "name": "XZ+",
+          "priceMaxLakh": 13.24,
           "priceMinLakh": null
         }
       ],
-      "year": 2023
+      "year": 2020
     },
     {
       "bodyType": "SUV",
