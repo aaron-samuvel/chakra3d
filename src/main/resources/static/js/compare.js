@@ -15,20 +15,27 @@
     var fmt = window.Chakra3D.formatPriceRange;
 
     var params = new URLSearchParams(location.search);
-    var fromQuery = (params.get('cars') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-    var selected = fromQuery.length ? fromQuery.slice(0, 3) : window.Chakra3D.getCompare();
+    var requested = params.has('cars') ? params.get('cars').split(',') : window.Chakra3D.getCompare();
 
     window.Chakra3D.loadCars().then(function (data) {
       var cars = data.cars;
-      var bySlug = {};
+      var bySlug = Object.create(null);
       cars.forEach(function (c) { bySlug[c.slug] = c; });
+      var selected = [];
+      if (Array.isArray(requested)) {
+        requested.forEach(function (value) {
+          var slug = typeof value === 'string' ? value.trim() : '';
+          if (bySlug[slug] && selected.length < 3 && !selected.includes(slug)) selected.push(slug);
+        });
+      }
 
       // Picker: three dropdowns.
       var picker = document.getElementById('compare-picker');
       picker.innerHTML = [0, 1, 2].map(function (i) {
         var opts = '<option value="">— Car —</option>' +
           cars.map(function (c) {
-            return '<option value="' + esc(c.slug) + '"' + (selected[i] === c.slug ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+            var state = selected[i] === c.slug ? ' selected' : selected.includes(c.slug) ? ' disabled' : '';
+            return '<option value="' + esc(c.slug) + '"' + state + '>' + esc(c.name) + '</option>';
           }).join('');
         return '<select data-compare-slot="' + i + '" aria-label="Compare car ' + (i + 1) + '">' + opts + '</select>';
       }).join('');
@@ -37,8 +44,7 @@
           var next = [];
           picker.querySelectorAll('select').forEach(function (s) { if (s.value) next.push(s.value); });
           var url = new URL(location.href);
-          if (next.length) url.searchParams.set('cars', next.join(','));
-          else url.searchParams.delete('cars');
+          url.searchParams.set('cars', next.join(','));
           location.href = url.toString();
         });
       });
