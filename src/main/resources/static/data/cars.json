@@ -1,1534 +1,1266 @@
 {
- "cars": [
-  {
-   "bodyType": "SUV",
-   "bootLitres": 235,
-   "brand": "Mahindra",
-   "colours": [
-    "Stealth Black",
-    "Everest White",
-    "Tango Red",
-    "Battleship Grey",
-    "Artemis Silver",
-    "Jeans Blue",
-    "Galaxy Grey",
-    "Deep Forest"
-   ],
-   "dataSource": "CarWale",
-   "dataStatus": "verified",
-   "dimensions": {
-    "heightMm": 1855,
-    "lengthMm": 3995,
-    "wheelbaseMm": 2450,
-    "widthMm": 1870
-   },
-   "discontinued": false,
-   "emiFrom": 19285,
-   "emiNote": "Starting EMI via carandbike; CarWale does not surface a starting EMI for the base Thar.",
-   "engine": {
-    "displacementCc": 1997,
-    "fuel": "Petrol / Diesel",
-    "powerBhp": 150,
-    "torqueNm": 300,
-    "type": "2.0L mStallion turbo petrol / 1.5L & 2.2L turbo diesel"
-   },
-   "features": [
-    "10.25-inch HD touchscreen with wireless Apple CarPlay/Android Auto",
-    "6 airbags (OG)",
-    "ESP with hill descent control",
-    "Terrain modes",
-    "Electronic locking differential + brake locking differential",
-    "Cruise control",
-    "TPMS",
-    "Washable floor with built-in drain plugs",
-    "18-inch alloy wheels (19-inch diamond-cut on ZXT)",
-    "Wireless charger",
-    "Leatherette upholstery",
-    "LED light package",
-    "Rear AC vents + USB-C charging"
-   ],
-   "fuelTankLitres": 57,
-   "generation": "Thar OG (3-door, Sept 2026 facelift)",
-   "groundClearanceMm": 232,
-   "hotspotPreview": [
+  "cars": [
     {
-     "id": "lights",
-     "text": "LED light package with DRLs on the higher trims.",
-     "title": "LED light package",
-     "x": 0.77,
-     "y": 0.52
+      "bodyType": "SUV",
+      "bootLitres": 350,
+      "brand": "Tata",
+      "colours": [
+        "Etna Orange",
+        "Calgary White",
+        "Daytona Grey",
+        "Flame Red",
+        "Pure Silver",
+        "Tectonic Blue",
+        "Foliage Green"
+      ],
+      "dataSource": "Tata Motors brochure (2020-2023) + HT Auto",
+      "dataStatus": "verified",
+      "dimensions": {
+        "heightMm": 1606,
+        "lengthMm": 3993,
+        "wheelbaseMm": 2498,
+        "widthMm": 1811
+      },
+      "discontinued": true,
+      "emiFrom": null,
+      "emiNote": null,
+      "engine": {
+        "displacementCc": 1199,
+        "fuel": "Petrol / Diesel",
+        "powerBhp": 120,
+        "torqueNm": 170,
+        "type": "1.2L Revotron turbo petrol / 1.5L Revotorq diesel"
+      },
+      "features": [
+        "5-star Global NCAP safety rating",
+        "Tri-arrow DRLs with projector headlamps",
+        "7-inch touchscreen infotainment",
+        "Harman audio system",
+        "Drive modes: Eco, City, Sport",
+        "Rear parking camera",
+        "Electric sunroof (higher trims)",
+        "Connected-car tech (iRA, higher trims)",
+        "Cruise control"
+      ],
+      "fuelTankLitres": 44,
+      "generation": "2020-2023 (pre-facelift)",
+      "groundClearanceMm": 209,
+      "hotspotPreview": [],
+      "hotspots": [],
+      "lastRecorded": true,
+      "mileageKmpl": "17 (petrol) / 21.5 (diesel), ARAI",
+      "name": "Tata Nexon",
+      "notes": "Pre-facelift Nexon (2020-2023), discontinued when the 2023 facelift launched. The 360 pack renders this generation in orange with a white roof; specs and prices are for the 2020-2023 car, not the current facelift.",
+      "packColour": "Orange",
+      "packStatus": "ready",
+      "performance": {
+        "topSpeedKmph": null,
+        "zeroToHundred": null
+      },
+      "priceExShowroom": {
+        "maxLakh": 13.24,
+        "minLakh": 7.0
+      },
+      "priceNote": "Last recorded ex-showroom range for the 2020-2023 Nexon (discontinued).",
+      "priceOnRoad": {
+        "city": "Mumbai",
+        "maxLakh": null,
+        "minLakh": null
+      },
+      "seating": 5,
+      "segment": "Indian",
+      "similar": [
+        "toyota-fortuner"
+      ],
+      "slug": "tata-nexon",
+      "specCategories": [
+        {
+          "name": "Engine & Performance",
+          "items": [
+            {
+              "label": "Engines",
+              "value": "1.2L Revotron turbo petrol (120 PS); 1.5L Revotorq diesel (110 PS)"
+            },
+            {
+              "label": "Max power",
+              "value": "120 PS (petrol) / 110 PS (diesel)"
+            },
+            {
+              "label": "Max torque",
+              "value": "170 Nm (petrol) / 260 Nm (diesel)"
+            },
+            {
+              "label": "Transmission",
+              "value": "6-speed manual / 6-speed AMT"
+            },
+            {
+              "label": "Mileage (ARAI)",
+              "value": "17 kmpl (petrol) / 21.5 kmpl (diesel)"
+            }
+          ]
+        },
+        {
+          "name": "Capacity & Dimensions",
+          "items": [
+            {
+              "label": "Seating",
+              "value": "5 seats"
+            },
+            {
+              "label": "Boot space",
+              "value": "350 litres"
+            },
+            {
+              "label": "Ground clearance",
+              "value": "209 mm"
+            },
+            {
+              "label": "Fuel tank",
+              "value": "44 litres"
+            },
+            {
+              "label": "Length × Width × Height",
+              "value": "3993 × 1811 × 1606 mm"
+            },
+            {
+              "label": "Wheelbase",
+              "value": "2498 mm"
+            }
+          ]
+        },
+        {
+          "name": "Safety",
+          "items": [
+            {
+              "label": "Global NCAP",
+              "value": "5-star"
+            },
+            {
+              "label": "Airbags",
+              "value": "Dual front standard"
+            },
+            {
+              "label": "Rear camera",
+              "value": "Yes (higher trims)"
+            },
+            {
+              "label": "ESP",
+              "value": "Yes"
+            }
+          ]
+        }
+      ],
+      "status": "discontinued",
+      "tagline": "Five stars. Every drive.",
+      "transmission": "6-speed manual / 6-speed AMT",
+      "variants": [
+        {
+          "adds": [
+            "Base trim",
+            "Tri-arrow DRLs",
+            "Drive modes"
+          ],
+          "name": "XE",
+          "priceMaxLakh": null,
+          "priceMinLakh": 7.0
+        },
+        {
+          "adds": [
+            "Touchscreen infotainment",
+            "Rear power windows",
+            "Roof rails"
+          ],
+          "name": "XM",
+          "priceMaxLakh": null,
+          "priceMinLakh": null
+        },
+        {
+          "adds": [
+            "16-inch diamond-cut alloys",
+            "Harman audio",
+            "Rear camera"
+          ],
+          "name": "XZ",
+          "priceMaxLakh": null,
+          "priceMinLakh": null
+        },
+        {
+          "adds": [
+            "Top trim",
+            "Sunroof options",
+            "Connected-car tech"
+          ],
+          "name": "XZ+",
+          "priceMaxLakh": 13.24,
+          "priceMinLakh": null
+        }
+      ],
+      "year": 2020
     },
     {
-     "id": "wheels",
-     "text": "18-inch alloys; 19-inch diamond-cut alloys on the ZXT.",
-     "title": "18-inch alloy wheels",
-     "x": 0.669,
-     "y": 0.711
+      "bodyType": "SUV",
+      "bootLitres": 296,
+      "brand": "Toyota",
+      "colours": [
+        "Sparkling Black Crystal Shine",
+        "Super White",
+        "Attitude Black",
+        "Avant-Garde Bronze",
+        "Platinum White Pearl",
+        "Silver Metallic"
+      ],
+      "dataSource": "CarWale",
+      "dataStatus": "verified",
+      "dimensions": {
+        "heightMm": 1835,
+        "lengthMm": 4795,
+        "wheelbaseMm": 2745,
+        "widthMm": 1855
+      },
+      "discontinued": false,
+      "emiFrom": 66464,
+      "emiNote": "EMI from ~Rs 66,464/month for 5 years (base 4x2 petrol, CarWale comparison pages).",
+      "engine": {
+        "displacementCc": 2755,
+        "fuel": "Petrol / Diesel",
+        "powerBhp": 201,
+        "torqueNm": 500,
+        "type": "2.7L petrol / 2.8L turbo diesel / 2.8L mild-hybrid diesel"
+      },
+      "features": [
+        "8-inch infotainment touchscreen with wireless Apple CarPlay/Android Auto",
+        "7 airbags standard",
+        "360° camera (higher trims)",
+        "LED headlamps with DRLs",
+        "Powered tailgate",
+        "Dual-zone climate control",
+        "Powered driver seat",
+        "Cruise control",
+        "Drive modes (Eco/Normal/Sport) + 4x4 terrain modes",
+        "Wireless charger",
+        "Connected-car tech",
+        "18-inch alloy wheels"
+      ],
+      "fuelTankLitres": 80,
+      "generation": "Current model (13 variants)",
+      "groundClearanceMm": 225,
+      "hotspotPreview": [
+        {
+          "id": "lights",
+          "text": "LED headlamps with daytime running lights.",
+          "title": "LED headlamps with DRLs",
+          "x": 0.77,
+          "y": 0.52
+        },
+        {
+          "id": "wheels",
+          "text": "18-inch alloy wheels across the range.",
+          "title": "18-inch alloy wheels",
+          "x": 0.669,
+          "y": 0.711
+        },
+        {
+          "id": "camera",
+          "text": "360° camera on the higher trims.",
+          "title": "360° camera",
+          "x": 0.5,
+          "y": 0.4
+        },
+        {
+          "id": "tailgate",
+          "text": "Powered tailgate with height memory.",
+          "title": "Powered tailgate",
+          "x": 0.24,
+          "y": 0.55
+        }
+      ],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": "10.3 (petrol, ARAI) / 14.4 (diesel, ARAI)",
+      "name": "Toyota Fortuner",
+      "notes": "VRZ trim does not exist in India — the 3D model is sold as 'Fortuner VRZ' (a Southeast Asian trim). Renders should match the Indian Fortuner. The model's 4,547,000 faces / 734 MB .blend is extremely heavy and likely needs decimation before rendering.",
+      "packColour": "Platinum White Pearl",
+      "packStatus": "coming-soon",
+      "performance": {
+        "topSpeedKmph": 180,
+        "zeroToHundred": 10.4
+      },
+      "priceExShowroom": {
+        "maxLakh": 50.97,
+        "minLakh": 35.11
+      },
+      "priceNote": "Base variant on-road Mumbai Rs 42.05 Lakh (includes RTO Rs 4.91 Lakh, insurance Rs 1.67 Lakh).",
+      "priceOnRoad": {
+        "city": "Mumbai",
+        "maxLakh": 61.82,
+        "minLakh": 42.05
+      },
+      "seating": 7,
+      "segment": "Indian",
+      "similar": [
+        "tata-nexon"
+      ],
+      "slug": "toyota-fortuner",
+      "specCategories": [
+        {
+          "items": [
+            {
+              "label": "Engines",
+              "value": "2.7L petrol (164 bhp); 2.8L turbo diesel (201 bhp); 2.8L mild-hybrid diesel (201 bhp)"
+            },
+            {
+              "label": "Max power",
+              "value": "201 bhp @ 3400 rpm (diesel)"
+            },
+            {
+              "label": "Max torque",
+              "value": "420 Nm (manual) / 500 Nm (automatic)"
+            },
+            {
+              "label": "Transmission",
+              "value": "6-speed manual / 6-speed torque-converter automatic"
+            },
+            {
+              "label": "Drivetrain",
+              "value": "2WD and 4WD"
+            },
+            {
+              "label": "Mileage (ARAI)",
+              "value": "10.3 kmpl petrol / 14.4 kmpl diesel / 14.6 kmpl mild hybrid"
+            },
+            {
+              "label": "0–100 km/h",
+              "value": "~10.4–11.2 s (carandbike; CarWale does not list a figure)"
+            },
+            {
+              "label": "Top speed",
+              "value": "~180 kmph"
+            }
+          ],
+          "name": "Engine & Performance"
+        },
+        {
+          "items": [
+            {
+              "label": "Seating",
+              "value": "7 seats"
+            },
+            {
+              "label": "Boot space",
+              "value": "296 litres (expandable, third row folded)"
+            },
+            {
+              "label": "Ground clearance",
+              "value": "225 mm"
+            },
+            {
+              "label": "Fuel tank",
+              "value": "80 litres"
+            },
+            {
+              "label": "Length × Width × Height",
+              "value": "4795 × 1855 × 1835 mm"
+            },
+            {
+              "label": "Wheelbase",
+              "value": "2745 mm"
+            }
+          ],
+          "name": "Capacity & Dimensions"
+        },
+        {
+          "items": [
+            {
+              "label": "ANCAP rating",
+              "value": "5-star"
+            },
+            {
+              "label": "Airbags",
+              "value": "7"
+            },
+            {
+              "label": "ABS with EBD",
+              "value": "Yes"
+            },
+            {
+              "label": "VSC with brake assist",
+              "value": "Yes"
+            },
+            {
+              "label": "Traction control",
+              "value": "Yes"
+            },
+            {
+              "label": "Rear parking sensors",
+              "value": "Yes"
+            }
+          ],
+          "name": "Safety"
+        }
+      ],
+      "status": "current",
+      "tagline": "The one that rules every road.",
+      "transmission": "6-speed manual / 6-speed torque-converter automatic; 2WD & 4WD",
+      "variants": [
+        {
+          "adds": [
+            "Base trim",
+            "2.7L petrol",
+            "6-speed automatic"
+          ],
+          "name": "4x2 Petrol 2.7L AT",
+          "priceMaxLakh": 35.11,
+          "priceMinLakh": 35.11
+        },
+        {
+          "adds": [
+            "2.8L turbo diesel, 201 bhp",
+            "6-speed manual"
+          ],
+          "name": "4x2 Diesel 2.8L MT",
+          "priceMaxLakh": 35.75,
+          "priceMinLakh": 35.75
+        },
+        {
+          "adds": [
+            "Black-themed styling (launched 13 Oct 2026)",
+            "Diesel manual"
+          ],
+          "name": "Leader Edition 2WD Diesel MT",
+          "priceMaxLakh": 36.51,
+          "priceMinLakh": 36.51
+        },
+        {
+          "adds": [
+            "500 Nm automatic",
+            "6-speed torque-converter"
+          ],
+          "name": "4x2 Diesel 2.8L AT",
+          "priceMaxLakh": 37.99,
+          "priceMinLakh": 37.99
+        },
+        {
+          "adds": [
+            "Mild-hybrid diesel",
+            "4WD with terrain modes"
+          ],
+          "name": "4x4 Mild Hybrid Diesel AT",
+          "priceMaxLakh": 43.55,
+          "priceMinLakh": 43.55
+        },
+        {
+          "adds": [
+            "Top trim",
+            "Sportier trim, paddle shifters, GR badging",
+            "On-road Mumbai Rs 61.82 Lakh"
+          ],
+          "name": "GR-S 4WD Diesel AT",
+          "priceMaxLakh": 50.97,
+          "priceMinLakh": 50.97
+        }
+      ],
+      "year": 2026
     },
     {
-     "id": "touchscreen",
-     "text": "10.25-inch HD touchscreen with wireless Apple CarPlay and Android Auto.",
-     "title": "10.25-inch touchscreen",
-     "x": 0.5,
-     "y": 0.4
+      "bodyType": "Supercar",
+      "bootLitres": null,
+      "brand": "Lamborghini",
+      "colours": [
+        "Arancio Borealis",
+        "Bianco Icarus",
+        "Bianco Monocerus",
+        "Blu Astraeus",
+        "Blu Eleos",
+        "Giallo Auge",
+        "Giallo Inti",
+        "Grigio Keres",
+        "Grigio Nimbus",
+        "Marrone Alcestis",
+        "Nero Helene",
+        "Nero Noctis",
+        "Rosso Anteros",
+        "Rosso Mars",
+        "Verde Lares",
+        "Verde Mantis"
+      ],
+      "dataSource": "CarWale",
+      "dataStatus": "verified",
+      "dimensions": {
+        "heightMm": 1160,
+        "lengthMm": 4947,
+        "wheelbaseMm": 2779,
+        "widthMm": 2266
+      },
+      "discontinued": false,
+      "emiFrom": null,
+      "emiNote": "Not listed on CarWale for the Revuelto — use the EMI calculator below.",
+      "engine": {
+        "displacementCc": 6498,
+        "fuel": "Petrol",
+        "powerBhp": 1001,
+        "torqueNm": 725,
+        "type": "6.5-litre naturally aspirated V12 + 3 electric motors (1001 bhp combined)"
+      },
+      "features": [
+        "12.3-inch digital instrument cluster + 8.4-inch central touchscreen + 9.1-inch passenger display",
+        "Amazon Alexa",
+        "Wireless Apple CarPlay / Android Auto",
+        "13 drive modes (Città / Strada / Sport / Corsa × Recharge / Hybrid / Performance)",
+        "Lamborghini Dinamica Veicolo Integrata (LDVI)",
+        "Rear-wheel steering",
+        "Carbon-ceramic brakes",
+        "Front-axle lift system",
+        "ADAS (adaptive cruise, lane departure warning)",
+        "LED headlights",
+        "Dual-zone climate",
+        "Leather/Alcantara interior"
+      ],
+      "fuelTankLitres": 90,
+      "generation": "Current flagship V12 hybrid",
+      "groundClearanceMm": 107,
+      "hotspotPreview": [
+        {
+          "id": "brakes",
+          "text": "Carbon-ceramic brakes, standard on the Revuelto.",
+          "title": "Carbon-ceramic brakes",
+          "x": 0.669,
+          "y": 0.711
+        },
+        {
+          "id": "powertrain",
+          "text": "6.5-litre V12 plus three electric motors — 1001 bhp combined.",
+          "title": "V12 + 3 motors, 1001 bhp",
+          "x": 0.5,
+          "y": 0.4
+        },
+        {
+          "id": "lift",
+          "text": "Front-axle lift raises the nose for speed bumps and ramps.",
+          "title": "Front-axle lift system",
+          "x": 0.77,
+          "y": 0.55
+        },
+        {
+          "id": "steering",
+          "text": "Rear-wheel steering for agility at low speed and stability at high speed.",
+          "title": "Rear-wheel steering",
+          "x": 0.24,
+          "y": 0.55
+        }
+      ],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": "~10 (ARAI, per other sources)",
+      "name": "Lamborghini Revuelto",
+      "notes": "Single Standard variant. Keep the two prices labelled separately (ex-showroom Rs 8.70 Cr vs on-road Mumbai Rs 10.91 Cr). Boot space is unsettled across sources (158 L vs 140 L) and is left out rather than guessed.",
+      "packColour": "Arancio Borealis",
+      "packStatus": "coming-soon",
+      "performance": {
+        "topSpeedKmph": 350,
+        "zeroToHundred": 2.5
+      },
+      "priceExShowroom": {
+        "maxLakh": 870,
+        "minLakh": 870
+      },
+      "priceNote": "Rs 8.70 Crore is the average ex-showroom price; Rs 10.91 Crore is the on-road Mumbai price — two different numbers, never one as the other.",
+      "priceOnRoad": {
+        "city": "Mumbai",
+        "maxLakh": 1091,
+        "minLakh": 1091
+      },
+      "seating": 2,
+      "segment": "Supercar",
+      "similar": [
+        "porsche-911",
+        "ford-mustang"
+      ],
+      "slug": "lamborghini-revuelto",
+      "specCategories": [
+        {
+          "items": [
+            {
+              "label": "Engine",
+              "value": "6.5-litre naturally aspirated V12, 6498 cc, DOHC"
+            },
+            {
+              "label": "Engine alone",
+              "value": "814 bhp @ 9250 rpm"
+            },
+            {
+              "label": "Combined output",
+              "value": "1001 bhp (V12 + 3 electric motors)"
+            },
+            {
+              "label": "Max torque",
+              "value": "725 Nm @ 6750 rpm"
+            },
+            {
+              "label": "Transmission",
+              "value": "8-speed dual-clutch automatic (DCT), paddle shift; AWD"
+            },
+            {
+              "label": "0–100 km/h",
+              "value": "2.5 s (claimed)"
+            },
+            {
+              "label": "Top speed",
+              "value": "350 kmph"
+            },
+            {
+              "label": "Mileage",
+              "value": "~10 kmpl (ARAI, per other sources)"
+            }
+          ],
+          "name": "Engine & Performance"
+        },
+        {
+          "items": [
+            {
+              "label": "Seating",
+              "value": "2 seats"
+            },
+            {
+              "label": "Ground clearance",
+              "value": "~107 mm"
+            },
+            {
+              "label": "Fuel tank",
+              "value": "90 litres"
+            },
+            {
+              "label": "Length × Width × Height",
+              "value": "4947 × 2266 × 1160 mm"
+            },
+            {
+              "label": "Wheelbase",
+              "value": "2779 mm (Lamborghini official)"
+            },
+            {
+              "label": "Kerb weight",
+              "value": "1772 kg"
+            }
+          ],
+          "name": "Capacity & Dimensions"
+        },
+        {
+          "items": [
+            {
+              "label": "Dynamics control",
+              "value": "LDVI"
+            },
+            {
+              "label": "Rear-wheel steering",
+              "value": "Yes"
+            },
+            {
+              "label": "Brakes",
+              "value": "Carbon-ceramic"
+            },
+            {
+              "label": "Front-axle lift",
+              "value": "Yes"
+            },
+            {
+              "label": "ADAS",
+              "value": "Adaptive cruise, lane departure warning"
+            },
+            {
+              "label": "Airbags",
+              "value": "5 (per other sources; not Global NCAP tested)"
+            }
+          ],
+          "name": "Safety & Dynamics"
+        }
+      ],
+      "status": "current",
+      "tagline": "A thousand and one horsepower. One spin.",
+      "transmission": "8-speed dual-clutch automatic (DCT), paddle shift; AWD",
+      "variants": [
+        {
+          "adds": [
+            "6.5L V12 + 3 electric motors, 1001 bhp combined",
+            "8-speed DCT, AWD",
+            "13 drive modes",
+            "Rear-wheel steering",
+            "Carbon-ceramic brakes"
+          ],
+          "name": "Standard",
+          "priceMaxLakh": 870,
+          "priceMinLakh": 870
+        }
+      ],
+      "year": 2025
     },
     {
-     "id": "terrain",
-     "text": "Terrain modes, electronic locking differential and brake locking differential.",
-     "title": "Terrain modes + 4x4",
-     "x": 0.24,
-     "y": 0.55
+      "bodyType": "Supercar",
+      "bootLitres": 132,
+      "brand": "Porsche",
+      "colours": [
+        "Python Green",
+        "Guards Red",
+        "GT Silver Metallic",
+        "Jet Black Metallic",
+        "White",
+        "Crayon",
+        "Racing Yellow",
+        "Shark Blue"
+      ],
+      "dataSource": "Porsche official technical data (finder.porsche.com)",
+      "dataStatus": "verified",
+      "dimensions": {
+        "lengthMm": 4519,
+        "widthMm": 1852,
+        "heightMm": 1298,
+        "wheelbaseMm": 2450
+      },
+      "discontinued": true,
+      "emiFrom": null,
+      "emiNote": null,
+      "engine": {
+        "displacementCc": 2981,
+        "fuel": "Petrol",
+        "powerBhp": 450,
+        "torqueNm": 530,
+        "type": "3.0-litre twin-turbo flat-6"
+      },
+      "features": [
+        "8-speed PDK",
+        "Porsche Traction Management AWD",
+        "PASM adaptive suspension",
+        "Apple CarPlay",
+        "Full-width rear light bar"
+      ],
+      "fuelTankLitres": 64,
+      "generation": "992.1 (2019-2024), pre-facelift Carrera 4S",
+      "groundClearanceMm": null,
+      "hotspotPreview": [],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": null,
+      "name": "Porsche 911 Carrera 4S (992)",
+      "notes": "992.1 Carrera 4S (2019-2024) rendered in Python Green; rear badge reads Carrera 4S. Price on request.",
+      "packColour": "Python Green",
+      "packStatus": "ready",
+      "performance": {
+        "topSpeedKmph": 306,
+        "zeroToHundred": 3.6
+      },
+      "priceExShowroom": {
+        "minLakh": null,
+        "maxLakh": null
+      },
+      "priceNote": "Price on request.",
+      "priceOnRoad": {
+        "city": "Mumbai",
+        "minLakh": null,
+        "maxLakh": null
+      },
+      "seating": 4,
+      "segment": "Supercar",
+      "similar": [
+        "lamborghini-revuelto",
+        "ford-mustang"
+      ],
+      "slug": "porsche-911",
+      "specCategories": [
+        {
+          "name": "Engine & Performance",
+          "items": [
+            {
+              "label": "Engine",
+              "value": "3.0-litre twin-turbo flat-6, 2981 cc"
+            },
+            {
+              "label": "Max power",
+              "value": "450 PS @ 6500 rpm"
+            },
+            {
+              "label": "Max torque",
+              "value": "530 Nm @ 2300-5000 rpm"
+            },
+            {
+              "label": "Transmission",
+              "value": "8-speed PDK; AWD"
+            },
+            {
+              "label": "0–100 km/h",
+              "value": "3.6 s (3.4 s with Sport Chrono)"
+            },
+            {
+              "label": "Top speed",
+              "value": "306 kmph"
+            }
+          ]
+        },
+        {
+          "name": "Capacity & Dimensions",
+          "items": [
+            {
+              "label": "Seating",
+              "value": "4 seats"
+            },
+            {
+              "label": "Doors",
+              "value": "2"
+            },
+            {
+              "label": "Boot (front)",
+              "value": "132 litres"
+            },
+            {
+              "label": "Fuel tank",
+              "value": "64 litres"
+            },
+            {
+              "label": "Length × Width × Height",
+              "value": "4519 × 1852 × 1298 mm"
+            },
+            {
+              "label": "Wheelbase",
+              "value": "2450 mm"
+            }
+          ]
+        },
+        {
+          "name": "Chassis",
+          "items": [
+            {
+              "label": "Suspension",
+              "value": "PASM adaptive suspension"
+            },
+            {
+              "label": "Drive",
+              "value": "All-wheel drive (PTM)"
+            }
+          ]
+        }
+      ],
+      "status": "discontinued",
+      "tagline": "The everyday supercar, all the way round.",
+      "transmission": "8-speed PDK; AWD",
+      "variants": [
+        {
+          "name": "Carrera 4S (992.1)",
+          "priceMinLakh": null,
+          "priceMaxLakh": null,
+          "adds": [
+            "450 PS twin-turbo flat-6",
+            "530 Nm",
+            "8-speed PDK, AWD",
+            "0-100 km/h 3.6 s"
+          ]
+        }
+      ],
+      "year": 2019
+    },
+    {
+      "bodyType": "Supercar",
+      "bootLitres": 382,
+      "brand": "Ford",
+      "colours": [
+        "Shadow Black",
+        "Race Red",
+        "Oxford White",
+        "Carbonized Grey Metallic",
+        "Vapour Blue Metallic",
+        "Molten Magenta Metallic"
+      ],
+      "dataSource": "Ford official technical specifications + MotorTrend",
+      "dataStatus": "verified",
+      "dimensions": {
+        "heightMm": 1402,
+        "lengthMm": 4818,
+        "wheelbaseMm": 2718,
+        "widthMm": 1918
+      },
+      "discontinued": false,
+      "emiFrom": null,
+      "emiNote": null,
+      "engine": {
+        "displacementCc": 5038,
+        "fuel": "Petrol",
+        "powerBhp": 500,
+        "torqueNm": 567,
+        "type": "5.0-litre Coyote V8 (Dark Horse)"
+      },
+      "features": [
+        "500 hp 5.0-litre Coyote V8",
+        "Tremec 6-speed manual with rev matching",
+        "MagneRide adaptive dampers",
+        "Brembo brakes",
+        "Torsen limited-slip differential",
+        "Launch control and Line Lock",
+        "13.2-inch digital cluster + 13.2-inch touchscreen",
+        "Selectable drive modes",
+        "Active valve performance exhaust",
+        "Rear-view camera",
+        "19-inch alloy wheels"
+      ],
+      "fuelTankLitres": 61,
+      "generation": "7th generation S650 (2024+)",
+      "groundClearanceMm": null,
+      "hotspotPreview": [],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": null,
+      "name": "Ford Mustang Dark Horse",
+      "notes": "Seventh-generation S650 Mustang (2024+), Dark Horse style. Never sold in India; the 360 pack renders this generation in black with a red interior. Specs are for the international Dark Horse; no Indian price exists.",
+      "packColour": "Black",
+      "packStatus": "ready",
+      "performance": {
+        "topSpeedKmph": 266,
+        "zeroToHundred": null
+      },
+      "priceExShowroom": {
+        "maxLakh": null,
+        "minLakh": null
+      },
+      "priceNote": "Never sold in India; price on request.",
+      "priceOnRoad": {
+        "city": "Mumbai",
+        "maxLakh": null,
+        "minLakh": null
+      },
+      "seating": 4,
+      "segment": "Supercar",
+      "similar": [
+        "lamborghini-revuelto",
+        "porsche-911"
+      ],
+      "slug": "ford-mustang",
+      "specCategories": [
+        {
+          "name": "Engine & Performance",
+          "items": [
+            {
+              "label": "Engine",
+              "value": "5.0-litre Coyote V8, 5038 cc"
+            },
+            {
+              "label": "Max power",
+              "value": "500 hp @ 7250 rpm"
+            },
+            {
+              "label": "Max torque",
+              "value": "567 Nm @ 4900 rpm"
+            },
+            {
+              "label": "Transmission",
+              "value": "Tremec 6-speed manual / 10-speed automatic; RWD"
+            },
+            {
+              "label": "0-60 mph",
+              "value": "3.7 s (auto) / 4.1 s (manual), MotorTrend"
+            },
+            {
+              "label": "Top speed",
+              "value": "266 kmph (165 mph)"
+            }
+          ]
+        },
+        {
+          "name": "Capacity & Dimensions",
+          "items": [
+            {
+              "label": "Seating",
+              "value": "4 seats (2+2)"
+            },
+            {
+              "label": "Boot space",
+              "value": "382 litres"
+            },
+            {
+              "label": "Fuel tank",
+              "value": "61 litres"
+            },
+            {
+              "label": "Length × Width × Height",
+              "value": "4818 × 1918 × 1402 mm"
+            },
+            {
+              "label": "Wheelbase",
+              "value": "2718 mm"
+            }
+          ]
+        },
+        {
+          "name": "Safety",
+          "items": [
+            {
+              "label": "Airbags",
+              "value": "Front, side and curtain"
+            },
+            {
+              "label": "ABS with EBD",
+              "value": "Yes"
+            },
+            {
+              "label": "Rear camera",
+              "value": "Yes"
+            },
+            {
+              "label": "Stability control",
+              "value": "Yes (AdvanceTrac)"
+            }
+          ]
+        }
+      ],
+      "status": "current",
+      "tagline": "500 horsepower. Dark Horse.",
+      "transmission": "6-speed manual (Tremec) / 10-speed automatic",
+      "variants": [
+        {
+          "adds": [
+            "500 hp Coyote V8",
+            "Tremec 6-speed manual",
+            "MagneRide dampers",
+            "Brembo brakes"
+          ],
+          "name": "Dark Horse",
+          "priceMaxLakh": null,
+          "priceMinLakh": null
+        }
+      ],
+      "year": 2024
+    },
+    {
+      "bodyType": "SUV",
+      "bootLitres": null,
+      "brand": "Brabus",
+      "colours": [
+        "Grey"
+      ],
+      "dataSource": "Brabus published figures",
+      "dataStatus": "indicative",
+      "dimensions": {
+        "heightMm": null,
+        "lengthMm": null,
+        "wheelbaseMm": null,
+        "widthMm": null
+      },
+      "discontinued": false,
+      "emiFrom": null,
+      "emiNote": null,
+      "engine": {
+        "displacementCc": 4000,
+        "fuel": "Petrol",
+        "powerBhp": 900,
+        "torqueNm": null,
+        "type": "4.0-litre V8 biturbo (900 hp / 662 kW)"
+      },
+      "features": [
+        "Carbon-fibre hood",
+        "Widebody arches",
+        "Roof spoiler",
+        "Side-exit exhausts",
+        "Leather interior"
+      ],
+      "fuelTankLitres": null,
+      "generation": "G900 Rocket Edition",
+      "groundClearanceMm": null,
+      "hotspotPreview": [],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": null,
+      "name": "Brabus G900 Rocket",
+      "notes": "No Indian ex-showroom price exists for the Brabus G900 Rocket, so no INR price is shown (priceExShowroom null renders as 'Price on request'). Figures are Brabus published figures; dataStatus indicative until Codex/Aaron confirm the final data entry. EMI calculator falls back to a placeholder loan amount in the current frontend when no price is set - hide or seed it deliberately at integration.",
+      "packColour": "Grey",
+      "packStatus": "ready",
+      "performance": {
+        "topSpeedKmph": 280,
+        "zeroToHundred": 3.7
+      },
+      "priceExShowroom": {
+        "maxLakh": null,
+        "minLakh": null
+      },
+      "priceNote": "No Indian ex-showroom price; price on request.",
+      "priceOnRoad": null,
+      "seating": 5,
+      "segment": "Supercar",
+      "similar": [
+        "lamborghini-revuelto",
+        "toyota-fortuner"
+      ],
+      "slug": "brabus-g900",
+      "specCategories": [
+        {
+          "items": [
+            {
+              "label": "Engine",
+              "value": "4.0-litre V8 biturbo, 4000 cc"
+            },
+            {
+              "label": "Power",
+              "value": "900 hp (662 kW)"
+            },
+            {
+              "label": "0–100 km/h",
+              "value": "3.7 s (claimed)"
+            },
+            {
+              "label": "Top speed",
+              "value": "280 kmph"
+            }
+          ],
+          "name": "Engine & Performance"
+        },
+        {
+          "items": [
+            {
+              "label": "Seating",
+              "value": "5 seats"
+            },
+            {
+              "label": "Body type",
+              "value": "Luxury SUV"
+            }
+          ],
+          "name": "Capacity & Dimensions"
+        }
+      ],
+      "status": "current",
+      "tagline": "900 horsepower. One spin.",
+      "transmission": "Automatic",
+      "variants": [
+        {
+          "adds": [
+            "4.0L V8 biturbo, 900 hp",
+            "Carbon-fibre hood",
+            "Widebody arches",
+            "Roof spoiler"
+          ],
+          "name": "Rocket Edition",
+          "priceMaxLakh": null,
+          "priceMinLakh": null
+        }
+      ],
+      "year": null
+    },
+    {
+      "bodyType": "Coupe",
+      "bootLitres": null,
+      "brand": "Ferrari",
+      "colours": [
+        "Rosso"
+      ],
+      "dataSource": "Ferrari published figures",
+      "dataStatus": "indicative",
+      "dimensions": {
+        "heightMm": null,
+        "lengthMm": null,
+        "wheelbaseMm": null,
+        "widthMm": null
+      },
+      "discontinued": false,
+      "emiFrom": null,
+      "emiNote": null,
+      "engine": {
+        "displacementCc": 6496,
+        "fuel": "Petrol",
+        "powerBhp": 829,
+        "torqueNm": 697,
+        "type": "6.5-litre naturally aspirated V12 (840 PS / 829 hp)"
+      },
+      "features": [
+        "Naturally aspirated V12",
+        "Carbon-fibre monocoque",
+        "Butterfly doors",
+        "Limited to 599 units"
+      ],
+      "fuelTankLitres": null,
+      "generation": "Icona series, limited to 599",
+      "groundClearanceMm": null,
+      "hotspotPreview": [],
+      "hotspots": [],
+      "lastRecorded": false,
+      "mileageKmpl": null,
+      "name": "Ferrari Daytona SP3",
+      "notes": "Limited-production Icona model with no Indian ex-showroom price, so no INR price is shown (priceExShowroom null renders as 'Price on request'). Figures are Ferrari published figures; dataStatus indicative.",
+      "packColour": "Rosso",
+      "packStatus": "ready",
+      "performance": {
+        "topSpeedKmph": 340,
+        "zeroToHundred": 2.85
+      },
+      "priceExShowroom": {
+        "maxLakh": null,
+        "minLakh": null
+      },
+      "priceNote": "No Indian ex-showroom price; price on request.",
+      "priceOnRoad": null,
+      "seating": 2,
+      "segment": "Supercar",
+      "similar": [
+        "lamborghini-revuelto",
+        "brabus-g900"
+      ],
+      "slug": "ferrari-daytona-sp3",
+      "specCategories": [
+        {
+          "name": "Engine & Performance",
+          "items": [
+            {
+              "label": "Engine",
+              "value": "6.5-litre naturally aspirated V12, 6496 cc"
+            },
+            {
+              "label": "Power",
+              "value": "840 PS (829 hp)"
+            },
+            {
+              "label": "Torque",
+              "value": "697 Nm"
+            },
+            {
+              "label": "0–100 km/h",
+              "value": "2.85 s (claimed)"
+            },
+            {
+              "label": "Top speed",
+              "value": "340 kmph"
+            }
+          ]
+        },
+        {
+          "name": "Capacity & Dimensions",
+          "items": [
+            {
+              "label": "Seating",
+              "value": "2 seats"
+            },
+            {
+              "label": "Body type",
+              "value": "Coupe"
+            }
+          ]
+        }
+      ],
+      "status": "current",
+      "tagline": "V12. One spin.",
+      "transmission": "7-speed dual-clutch automatic",
+      "variants": [
+        {
+          "name": "SP3",
+          "priceMaxLakh": null,
+          "priceMinLakh": null,
+          "adds": [
+            "6.5L V12, 840 PS",
+            "Carbon-fibre monocoque",
+            "Limited to 599 units"
+          ]
+        }
+      ],
+      "year": null
     }
-   ],
-   "hotspots": [],
-   "lastRecorded": false,
-   "mileageKmpl": "10.2 (petrol, ARAI) / 13 (diesel, ARAI)",
-   "name": "Mahindra Thar",
-   "notes": "3-door Thar was facelifted in September 2026 and is now listed on CarWale as the Thar OG.",
-   "packColour": "Stealth Black",
-   "packStatus": "coming-soon",
-   "performance": {
-    "topSpeedKmph": null,
-    "zeroToHundred": null
-   },
-   "priceExShowroom": {
-    "maxLakh": 18.99,
-    "minLakh": 10.32
-   },
-   "priceNote": "Thar OG ex-showroom; pre-facelift Thar Rs 10.32 – 18.00 Lakh.",
-   "priceOnRoad": {
-    "city": "Mumbai",
-    "maxLakh": 23.07,
-    "minLakh": 12.5
-   },
-   "seating": 4,
-   "segment": "Indian",
-   "similar": [
-    "tata-nexon",
-    "toyota-fortuner"
-   ],
-   "slug": "mahindra-thar",
-   "specCategories": [
-    {
-     "items": [
-      {
-       "label": "Engines",
-       "value": "2.0L mStallion petrol (150–159 bhp); 1.5L diesel (118 bhp); 2.2L mHawk diesel (132–150 bhp)"
-      },
-      {
-       "label": "Max power",
-       "value": "150 bhp (petrol MT) / 159 bhp (petrol AT)"
-      },
-      {
-       "label": "Max torque",
-       "value": "300–330 Nm"
-      },
-      {
-       "label": "Transmission",
-       "value": "6-speed manual / 6-speed torque-converter automatic"
-      },
-      {
-       "label": "Drivetrain",
-       "value": "2WD and 4WD"
-      },
-      {
-       "label": "Mileage (ARAI)",
-       "value": "10.2 kmpl petrol / 13 kmpl diesel"
-      },
-      {
-       "label": "Real-world mileage",
-       "value": "11.98 kmpl city, 17.78 kmpl highway (CarWale test, 4WD 2.2 diesel)"
-      },
-      {
-       "label": "Water-wading depth",
-       "value": "650 mm"
-      }
-     ],
-     "name": "Engine & Performance"
-    },
-    {
-     "items": [
-      {
-       "label": "Seating",
-       "value": "4 seats"
-      },
-      {
-       "label": "Boot space",
-       "value": "235 litres"
-      },
-      {
-       "label": "Ground clearance",
-       "value": "232 mm (OG) / 226 mm (pre-facelift)"
-      },
-      {
-       "label": "Fuel tank",
-       "value": "57 litres"
-      },
-      {
-       "label": "Length × Width × Height",
-       "value": "3995 × 1870 × 1855 mm"
-      },
-      {
-       "label": "Wheelbase",
-       "value": "2450 mm"
-      }
-     ],
-     "name": "Capacity & Dimensions"
-    },
-    {
-     "items": [
-      {
-       "label": "Airbags",
-       "value": "6 (OG)"
-      },
-      {
-       "label": "ABS with EBD",
-       "value": "Yes"
-      },
-      {
-       "label": "ESP",
-       "value": "Yes, with hill descent control"
-      },
-      {
-       "label": "TPMS",
-       "value": "Yes"
-      },
-      {
-       "label": "Rear parking sensors + camera",
-       "value": "Yes (ZXT)"
-      }
-     ],
-     "name": "Safety"
-    },
-    {
-     "items": [
-      {
-       "label": "Touchscreen",
-       "value": "10.25-inch HD"
-      },
-      {
-       "label": "Phone integration",
-       "value": "Wireless Apple CarPlay / Android Auto"
-      },
-      {
-       "label": "Cruise control",
-       "value": "Yes"
-      },
-      {
-       "label": "Wireless charger",
-       "value": "Yes"
-      },
-      {
-       "label": "Rear AC vents + USB-C",
-       "value": "Yes"
-      }
-     ],
-     "name": "Comfort & Convenience"
-    }
-   ],
-   "status": "current",
-   "tagline": "The icon that goes anywhere.",
-   "transmission": "6-speed manual / 6-speed torque-converter automatic; 2WD & 4WD",
-   "variants": [
-    {
-     "adds": [
-      "Base trim — 2.0L petrol / 1.5L diesel",
-      "4x4 hardware",
-      "Washable floor with drain plugs"
-     ],
-     "name": "AXT",
-     "priceMaxLakh": 10.32,
-     "priceMinLakh": 10.32
-    },
-    {
-     "adds": [
-      "10.25-inch HD touchscreen",
-      "Wireless Apple CarPlay / Android Auto",
-      "Cruise control",
-      "18-inch alloy wheels"
-     ],
-     "name": "LXT",
-     "priceMaxLakh": 18.0,
-     "priceMinLakh": 12.99
-    },
-    {
-     "adds": [
-      "6 airbags",
-      "Rear-view camera + rear parking sensors",
-      "19-inch diamond-cut alloys",
-      "Leatherette upholstery",
-      "LED light package"
-     ],
-     "name": "ZXT",
-     "priceMaxLakh": 18.99,
-     "priceMinLakh": 13.99
-    }
-   ],
-   "year": 2026
-  },
-  {
-   "bodyType": "SUV",
-   "bootLitres": 350,
-   "brand": "Tata",
-   "colours": [
-    "Etna Orange",
-    "Calgary White",
-    "Daytona Grey",
-    "Flame Red",
-    "Pure Silver",
-    "Tectonic Blue",
-    "Foliage Green"
-   ],
-   "dataSource": "Tata Motors brochure (2020-2023) + HT Auto",
-   "dataStatus": "verified",
-   "dimensions": {
-    "heightMm": 1606,
-    "lengthMm": 3993,
-    "wheelbaseMm": 2498,
-    "widthMm": 1811
-   },
-   "discontinued": true,
-   "emiFrom": null,
-   "emiNote": null,
-   "engine": {
-    "displacementCc": 1199,
-    "fuel": "Petrol / Diesel",
-    "powerBhp": 120,
-    "torqueNm": 170,
-    "type": "1.2L Revotron turbo petrol / 1.5L Revotorq diesel"
-   },
-   "features": [
-    "5-star Global NCAP safety rating",
-    "Tri-arrow DRLs with projector headlamps",
-    "7-inch touchscreen infotainment",
-    "Harman audio system",
-    "Drive modes: Eco, City, Sport",
-    "Rear parking camera",
-    "Electric sunroof (higher trims)",
-    "Connected-car tech (iRA, higher trims)",
-    "Cruise control"
-   ],
-   "fuelTankLitres": 44,
-   "generation": "2020-2023 (pre-facelift)",
-   "groundClearanceMm": 209,
-   "hotspotPreview": [],
-   "hotspots": [],
-   "lastRecorded": true,
-   "mileageKmpl": "17 (petrol) / 21.5 (diesel), ARAI",
-   "name": "Tata Nexon",
-   "notes": "Pre-facelift Nexon (2020-2023), discontinued when the 2023 facelift launched. The 360 pack renders this generation in orange with a white roof; specs and prices are for the 2020-2023 car, not the current facelift.",
-   "packColour": "Orange",
-   "packStatus": "ready",
-   "performance": {
-    "topSpeedKmph": null,
-    "zeroToHundred": null
-   },
-   "priceExShowroom": {
-    "maxLakh": 13.24,
-    "minLakh": 7.0
-   },
-   "priceNote": "Last recorded ex-showroom range for the 2020-2023 Nexon (discontinued).",
-   "priceOnRoad": {
-    "city": "Mumbai",
-    "maxLakh": null,
-    "minLakh": null
-   },
-   "seating": 5,
-   "segment": "Indian",
-   "similar": [
-    "mahindra-thar",
-    "toyota-fortuner"
-   ],
-   "slug": "tata-nexon",
-   "specCategories": [
-    {
-     "name": "Engine & Performance",
-     "items": [
-      {
-       "label": "Engines",
-       "value": "1.2L Revotron turbo petrol (120 PS); 1.5L Revotorq diesel (110 PS)"
-      },
-      {
-       "label": "Max power",
-       "value": "120 PS (petrol) / 110 PS (diesel)"
-      },
-      {
-       "label": "Max torque",
-       "value": "170 Nm (petrol) / 260 Nm (diesel)"
-      },
-      {
-       "label": "Transmission",
-       "value": "6-speed manual / 6-speed AMT"
-      },
-      {
-       "label": "Mileage (ARAI)",
-       "value": "17 kmpl (petrol) / 21.5 kmpl (diesel)"
-      }
-     ]
-    },
-    {
-     "name": "Capacity & Dimensions",
-     "items": [
-      {
-       "label": "Seating",
-       "value": "5 seats"
-      },
-      {
-       "label": "Boot space",
-       "value": "350 litres"
-      },
-      {
-       "label": "Ground clearance",
-       "value": "209 mm"
-      },
-      {
-       "label": "Fuel tank",
-       "value": "44 litres"
-      },
-      {
-       "label": "Length × Width × Height",
-       "value": "3993 × 1811 × 1606 mm"
-      },
-      {
-       "label": "Wheelbase",
-       "value": "2498 mm"
-      }
-     ]
-    },
-    {
-     "name": "Safety",
-     "items": [
-      {
-       "label": "Global NCAP",
-       "value": "5-star"
-      },
-      {
-       "label": "Airbags",
-       "value": "Dual front standard"
-      },
-      {
-       "label": "Rear camera",
-       "value": "Yes (higher trims)"
-      },
-      {
-       "label": "ESP",
-       "value": "Yes"
-      }
-     ]
-    }
-   ],
-   "status": "discontinued",
-   "tagline": "Five stars. Every drive.",
-   "transmission": "6-speed manual / 6-speed AMT",
-   "variants": [
-    {
-     "adds": [
-      "Base trim",
-      "Tri-arrow DRLs",
-      "Drive modes"
-     ],
-     "name": "XE",
-     "priceMaxLakh": null,
-     "priceMinLakh": 7.0
-    },
-    {
-     "adds": [
-      "Touchscreen infotainment",
-      "Rear power windows",
-      "Roof rails"
-     ],
-     "name": "XM",
-     "priceMaxLakh": null,
-     "priceMinLakh": null
-    },
-    {
-     "adds": [
-      "16-inch diamond-cut alloys",
-      "Harman audio",
-      "Rear camera"
-     ],
-     "name": "XZ",
-     "priceMaxLakh": null,
-     "priceMinLakh": null
-    },
-    {
-     "adds": [
-      "Top trim",
-      "Sunroof options",
-      "Connected-car tech"
-     ],
-     "name": "XZ+",
-     "priceMaxLakh": 13.24,
-     "priceMinLakh": null
-    }
-   ],
-   "year": 2020
-  },
-  {
-   "bodyType": "SUV",
-   "bootLitres": 296,
-   "brand": "Toyota",
-   "colours": [
-    "Sparkling Black Crystal Shine",
-    "Super White",
-    "Attitude Black",
-    "Avant-Garde Bronze",
-    "Platinum White Pearl",
-    "Silver Metallic"
-   ],
-   "dataSource": "CarWale",
-   "dataStatus": "verified",
-   "dimensions": {
-    "heightMm": 1835,
-    "lengthMm": 4795,
-    "wheelbaseMm": 2745,
-    "widthMm": 1855
-   },
-   "discontinued": false,
-   "emiFrom": 66464,
-   "emiNote": "EMI from ~Rs 66,464/month for 5 years (base 4x2 petrol, CarWale comparison pages).",
-   "engine": {
-    "displacementCc": 2755,
-    "fuel": "Petrol / Diesel",
-    "powerBhp": 201,
-    "torqueNm": 500,
-    "type": "2.7L petrol / 2.8L turbo diesel / 2.8L mild-hybrid diesel"
-   },
-   "features": [
-    "8-inch infotainment touchscreen with wireless Apple CarPlay/Android Auto",
-    "7 airbags standard",
-    "360° camera (higher trims)",
-    "LED headlamps with DRLs",
-    "Powered tailgate",
-    "Dual-zone climate control",
-    "Powered driver seat",
-    "Cruise control",
-    "Drive modes (Eco/Normal/Sport) + 4x4 terrain modes",
-    "Wireless charger",
-    "Connected-car tech",
-    "18-inch alloy wheels"
-   ],
-   "fuelTankLitres": 80,
-   "generation": "Current model (13 variants)",
-   "groundClearanceMm": 225,
-   "hotspotPreview": [
-    {
-     "id": "lights",
-     "text": "LED headlamps with daytime running lights.",
-     "title": "LED headlamps with DRLs",
-     "x": 0.77,
-     "y": 0.52
-    },
-    {
-     "id": "wheels",
-     "text": "18-inch alloy wheels across the range.",
-     "title": "18-inch alloy wheels",
-     "x": 0.669,
-     "y": 0.711
-    },
-    {
-     "id": "camera",
-     "text": "360° camera on the higher trims.",
-     "title": "360° camera",
-     "x": 0.5,
-     "y": 0.4
-    },
-    {
-     "id": "tailgate",
-     "text": "Powered tailgate with height memory.",
-     "title": "Powered tailgate",
-     "x": 0.24,
-     "y": 0.55
-    }
-   ],
-   "hotspots": [],
-   "lastRecorded": false,
-   "mileageKmpl": "10.3 (petrol, ARAI) / 14.4 (diesel, ARAI)",
-   "name": "Toyota Fortuner",
-   "notes": "VRZ trim does not exist in India — the 3D model is sold as 'Fortuner VRZ' (a Southeast Asian trim). Renders should match the Indian Fortuner. The model's 4,547,000 faces / 734 MB .blend is extremely heavy and likely needs decimation before rendering.",
-   "packColour": "Platinum White Pearl",
-   "packStatus": "coming-soon",
-   "performance": {
-    "topSpeedKmph": 180,
-    "zeroToHundred": 10.4
-   },
-   "priceExShowroom": {
-    "maxLakh": 50.97,
-    "minLakh": 35.11
-   },
-   "priceNote": "Base variant on-road Mumbai Rs 42.05 Lakh (includes RTO Rs 4.91 Lakh, insurance Rs 1.67 Lakh).",
-   "priceOnRoad": {
-    "city": "Mumbai",
-    "maxLakh": 61.82,
-    "minLakh": 42.05
-   },
-   "seating": 7,
-   "segment": "Indian",
-   "similar": [
-    "mahindra-thar",
-    "tata-nexon"
-   ],
-   "slug": "toyota-fortuner",
-   "specCategories": [
-    {
-     "items": [
-      {
-       "label": "Engines",
-       "value": "2.7L petrol (164 bhp); 2.8L turbo diesel (201 bhp); 2.8L mild-hybrid diesel (201 bhp)"
-      },
-      {
-       "label": "Max power",
-       "value": "201 bhp @ 3400 rpm (diesel)"
-      },
-      {
-       "label": "Max torque",
-       "value": "420 Nm (manual) / 500 Nm (automatic)"
-      },
-      {
-       "label": "Transmission",
-       "value": "6-speed manual / 6-speed torque-converter automatic"
-      },
-      {
-       "label": "Drivetrain",
-       "value": "2WD and 4WD"
-      },
-      {
-       "label": "Mileage (ARAI)",
-       "value": "10.3 kmpl petrol / 14.4 kmpl diesel / 14.6 kmpl mild hybrid"
-      },
-      {
-       "label": "0–100 km/h",
-       "value": "~10.4–11.2 s (carandbike; CarWale does not list a figure)"
-      },
-      {
-       "label": "Top speed",
-       "value": "~180 kmph"
-      }
-     ],
-     "name": "Engine & Performance"
-    },
-    {
-     "items": [
-      {
-       "label": "Seating",
-       "value": "7 seats"
-      },
-      {
-       "label": "Boot space",
-       "value": "296 litres (expandable, third row folded)"
-      },
-      {
-       "label": "Ground clearance",
-       "value": "225 mm"
-      },
-      {
-       "label": "Fuel tank",
-       "value": "80 litres"
-      },
-      {
-       "label": "Length × Width × Height",
-       "value": "4795 × 1855 × 1835 mm"
-      },
-      {
-       "label": "Wheelbase",
-       "value": "2745 mm"
-      }
-     ],
-     "name": "Capacity & Dimensions"
-    },
-    {
-     "items": [
-      {
-       "label": "ANCAP rating",
-       "value": "5-star"
-      },
-      {
-       "label": "Airbags",
-       "value": "7"
-      },
-      {
-       "label": "ABS with EBD",
-       "value": "Yes"
-      },
-      {
-       "label": "VSC with brake assist",
-       "value": "Yes"
-      },
-      {
-       "label": "Traction control",
-       "value": "Yes"
-      },
-      {
-       "label": "Rear parking sensors",
-       "value": "Yes"
-      }
-     ],
-     "name": "Safety"
-    }
-   ],
-   "status": "current",
-   "tagline": "The one that rules every road.",
-   "transmission": "6-speed manual / 6-speed torque-converter automatic; 2WD & 4WD",
-   "variants": [
-    {
-     "adds": [
-      "Base trim",
-      "2.7L petrol",
-      "6-speed automatic"
-     ],
-     "name": "4x2 Petrol 2.7L AT",
-     "priceMaxLakh": 35.11,
-     "priceMinLakh": 35.11
-    },
-    {
-     "adds": [
-      "2.8L turbo diesel, 201 bhp",
-      "6-speed manual"
-     ],
-     "name": "4x2 Diesel 2.8L MT",
-     "priceMaxLakh": 35.75,
-     "priceMinLakh": 35.75
-    },
-    {
-     "adds": [
-      "Black-themed styling (launched 13 Oct 2026)",
-      "Diesel manual"
-     ],
-     "name": "Leader Edition 2WD Diesel MT",
-     "priceMaxLakh": 36.51,
-     "priceMinLakh": 36.51
-    },
-    {
-     "adds": [
-      "500 Nm automatic",
-      "6-speed torque-converter"
-     ],
-     "name": "4x2 Diesel 2.8L AT",
-     "priceMaxLakh": 37.99,
-     "priceMinLakh": 37.99
-    },
-    {
-     "adds": [
-      "Mild-hybrid diesel",
-      "4WD with terrain modes"
-     ],
-     "name": "4x4 Mild Hybrid Diesel AT",
-     "priceMaxLakh": 43.55,
-     "priceMinLakh": 43.55
-    },
-    {
-     "adds": [
-      "Top trim",
-      "Sportier trim, paddle shifters, GR badging",
-      "On-road Mumbai Rs 61.82 Lakh"
-     ],
-     "name": "GR-S 4WD Diesel AT",
-     "priceMaxLakh": 50.97,
-     "priceMinLakh": 50.97
-    }
-   ],
-   "year": 2026
-  },
-  {
-   "bodyType": "Supercar",
-   "bootLitres": null,
-   "brand": "Lamborghini",
-   "colours": [
-    "Arancio Borealis",
-    "Bianco Icarus",
-    "Bianco Monocerus",
-    "Blu Astraeus",
-    "Blu Eleos",
-    "Giallo Auge",
-    "Giallo Inti",
-    "Grigio Keres",
-    "Grigio Nimbus",
-    "Marrone Alcestis",
-    "Nero Helene",
-    "Nero Noctis",
-    "Rosso Anteros",
-    "Rosso Mars",
-    "Verde Lares",
-    "Verde Mantis"
-   ],
-   "dataSource": "CarWale",
-   "dataStatus": "verified",
-   "dimensions": {
-    "heightMm": 1160,
-    "lengthMm": 4947,
-    "wheelbaseMm": 2779,
-    "widthMm": 2266
-   },
-   "discontinued": false,
-   "emiFrom": null,
-   "emiNote": "Not listed on CarWale for the Revuelto — use the EMI calculator below.",
-   "engine": {
-    "displacementCc": 6498,
-    "fuel": "Petrol",
-    "powerBhp": 1001,
-    "torqueNm": 725,
-    "type": "6.5-litre naturally aspirated V12 + 3 electric motors (1001 bhp combined)"
-   },
-   "features": [
-    "12.3-inch digital instrument cluster + 8.4-inch central touchscreen + 9.1-inch passenger display",
-    "Amazon Alexa",
-    "Wireless Apple CarPlay / Android Auto",
-    "13 drive modes (Città / Strada / Sport / Corsa × Recharge / Hybrid / Performance)",
-    "Lamborghini Dinamica Veicolo Integrata (LDVI)",
-    "Rear-wheel steering",
-    "Carbon-ceramic brakes",
-    "Front-axle lift system",
-    "ADAS (adaptive cruise, lane departure warning)",
-    "LED headlights",
-    "Dual-zone climate",
-    "Leather/Alcantara interior"
-   ],
-   "fuelTankLitres": 90,
-   "generation": "Current flagship V12 hybrid",
-   "groundClearanceMm": 107,
-   "hotspotPreview": [
-    {
-     "id": "brakes",
-     "text": "Carbon-ceramic brakes, standard on the Revuelto.",
-     "title": "Carbon-ceramic brakes",
-     "x": 0.669,
-     "y": 0.711
-    },
-    {
-     "id": "powertrain",
-     "text": "6.5-litre V12 plus three electric motors — 1001 bhp combined.",
-     "title": "V12 + 3 motors, 1001 bhp",
-     "x": 0.5,
-     "y": 0.4
-    },
-    {
-     "id": "lift",
-     "text": "Front-axle lift raises the nose for speed bumps and ramps.",
-     "title": "Front-axle lift system",
-     "x": 0.77,
-     "y": 0.55
-    },
-    {
-     "id": "steering",
-     "text": "Rear-wheel steering for agility at low speed and stability at high speed.",
-     "title": "Rear-wheel steering",
-     "x": 0.24,
-     "y": 0.55
-    }
-   ],
-   "hotspots": [],
-   "lastRecorded": false,
-   "mileageKmpl": "~10 (ARAI, per other sources)",
-   "name": "Lamborghini Revuelto",
-   "notes": "Single Standard variant. Keep the two prices labelled separately (ex-showroom Rs 8.70 Cr vs on-road Mumbai Rs 10.91 Cr). Boot space is unsettled across sources (158 L vs 140 L) and is left out rather than guessed.",
-   "packColour": "Arancio Borealis",
-   "packStatus": "coming-soon",
-   "performance": {
-    "topSpeedKmph": 350,
-    "zeroToHundred": 2.5
-   },
-   "priceExShowroom": {
-    "maxLakh": 870,
-    "minLakh": 870
-   },
-   "priceNote": "Rs 8.70 Crore is the average ex-showroom price; Rs 10.91 Crore is the on-road Mumbai price — two different numbers, never one as the other.",
-   "priceOnRoad": {
-    "city": "Mumbai",
-    "maxLakh": 1091,
-    "minLakh": 1091
-   },
-   "seating": 2,
-   "segment": "Supercar",
-   "similar": [
-    "porsche-911",
-    "ford-mustang"
-   ],
-   "slug": "lamborghini-revuelto",
-   "specCategories": [
-    {
-     "items": [
-      {
-       "label": "Engine",
-       "value": "6.5-litre naturally aspirated V12, 6498 cc, DOHC"
-      },
-      {
-       "label": "Engine alone",
-       "value": "814 bhp @ 9250 rpm"
-      },
-      {
-       "label": "Combined output",
-       "value": "1001 bhp (V12 + 3 electric motors)"
-      },
-      {
-       "label": "Max torque",
-       "value": "725 Nm @ 6750 rpm"
-      },
-      {
-       "label": "Transmission",
-       "value": "8-speed dual-clutch automatic (DCT), paddle shift; AWD"
-      },
-      {
-       "label": "0–100 km/h",
-       "value": "2.5 s (claimed)"
-      },
-      {
-       "label": "Top speed",
-       "value": "350 kmph"
-      },
-      {
-       "label": "Mileage",
-       "value": "~10 kmpl (ARAI, per other sources)"
-      }
-     ],
-     "name": "Engine & Performance"
-    },
-    {
-     "items": [
-      {
-       "label": "Seating",
-       "value": "2 seats"
-      },
-      {
-       "label": "Ground clearance",
-       "value": "~107 mm"
-      },
-      {
-       "label": "Fuel tank",
-       "value": "90 litres"
-      },
-      {
-       "label": "Length × Width × Height",
-       "value": "4947 × 2266 × 1160 mm"
-      },
-      {
-       "label": "Wheelbase",
-       "value": "2779 mm (Lamborghini official)"
-      },
-      {
-       "label": "Kerb weight",
-       "value": "1772 kg"
-      }
-     ],
-     "name": "Capacity & Dimensions"
-    },
-    {
-     "items": [
-      {
-       "label": "Dynamics control",
-       "value": "LDVI"
-      },
-      {
-       "label": "Rear-wheel steering",
-       "value": "Yes"
-      },
-      {
-       "label": "Brakes",
-       "value": "Carbon-ceramic"
-      },
-      {
-       "label": "Front-axle lift",
-       "value": "Yes"
-      },
-      {
-       "label": "ADAS",
-       "value": "Adaptive cruise, lane departure warning"
-      },
-      {
-       "label": "Airbags",
-       "value": "5 (per other sources; not Global NCAP tested)"
-      }
-     ],
-     "name": "Safety & Dynamics"
-    }
-   ],
-   "status": "current",
-   "tagline": "A thousand and one horsepower. One spin.",
-   "transmission": "8-speed dual-clutch automatic (DCT), paddle shift; AWD",
-   "variants": [
-    {
-     "adds": [
-      "6.5L V12 + 3 electric motors, 1001 bhp combined",
-      "8-speed DCT, AWD",
-      "13 drive modes",
-      "Rear-wheel steering",
-      "Carbon-ceramic brakes"
-     ],
-     "name": "Standard",
-     "priceMaxLakh": 870,
-     "priceMinLakh": 870
-    }
-   ],
-   "year": 2025
-  },
-  {
-   "bodyType": "Supercar",
-   "bootLitres": 132,
-   "brand": "Porsche",
-   "colours": [
-    "Python Green",
-    "Guards Red",
-    "GT Silver Metallic",
-    "Jet Black Metallic",
-    "White",
-    "Crayon",
-    "Racing Yellow",
-    "Shark Blue"
-   ],
-   "dataSource": "Porsche official technical data (finder.porsche.com)",
-   "dataStatus": "verified",
-   "dimensions": {
-    "lengthMm": 4519,
-    "widthMm": 1852,
-    "heightMm": 1298,
-    "wheelbaseMm": 2450
-   },
-   "discontinued": true,
-   "emiFrom": null,
-   "emiNote": null,
-   "engine": {
-    "displacementCc": 2981,
-    "fuel": "Petrol",
-    "powerBhp": 450,
-    "torqueNm": 530,
-    "type": "3.0-litre twin-turbo flat-6"
-   },
-   "features": [
-    "8-speed PDK",
-    "Porsche Traction Management AWD",
-    "PASM adaptive suspension",
-    "Apple CarPlay",
-    "Full-width rear light bar"
-   ],
-   "fuelTankLitres": 64,
-   "generation": "992.1 (2019-2024), pre-facelift Carrera 4S",
-   "groundClearanceMm": null,
-   "hotspotPreview": [],
-   "hotspots": [],
-   "lastRecorded": false,
-   "mileageKmpl": null,
-   "name": "Porsche 911 Carrera 4S (992)",
-   "notes": "992.1 Carrera 4S (2019-2024) rendered in Python Green; rear badge reads Carrera 4S. Price on request.",
-   "packColour": "Python Green",
-   "packStatus": "ready",
-   "performance": {
-    "topSpeedKmph": 306,
-    "zeroToHundred": 3.6
-   },
-   "priceExShowroom": {
-    "minLakh": null,
-    "maxLakh": null
-   },
-   "priceNote": "Price on request.",
-   "priceOnRoad": {
-    "city": "Mumbai",
-    "minLakh": null,
-    "maxLakh": null
-   },
-   "seating": 4,
-   "segment": "Supercar",
-   "similar": [
-    "lamborghini-revuelto",
-    "ford-mustang"
-   ],
-   "slug": "porsche-911",
-   "specCategories": [
-    {
-     "name": "Engine & Performance",
-     "items": [
-      {
-       "label": "Engine",
-       "value": "3.0-litre twin-turbo flat-6, 2981 cc"
-      },
-      {
-       "label": "Max power",
-       "value": "450 PS @ 6500 rpm"
-      },
-      {
-       "label": "Max torque",
-       "value": "530 Nm @ 2300-5000 rpm"
-      },
-      {
-       "label": "Transmission",
-       "value": "8-speed PDK; AWD"
-      },
-      {
-       "label": "0–100 km/h",
-       "value": "3.6 s (3.4 s with Sport Chrono)"
-      },
-      {
-       "label": "Top speed",
-       "value": "306 kmph"
-      }
-     ]
-    },
-    {
-     "name": "Capacity & Dimensions",
-     "items": [
-      {
-       "label": "Seating",
-       "value": "4 seats"
-      },
-      {
-       "label": "Doors",
-       "value": "2"
-      },
-      {
-       "label": "Boot (front)",
-       "value": "132 litres"
-      },
-      {
-       "label": "Fuel tank",
-       "value": "64 litres"
-      },
-      {
-       "label": "Length × Width × Height",
-       "value": "4519 × 1852 × 1298 mm"
-      },
-      {
-       "label": "Wheelbase",
-       "value": "2450 mm"
-      }
-     ]
-    },
-    {
-     "name": "Chassis",
-     "items": [
-      {
-       "label": "Suspension",
-       "value": "PASM adaptive suspension"
-      },
-      {
-       "label": "Drive",
-       "value": "All-wheel drive (PTM)"
-      }
-     ]
-    }
-   ],
-   "status": "discontinued",
-   "tagline": "The everyday supercar, all the way round.",
-   "transmission": "8-speed PDK; AWD",
-   "variants": [
-    {
-     "name": "Carrera 4S (992.1)",
-     "priceMinLakh": null,
-     "priceMaxLakh": null,
-     "adds": [
-      "450 PS twin-turbo flat-6",
-      "530 Nm",
-      "8-speed PDK, AWD",
-      "0-100 km/h 3.6 s"
-     ]
-    }
-   ],
-   "year": 2019
-  },
-  {
-   "bodyType": "Supercar",
-   "bootLitres": 382,
-   "brand": "Ford",
-   "colours": [
-    "Shadow Black",
-    "Race Red",
-    "Oxford White",
-    "Carbonized Grey Metallic",
-    "Vapour Blue Metallic",
-    "Molten Magenta Metallic"
-   ],
-   "dataSource": "Ford official technical specifications + MotorTrend",
-   "dataStatus": "verified",
-   "dimensions": {
-    "heightMm": 1402,
-    "lengthMm": 4818,
-    "wheelbaseMm": 2718,
-    "widthMm": 1918
-   },
-   "discontinued": false,
-   "emiFrom": null,
-   "emiNote": null,
-   "engine": {
-    "displacementCc": 5038,
-    "fuel": "Petrol",
-    "powerBhp": 500,
-    "torqueNm": 567,
-    "type": "5.0-litre Coyote V8 (Dark Horse)"
-   },
-   "features": [
-    "500 hp 5.0-litre Coyote V8",
-    "Tremec 6-speed manual with rev matching",
-    "MagneRide adaptive dampers",
-    "Brembo brakes",
-    "Torsen limited-slip differential",
-    "Launch control and Line Lock",
-    "13.2-inch digital cluster + 13.2-inch touchscreen",
-    "Selectable drive modes",
-    "Active valve performance exhaust",
-    "Rear-view camera",
-    "19-inch alloy wheels"
-   ],
-   "fuelTankLitres": 61,
-   "generation": "7th generation S650 (2024+)",
-   "groundClearanceMm": null,
-   "hotspotPreview": [],
-   "hotspots": [],
-   "lastRecorded": false,
-   "mileageKmpl": null,
-   "name": "Ford Mustang Dark Horse",
-   "notes": "Seventh-generation S650 Mustang (2024+), Dark Horse style. Never sold in India; the 360 pack renders this generation in black with a red interior. Specs are for the international Dark Horse; no Indian price exists.",
-   "packColour": "Black",
-   "packStatus": "ready",
-   "performance": {
-    "topSpeedKmph": 266,
-    "zeroToHundred": null
-   },
-   "priceExShowroom": {
-    "maxLakh": null,
-    "minLakh": null
-   },
-   "priceNote": "Never sold in India; price on request.",
-   "priceOnRoad": {
-    "city": "Mumbai",
-    "maxLakh": null,
-    "minLakh": null
-   },
-   "seating": 4,
-   "segment": "Supercar",
-   "similar": [
-    "lamborghini-revuelto",
-    "porsche-911"
-   ],
-   "slug": "ford-mustang",
-   "specCategories": [
-    {
-     "name": "Engine & Performance",
-     "items": [
-      {
-       "label": "Engine",
-       "value": "5.0-litre Coyote V8, 5038 cc"
-      },
-      {
-       "label": "Max power",
-       "value": "500 hp @ 7250 rpm"
-      },
-      {
-       "label": "Max torque",
-       "value": "567 Nm @ 4900 rpm"
-      },
-      {
-       "label": "Transmission",
-       "value": "Tremec 6-speed manual / 10-speed automatic; RWD"
-      },
-      {
-       "label": "0-60 mph",
-       "value": "3.7 s (auto) / 4.1 s (manual), MotorTrend"
-      },
-      {
-       "label": "Top speed",
-       "value": "266 kmph (165 mph)"
-      }
-     ]
-    },
-    {
-     "name": "Capacity & Dimensions",
-     "items": [
-      {
-       "label": "Seating",
-       "value": "4 seats (2+2)"
-      },
-      {
-       "label": "Boot space",
-       "value": "382 litres"
-      },
-      {
-       "label": "Fuel tank",
-       "value": "61 litres"
-      },
-      {
-       "label": "Length × Width × Height",
-       "value": "4818 × 1918 × 1402 mm"
-      },
-      {
-       "label": "Wheelbase",
-       "value": "2718 mm"
-      }
-     ]
-    },
-    {
-     "name": "Safety",
-     "items": [
-      {
-       "label": "Airbags",
-       "value": "Front, side and curtain"
-      },
-      {
-       "label": "ABS with EBD",
-       "value": "Yes"
-      },
-      {
-       "label": "Rear camera",
-       "value": "Yes"
-      },
-      {
-       "label": "Stability control",
-       "value": "Yes (AdvanceTrac)"
-      }
-     ]
-    }
-   ],
-   "status": "current",
-   "tagline": "500 horsepower. Dark Horse.",
-   "transmission": "6-speed manual (Tremec) / 10-speed automatic",
-   "variants": [
-    {
-     "adds": [
-      "500 hp Coyote V8",
-      "Tremec 6-speed manual",
-      "MagneRide dampers",
-      "Brembo brakes"
-     ],
-     "name": "Dark Horse",
-     "priceMaxLakh": null,
-     "priceMinLakh": null
-    }
-   ],
-   "year": 2024
-  },
-  {
-   "bodyType": "SUV",
-   "bootLitres": null,
-   "brand": "Brabus",
-   "colours": [
-    "Grey"
-   ],
-   "dataSource": "Brabus published figures",
-   "dataStatus": "indicative",
-   "dimensions": {
-    "heightMm": null,
-    "lengthMm": null,
-    "wheelbaseMm": null,
-    "widthMm": null
-   },
-   "discontinued": false,
-   "emiFrom": null,
-   "emiNote": null,
-   "engine": {
-    "displacementCc": 4000,
-    "fuel": "Petrol",
-    "powerBhp": 900,
-    "torqueNm": null,
-    "type": "4.0-litre V8 biturbo (900 hp / 662 kW)"
-   },
-   "features": [
-    "Carbon-fibre hood",
-    "Widebody arches",
-    "Roof spoiler",
-    "Side-exit exhausts",
-    "Leather interior"
-   ],
-   "fuelTankLitres": null,
-   "generation": "G900 Rocket Edition",
-   "groundClearanceMm": null,
-   "hotspotPreview": [],
-   "hotspots": [],
-   "lastRecorded": false,
-   "mileageKmpl": null,
-   "name": "Brabus G900 Rocket",
-   "notes": "No Indian ex-showroom price exists for the Brabus G900 Rocket, so no INR price is shown (priceExShowroom null renders as 'Price on request'). Figures are Brabus published figures; dataStatus indicative until Codex/Aaron confirm the final data entry. EMI calculator falls back to a placeholder loan amount in the current frontend when no price is set - hide or seed it deliberately at integration.",
-   "packColour": "Grey",
-   "packStatus": "ready",
-   "performance": {
-    "topSpeedKmph": 280,
-    "zeroToHundred": 3.7
-   },
-   "priceExShowroom": {
-    "maxLakh": null,
-    "minLakh": null
-   },
-   "priceNote": "No Indian ex-showroom price; price on request.",
-   "priceOnRoad": null,
-   "seating": 5,
-   "segment": "Supercar",
-   "similar": [
-    "lamborghini-revuelto",
-    "toyota-fortuner"
-   ],
-   "slug": "brabus-g900",
-   "specCategories": [
-    {
-     "items": [
-      {
-       "label": "Engine",
-       "value": "4.0-litre V8 biturbo, 4000 cc"
-      },
-      {
-       "label": "Power",
-       "value": "900 hp (662 kW)"
-      },
-      {
-       "label": "0–100 km/h",
-       "value": "3.7 s (claimed)"
-      },
-      {
-       "label": "Top speed",
-       "value": "280 kmph"
-      }
-     ],
-     "name": "Engine & Performance"
-    },
-    {
-     "items": [
-      {
-       "label": "Seating",
-       "value": "5 seats"
-      },
-      {
-       "label": "Body type",
-       "value": "Luxury SUV"
-      }
-     ],
-     "name": "Capacity & Dimensions"
-    }
-   ],
-   "status": "current",
-   "tagline": "900 horsepower. One spin.",
-   "transmission": "Automatic",
-   "variants": [
-    {
-     "adds": [
-      "4.0L V8 biturbo, 900 hp",
-      "Carbon-fibre hood",
-      "Widebody arches",
-      "Roof spoiler"
-     ],
-     "name": "Rocket Edition",
-     "priceMaxLakh": null,
-     "priceMinLakh": null
-    }
-   ],
-   "year": null
-  },
-  {
-   "bodyType": "Coupe",
-   "bootLitres": null,
-   "brand": "Ferrari",
-   "colours": [
-    "Rosso"
-   ],
-   "dataSource": "Ferrari published figures",
-   "dataStatus": "indicative",
-   "dimensions": {
-    "heightMm": null,
-    "lengthMm": null,
-    "wheelbaseMm": null,
-    "widthMm": null
-   },
-   "discontinued": false,
-   "emiFrom": null,
-   "emiNote": null,
-   "engine": {
-    "displacementCc": 6496,
-    "fuel": "Petrol",
-    "powerBhp": 829,
-    "torqueNm": 697,
-    "type": "6.5-litre naturally aspirated V12 (840 PS / 829 hp)"
-   },
-   "features": [
-    "Naturally aspirated V12",
-    "Carbon-fibre monocoque",
-    "Butterfly doors",
-    "Limited to 599 units"
-   ],
-   "fuelTankLitres": null,
-   "generation": "Icona series, limited to 599",
-   "groundClearanceMm": null,
-   "hotspotPreview": [],
-   "hotspots": [],
-   "lastRecorded": false,
-   "mileageKmpl": null,
-   "name": "Ferrari Daytona SP3",
-   "notes": "Limited-production Icona model with no Indian ex-showroom price, so no INR price is shown (priceExShowroom null renders as 'Price on request'). Figures are Ferrari published figures; dataStatus indicative.",
-   "packColour": "Rosso",
-   "packStatus": "ready",
-   "performance": {
-    "topSpeedKmph": 340,
-    "zeroToHundred": 2.85
-   },
-   "priceExShowroom": {
-    "maxLakh": null,
-    "minLakh": null
-   },
-   "priceNote": "No Indian ex-showroom price; price on request.",
-   "priceOnRoad": null,
-   "seating": 2,
-   "segment": "Supercar",
-   "similar": [
-    "lamborghini-revuelto",
-    "brabus-g900"
-   ],
-   "slug": "ferrari-daytona-sp3",
-   "specCategories": [
-    {
-     "name": "Engine & Performance",
-     "items": [
-      {
-       "label": "Engine",
-       "value": "6.5-litre naturally aspirated V12, 6496 cc"
-      },
-      {
-       "label": "Power",
-       "value": "840 PS (829 hp)"
-      },
-      {
-       "label": "Torque",
-       "value": "697 Nm"
-      },
-      {
-       "label": "0–100 km/h",
-       "value": "2.85 s (claimed)"
-      },
-      {
-       "label": "Top speed",
-       "value": "340 kmph"
-      }
-     ]
-    },
-    {
-     "name": "Capacity & Dimensions",
-     "items": [
-      {
-       "label": "Seating",
-       "value": "2 seats"
-      },
-      {
-       "label": "Body type",
-       "value": "Coupe"
-      }
-     ]
-    }
-   ],
-   "status": "current",
-   "tagline": "V12. One spin.",
-   "transmission": "7-speed dual-clutch automatic",
-   "variants": [
-    {
-     "name": "SP3",
-     "priceMaxLakh": null,
-     "priceMinLakh": null,
-     "adds": [
-      "6.5L V12, 840 PS",
-      "Carbon-fibre monocoque",
-      "Limited to 599 units"
-     ]
-    }
-   ],
-   "year": null
+  ],
+  "site": {
+    "currency": "INR",
+    "frameCount": 144,
+    "name": "Chakra3D",
+    "priceSource": "CarWale",
+    "pricesAsOf": "December 2026",
+    "tagline": "Every car. Every angle. One spin."
   }
- ],
- "site": {
-  "currency": "INR",
-  "frameCount": 144,
-  "name": "Chakra3D",
-  "priceSource": "CarWale",
-  "pricesAsOf": "December 2026",
-  "tagline": "Every car. Every angle. One spin."
- }
 }
