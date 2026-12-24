@@ -28,7 +28,11 @@ RUN mkdir -p src/main/resources/static/packs && \
     for z in packs/*-pack.zip; do \
       [ -e "$z" ] || continue; \
       (cd src/main/resources/static/packs && jar xf "/app/$z"); \
-    done
+    done && \
+    mkdir -p src/main/resources/static/assets/posters && \
+    if [ -e packs/posters.zip ]; then \
+      (cd src/main/resources/static/assets/posters && jar xf "/app/packs/posters.zip"); \
+    fi
 
 RUN mvn -q -DskipTests package
 

@@ -7,6 +7,9 @@
   <title>Chakra3D</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e0a63c' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e0a63c'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="assets/posters/tata-nexon-960.webp"
+        imagesrcset="assets/posters/tata-nexon-480.webp 480w, assets/posters/tata-nexon-960.webp 960w"
+        imagesizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" fetchpriority="high">
 </head>
 <body>
   <header class="site-header">
@@ -105,11 +108,11 @@
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/vendor/gsap.min.js"></script>
-  <script src="js/vendor/ScrollTrigger.min.js"></script>
-  <script src="js/hero3d.js"></script>
-  <script src="js/motion-ui.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/hero3d.js"></script>
+  <script defer src="js/motion-ui.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>

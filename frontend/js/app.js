@@ -136,7 +136,30 @@
   }
 
   /* ---------- homepage ---------- */
-  function carCardHTML(car) {
+  // Cars with a live pack get real-render posters (480/960 WebP from spin
+  // frame 0001); anything else keeps its SVG. SVG is also the onerror
+  // fallback, so a missing poster never shows a broken image.
+  var RENDER_POSTERS = {
+    'tata-nexon': true, 'lamborghini-revuelto': true, 'porsche-911': true,
+    'ford-mustang': true, 'brabus-g900': true, 'ferrari-daytona-sp3': true
+  };
+
+  function posterImgHTML(car, index) {
+    var svg = 'assets/posters/' + esc(car.slug) + '.svg';
+    var first = index === 0;
+    var loading = first ? 'eager" fetchpriority="high' : 'lazy';
+    if (!RENDER_POSTERS[car.slug]) {
+      return '<img src="' + svg + '" alt="' + esc(car.name) +
+        '" width="960" height="540" loading="' + loading + '" decoding="async">';
+    }
+    var base = 'assets/posters/' + esc(car.slug);
+    return '<img src="' + base + '-960.webp" srcset="' + base + '-480.webp 480w, ' +
+      base + '-960.webp 960w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" ' +
+      'alt="' + esc(car.name) + '" width="960" height="540" loading="' + loading +
+      '" decoding="async" onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'' + svg + '\'">';
+  }
+
+  function carCardHTML(car, index) {
     // Name + price + one short spec line. Nothing else.
     var spec = '';
     if (car.engine && car.engine.powerBhp) spec = car.engine.powerBhp + ' bhp';
@@ -146,7 +169,7 @@
     return '' +
       '<article class="car-card" data-slug="' + esc(car.slug) + '" data-segment="' + esc(car.segment) + '" data-body="' + esc(car.bodyType) + '" data-fuel="' + esc(car.engine ? car.engine.fuel : '') + '" data-name="' + esc(car.name.toLowerCase()) + '">' +
         '<a class="poster" href="car.html?slug=' + esc(car.slug) + '" aria-label="' + esc(car.name) + '">' +
-          '<img src="assets/posters/' + esc(car.slug) + '.svg" alt="' + esc(car.name) + '" loading="lazy">' +
+          posterImgHTML(car, index) +
         '</a>' +
         '<div class="body">' +
           '<h3><a href="car.html?slug=' + esc(car.slug) + '">' + esc(car.name) + '</a></h3>' +

@@ -13,7 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Smoke tests: the context starts, the car API serves the 6 launch cars,
+ * Smoke tests: the context starts, the car API serves the 7 listed cars,
  * pack status reports "coming soon" for a car with no pack yet, and the
  * Actuator health endpoint is up. These run in {@code mvn package}.
  */
@@ -29,14 +29,14 @@ class Chakra3dApplicationTests {
     }
 
     @Test
-    void carsApiReturnsSixCars() throws Exception {
+    void carsApiReturnsSevenCars() throws Exception {
         // GET /api/cars returns { site: {...}, cars: [...] }.
         mockMvc.perform(get("/api/cars"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.cars", hasSize(6)))
-                .andExpect(jsonPath("$.cars[0].slug", is("mahindra-thar")))
-                .andExpect(jsonPath("$.cars[2].slug", is("toyota-fortuner")))
-                .andExpect(jsonPath("$.cars[5].slug", is("ford-mustang")));
+                .andExpect(jsonPath("$.cars", hasSize(7)))
+                .andExpect(jsonPath("$.cars[0].slug", is("tata-nexon")))
+                .andExpect(jsonPath("$.cars[1].slug", is("toyota-fortuner")))
+                .andExpect(jsonPath("$.cars[6].slug", is("ferrari-daytona-sp3")));
     }
 
     @Test
@@ -48,7 +48,7 @@ class Chakra3dApplicationTests {
 
     @Test
     void packStatusReportsComingSoon() throws Exception {
-        mockMvc.perform(get("/api/packs/mahindra-thar/status"))
+        mockMvc.perform(get("/api/packs/toyota-fortuner/status"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ready", is(false)));
     }

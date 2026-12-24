@@ -2,6 +2,7 @@ package com.chakra3d.controller;
 
 import com.chakra3d.model.Car;
 import com.chakra3d.service.CarService;
+import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Car catalogue API.
@@ -29,11 +31,14 @@ public class CarController {
     }
 
     @GetMapping
-    public Map<String, Object> list() {
+    public ResponseEntity<Map<String, Object>> list() {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("site", carService.siteInfo());
         body.put("cars", carService.findAll());
-        return body;
+        // Catalogue changes only on deploy: 5-minute public cache.
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(5, TimeUnit.MINUTES).cachePublic())
+                .body(body);
     }
 
     @GetMapping("/{slug}")

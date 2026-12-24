@@ -59,7 +59,7 @@ public class PackController {
         body.put("slug", slug);
         if (manifest == null || !manifest.exists()) {
             body.put("ready", false);
-            return ResponseEntity.ok(body);
+            return ResponseEntity.ok().cacheControl(CacheControl.noCache()).body(body);
         }
         try {
             PackManifest m = objectMapper.readValue(manifest.getInputStream(), PackManifest.class);
@@ -74,7 +74,7 @@ public class PackController {
             log.warn("Pack {} has an unreadable manifest: {}", slug, e.getMessage());
             body.put("ready", false);
         }
-        return ResponseEntity.ok(body);
+        return ResponseEntity.ok().cacheControl(CacheControl.noCache()).body(body);
     }
 
     @GetMapping("/packs/{slug}/manifest.json")

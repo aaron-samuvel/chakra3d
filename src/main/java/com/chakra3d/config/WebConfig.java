@@ -52,5 +52,25 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addResourceHandler("/packs/**")
                 .addResourceLocations("classpath:/static/packs/")
                 .setCacheControl(CacheControl.maxAge(365, TimeUnit.DAYS).cachePublic().immutable());
+        // Real-render homepage posters: immutable renders, cache for a year.
+        registry.addResourceHandler("/assets/posters/*.webp")
+                .addResourceLocations("classpath:/static/assets/posters/")
+                .setCacheControl(CacheControl.maxAge(365, TimeUnit.DAYS).cachePublic().immutable());
+        // SVG fallback posters change rarely: 30 days.
+        registry.addResourceHandler("/assets/posters/*.svg")
+                .addResourceLocations("classpath:/static/assets/posters/")
+                .setCacheControl(CacheControl.maxAge(30, TimeUnit.DAYS).cachePublic());
+        // CSS/JS filenames are not versioned, so revalidate every visit
+        // (cheap 304 via Last-Modified) instead of serving stale code
+        // after a deploy. HTML keeps the default no-aggressive-cache.
+        registry.addResourceHandler("/css/**")
+                .addResourceLocations("classpath:/static/css/")
+                .setCacheControl(CacheControl.noCache().cachePublic());
+        registry.addResourceHandler("/js/**")
+                .addResourceLocations("classpath:/static/js/")
+                .setCacheControl(CacheControl.noCache().cachePublic());
+        registry.addResourceHandler("/data/**")
+                .addResourceLocations("classpath:/static/data/")
+                .setCacheControl(CacheControl.noCache().cachePublic());
     }
 }
