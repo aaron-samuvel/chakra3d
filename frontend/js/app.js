@@ -139,6 +139,10 @@
   // Cars with a live pack get real-render posters (480/960 WebP from spin
   // frame 0001); anything else keeps its SVG. SVG is also the onerror
   // fallback, so a missing poster never shows a broken image.
+  // Poster URLs carry a version so the 1-year immutable cache is safe:
+  // bump this whenever poster WebPs are regenerated (app.js itself is
+  // served no-cache, so the new URLs reach visitors immediately).
+  var POSTER_VERSION = '20261225a';
   var RENDER_POSTERS = {
     'tata-nexon': true, 'lamborghini-revuelto': true, 'porsche-911': true,
     'ford-mustang': true, 'brabus-g900': true, 'ferrari-daytona-sp3': true
@@ -153,13 +157,18 @@
         '" width="960" height="540" loading="' + loading + '" decoding="async">';
     }
     var base = 'assets/posters/' + esc(car.slug);
-    return '<img src="' + base + '-960.webp" srcset="' + base + '-480.webp 480w, ' +
-      base + '-960.webp 960w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" ' +
+    var v = '?v=' + POSTER_VERSION;
+    // sizes must match the real grid: 1 column until 693px (card = vw-40),
+    // 2 columns until 1027px (card = 50vw-27), then 3 columns capped by
+    // the 1180px wrap (card 371px). The old 50vw-at-660px value made a
+    // 620px card load the 480px poster and look blurry.
+    return '<img src="' + base + '-960.webp' + v + '" srcset="' + base + '-480.webp' + v + ' 480w, ' +
+      base + '-960.webp' + v + ' 960w" sizes="(max-width: 693px) calc(100vw - 40px), (max-width: 1027px) calc(50vw - 27px), 371px" ' +
       'alt="' + esc(car.name) + '" width="960" height="540" loading="' + loading +
       '" decoding="async" onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'' + svg + '\'">';
   }
 
-  function carCardHTML(car, index) {
+  function carCardHTML(car, index, ready) {
     // Name + price + one short spec line. Nothing else.
     var spec = '';
     if (car.engine && car.engine.powerBhp) spec = car.engine.powerBhp + ' bhp';
@@ -176,7 +185,9 @@
           '<div class="price">' + esc(formatPriceRange(car)) + '</div>' +
           (spec ? '<div class="spec-line">' + esc(spec) + '</div>' : '') +
           '<div class="card-actions">' +
-            '<a class="btn btn-primary btn-sm" href="car.html?slug=' + esc(car.slug) + '">360°</a>' +
+            (ready
+              ? '<a class="btn btn-primary btn-sm" href="car.html?slug=' + esc(car.slug) + '">360°</a>'
+              : '<span class="btn btn-sm coming-soon" aria-disabled="true">Coming soon</span>') +
             '<button class="btn btn-sm compare-btn" data-compare="' + esc(car.slug) + '" type="button">' + (compared ? '✓ Compare' : '+ Compare') + '</button>' +
           '</div>' +
         '</div>' +
@@ -197,18 +208,23 @@
     if (controller) opts.signal = controller.signal;
     return fetch(API_BASE + '/api/packs/' + encodeURIComponent(car.slug) + '/status', opts)
       .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (status) { return !!(status && status.ready); })
-      .catch(function () { return false; })
+      .then(function (status) { return status ? !!status.ready : null; })
+      .catch(function () { return null; })
       .then(function (ready) {
         if (timer) clearTimeout(timer);
         return ready;
       });
   }
 
+  // Initial readiness guess before the backend answers: a car with a
+  // real-render poster was rendered from a finished pack, so it is ready;
+  // anything else (Fortuner) is coming soon until status says otherwise.
+  function initialReady(car) { return !!RENDER_POSTERS[car.slug]; }
+
   function sortReadyFirst(cars) {
     return Promise.all(cars.map(function (car, i) {
       return packReady(car).then(function (ready) {
-        return { car: car, ready: ready, index: i };
+        return { car: car, ready: ready === null ? initialReady(car) : ready, index: i };
       });
     })).then(function (rows) {
       // Stable: ready packs first, original relative order otherwise.
@@ -216,8 +232,29 @@
         if (a.ready !== b.ready) return a.ready ? -1 : 1;
         return a.index - b.index;
       });
-      return rows.map(function (row) { return row.car; });
-    }).catch(function () { return cars; });
+      return rows;
+    }).catch(function () {
+      return cars.map(function (car, i) {
+        return { car: car, ready: initialReady(car), index: i };
+      });
+    });
+  }
+
+  // Static catalogue first: data/cars.json is a plain static file, so the
+  // grid renders as soon as the HTML/JS arrive instead of waiting on
+  // /api/cars + 7 pack-status calls (a cold backend used to leave the
+  // grid empty). The API + status answers then refresh order/labels.
+  function loadCarsStatic() {
+    return fetch('data/cars.json', { headers: { 'Accept': 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var cars = Array.isArray(data) ? data : data.cars;
+        if (!Array.isArray(cars) || !cars.length) throw new Error('empty data');
+        return cars;
+      });
   }
 
   function initHomepage() {
@@ -226,21 +263,50 @@
     var empty = document.getElementById('grid-empty');
     var state = { segment: 'All', body: 'All', fuel: 'All', q: '' };
 
-    loadCars().then(function (data) {
-      return sortReadyFirst(data.cars);
-    }).then(function (cars) {
-      grid.innerHTML = cars.map(carCardHTML).join('');
+    var rendered = false;
+    function renderRows(rows, animate) {
+      grid.innerHTML = rows.map(function (row, i) {
+        return carCardHTML(row.car, i, row.ready);
+      }).join('');
+      rendered = true;
       initReveals();
       bindCompareButtons(grid);
       applyFilters();
-      // Motion owns the staggered card entrance (visible by default if it
-      // never loads — the cards simply render without the stagger).
-      if (window.ChakraMotion) window.ChakraMotion.whenReady(function () {
+      if (animate && window.ChakraMotion) window.ChakraMotion.whenReady(function () {
         window.ChakraMotion.staggerCards(grid);
       });
+    }
+    function initialRows(cars) {
+      var rows = cars.map(function (car, i) {
+        return { car: car, ready: initialReady(car), index: i };
+      });
+      rows.sort(function (a, b) {
+        if (a.ready !== b.ready) return a.ready ? -1 : 1;
+        return a.index - b.index;
+      });
+      return rows;
+    }
+
+    // 1) Instant: static catalogue, no backend wait.
+    loadCarsStatic().then(function (cars) {
+      renderRows(initialRows(cars), true);
+      return cars;
+    }).catch(function () { return null; }).then(function (staticCars) {
+      // 2) Async refresh: API catalogue (fresher than the static copy)
+      //    + per-pack status for order and Coming soon labels. Any
+      //    failure keeps the instant grid exactly as rendered.
+      return loadCars().then(function (data) { return data.cars; })
+        .catch(function () { return staticCars; })
+        .then(function (cars) {
+          if (!cars) throw new Error('no catalogue');
+          return sortReadyFirst(cars);
+        })
+        .then(function (rows) { renderRows(rows, !rendered); });
     }).catch(function (err) {
-      grid.innerHTML = '<div class="empty-state">—</div>';
-      console.error('Chakra3D: failed to load cars', err);
+      if (!rendered) {
+        grid.innerHTML = '<div class="empty-state">—</div>';
+        console.error('Chakra3D: failed to load cars', err);
+      }
     });
 
     function bindCompareButtons(scope) {

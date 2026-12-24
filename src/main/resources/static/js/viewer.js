@@ -72,6 +72,7 @@
     setPackControls(false);
 
     var manifest = null;
+    var packVersion = ''; // content hash from status; busts immutable frame cache on re-render
     var frames = new Array(FRAME_COUNT + 1); // 1-based cache of Image objects
     var current = 1;
     var loaded = 0;
@@ -97,7 +98,7 @@
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- helpers ---------- */
-    function frameUrl(i) { return API_BASE + '/packs/' + slug + '/rotate/' + pad(i) + '.webp'; }
+    function frameUrl(i) { return API_BASE + '/packs/' + slug + '/rotate/' + pad(i) + '.webp' + packVersion; }
     function wrapFrame(i) { return ((i - 1) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT + 1; }
     function frameReady(i) {
       var img = frames[i];
@@ -248,7 +249,7 @@
        it; the toolbar button plays forward (Explode) / reverse (Assemble).
        Leaving restores the exact spin frame and the previous auto-spin
        state. */
-    function explodeUrl(i) { return API_BASE + '/packs/' + slug + '/explode/' + pad(i) + '.webp'; }
+    function explodeUrl(i) { return API_BASE + '/packs/' + slug + '/explode/' + pad(i) + '.webp' + packVersion; }
     function loadExplodeFrame(i) {
       if (explodeFrames[i]) return explodeFrames[i];
       var img = new Image();
@@ -372,6 +373,7 @@
         })
         .then(function (status) {
           if (!status.ready) throw new Error('no pack yet');
+          if (status.version) packVersion = '?v=' + encodeURIComponent(status.version);
           return fetch(API_BASE + '/packs/' + slug + '/manifest.json');
         })
         .catch(function (err) {

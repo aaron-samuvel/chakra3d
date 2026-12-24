@@ -18,8 +18,9 @@ import java.util.concurrent.TimeUnit;
  * Render. Allowed origins come from CORS_ALLOWED_ORIGINS (comma-separated);
  * "*" is the local-dev default. Set the real origin in production.
  *
- * Cache: pack frames are immutable once rendered (1 year, public). HTML and
- * other static files keep Spring Boot's default (no aggressive caching).
+ * Cache: versioned (?v=hash) frame/poster URLs are immutable 1 year via
+ * PackController; unversioned pack files revalidate after 30 days here.
+ * HTML keeps Spring Boot's default (no aggressive caching).
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
@@ -51,11 +52,9 @@ public class WebConfig implements WebMvcConfigurer {
         // matches) get the same long cache as the controller-served ones.
         registry.addResourceHandler("/packs/**")
                 .addResourceLocations("classpath:/static/packs/")
-                .setCacheControl(CacheControl.maxAge(365, TimeUnit.DAYS).cachePublic().immutable());
-        // Real-render homepage posters: immutable renders, cache for a year.
-        registry.addResourceHandler("/assets/posters/*.webp")
-                .addResourceLocations("classpath:/static/assets/posters/")
-                .setCacheControl(CacheControl.maxAge(365, TimeUnit.DAYS).cachePublic().immutable());
+                .setCacheControl(CacheControl.maxAge(30, TimeUnit.DAYS).cachePublic().mustRevalidate());
+        // Homepage poster WebPs are served by PackController, which applies
+        // immutable caching only to ?v= versioned URLs.
         // SVG fallback posters change rarely: 30 days.
         registry.addResourceHandler("/assets/posters/*.svg")
                 .addResourceLocations("classpath:/static/assets/posters/")

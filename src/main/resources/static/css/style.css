@@ -202,7 +202,7 @@ p { margin: 0 0 1em; }
 /* ---------- car grid ---------- */
 .car-grid {
   display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
 }
 .car-card {
   background: var(--bg-card); border: 1px solid var(--line-soft);
@@ -220,6 +220,7 @@ p { margin: 0 0 1em; }
 .car-card .price { font-family: var(--font-display); font-size: 1.12rem; margin-top: 4px; }
 .car-card .spec-line { color: var(--text-dim); font-size: .9rem; }
 .car-card .card-actions { display: flex; gap: 9px; margin-top: auto; padding-top: 12px; }
+.car-card .coming-soon { color: var(--text-faint); border-style: dashed; cursor: default; }
 .empty-state {
   grid-column: 1 / -1; text-align: center; color: var(--text-faint);
   border: 1px dashed var(--line); border-radius: var(--radius); padding: 44px 20px;
