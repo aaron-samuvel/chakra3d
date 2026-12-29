@@ -1,0 +1,28 @@
+{
+  "slug": "toyota-fortuner",
+  "name": "Toyota Fortuner",
+  "frames": 144,
+  "background": "#171719",
+  "colour": "White",
+  "modelCredit": "Grandis (CGTrader, Royalty Free)",
+  "hotspots": [],
+  "explode": {
+    "frames": 48,
+    "path": "explode/",
+    "groups": [
+      "body",
+      "doors-front-right",
+      "doors-front-left",
+      "doors-rear-right",
+      "doors-rear-left",
+      "wheels-front-right",
+      "wheels-front-left",
+      "wheels-rear-right",
+      "wheels-rear-left",
+      "glass-canopy",
+      "front-clip",
+      "rear-clip",
+      "interior"
+    ]
+  }
+}

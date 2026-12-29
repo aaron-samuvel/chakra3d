@@ -142,10 +142,10 @@
   // Poster URLs carry a version so the 1-year immutable cache is safe:
   // bump this whenever poster WebPs are regenerated (app.js itself is
   // served no-cache, so the new URLs reach visitors immediately).
-  var POSTER_VERSION = '20261225a';
+  var POSTER_VERSION = '20261228a';
   var RENDER_POSTERS = {
     'tata-nexon': true, 'lamborghini-revuelto': true, 'porsche-911': true,
-    'ford-mustang': true, 'brabus-g900': true, 'ferrari-daytona-sp3': true
+    'ford-mustang': true, 'brabus-g900': true, 'ferrari-daytona-sp3': true, 'toyota-fortuner': true
   };
 
   function posterImgHTML(car, index) {
