@@ -22,28 +22,24 @@ touching any code.
 **Live:** https://chakra3d.onrender.com (Render free tier — first visit
 after ~15 min idle can take up to a minute to wake; after that it is fast).
 
-**Launch lineup:** 3 Indian cars + 3 supercars — Mahindra Thar, Tata Nexon,
-Toyota Fortuner, Lamborghini Revuelto, Porsche 911 (992) and Ford Mustang —
-plus luxury additions as their packs finish.
+**Lineup:** seven cars — Tata Nexon, Toyota Fortuner, Lamborghini
+Revuelto, Porsche 911 Carrera 4S (992), Ford Mustang Dark Horse,
+Brabus G900 Rocket and Ferrari Daytona SP3.
 
-**Status (14 Dec 2026): live, with finished 360° packs.** The Lamborghini
-Revuelto (144 frames + a 48-frame explode view), Brabus G900 (144 frames)
-and Ferrari Daytona SP3 (144 frames) are live and spinning; the remaining cars show a clean "360° pack coming
-soon" state until their packs land. Finished cars sort first on the homepage
-automatically. Add a pack and the viewer lights up — no code changes needed.
+**Status (29 Dec 2026): complete and live.** All seven cars have a
+144-frame 360° spin and a 48-frame exploded view live on the site.
 
-## Launch lineup
+## Lineup
 
 | Segment | Car | Price (ex-showroom) | Pack |
 |---|---|---|---|
-| Indian | Mahindra Thar (Thar OG) | ₹10.32 – 18.99 Lakh | coming soon |
-| Indian | Tata Nexon | ₹8.00 – 15.60 Lakh* | coming soon |
-| Indian | Toyota Fortuner | ₹35.11 – 50.97 Lakh | coming soon |
-| Supercar | Lamborghini Revuelto | ₹8.70 Cr (avg) | **live — 144 frames + explode view** |
-| Supercar | Porsche 911 Carrera 4 GTS (992) | ₹3.34 Cr | coming soon |
-| Supercar | Ford Mustang GT Fastback | ₹74.61 Lakh (last recorded) | coming soon |
-| Luxury | Brabus G900 Rocket | Price on request | **live — 144 frames** |
-| Luxury | Ferrari Daytona SP3 | Price on request | **live — 144 frames** |
+| Indian | Tata Nexon | ₹8.00 – 15.60 Lakh* | **live — spin + explode** |
+| Indian | Toyota Fortuner | ₹35.11 – 50.97 Lakh | **live — spin + explode** |
+| Supercar | Lamborghini Revuelto | ₹8.70 Cr (avg) | **live — spin + explode** |
+| Supercar | Porsche 911 Carrera 4S (992) | Price on request | **live — spin + explode** |
+| Supercar | Ford Mustang Dark Horse | Price on request | **live — spin + explode** |
+| Luxury | Brabus G900 Rocket | Price on request | **live — spin + explode** |
+| Luxury | Ferrari Daytona SP3 | Price on request | **live — spin + explode** |
 
 \* Nexon figures are **indicative** — confirm on CarWale before
 launch (flagged `dataStatus: "indicative"` in `frontend/data/cars.json` and
@@ -52,10 +48,8 @@ from **December 2026**; the site shows a "prices as of" date on every page.
 The 911 is now the current **992 generation**, which fixes the earlier
 CarWale generation mismatch (the old 991.2 figures are gone).
 
-**Model/licence state:** the lineup uses free models only ($0 total) —
-Thar, Nexon, Fortuner VRZ, Lamborghini Revuelto, Porsche 911 992 and Ford
-Mustang, plus the Brabus G900 and Ferrari Daytona SP3. Each pack's `manifest.json` carries its model
-credit; BlendSwap models are CC-BY and credited to their authors.
+**Model/licence state:** the lineup uses free models only ($0 total).
+Each pack's `manifest.json` carries its model credit.
 
 ## Project structure
 
@@ -80,7 +74,7 @@ chakra3d/
 │   │   ├── emi.js            ← EMI calculator + amortisation
 │   │   └── compare.js        ← compare table + verdict
 │   ├── data/cars.json        ← THE catalogue: all cars, one file
-│   └── assets/posters/       ← generated SVG posters (placeholders)
+│   └── assets/posters/       ← poster assets
 ├── src/                      ← Spring Boot source (standard Maven layout)
 │   └── main/java/com/chakra3d/
 │       ├── Chakra3dApplication.java
@@ -111,8 +105,7 @@ python3 -m http.server 8000
 ```
 
 The pages load the catalogue from `data/cars.json` when the API is absent,
-so the whole site works as plain static files. Cars without a pack yet show
-"pack coming soon"; cars with a pack spin.
+so the whole site works as plain static files.
 
 ### Option B — full stack (Spring Boot)
 
@@ -134,11 +127,11 @@ Endpoints to try:
 | URL | What it does |
 |---|---|
 | `http://localhost:8080/` | Homepage |
-| `http://localhost:8080/car.html?slug=mahindra-thar` | A car page |
+| `http://localhost:8080/car.html?slug=tata-nexon` | A car page |
 | `http://localhost:8080/compare.html` | Compare |
 | `http://localhost:8080/api/cars` | All cars (JSON) |
-| `http://localhost:8080/api/cars/mahindra-thar` | One car |
-| `http://localhost:8080/api/packs/mahindra-thar/status` | `{"ready": false}` until a pack is added |
+| `http://localhost:8080/api/cars/tata-nexon` | One car |
+| `http://localhost:8080/api/packs/tata-nexon/status` | `{"ready": true, "frames": 144, "explodeFrames": 48}` |
 | `http://localhost:8080/actuator/health` | `{"status": "UP"}` — Render health check |
 
 Build the jar:
