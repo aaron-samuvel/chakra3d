@@ -71,7 +71,7 @@
         var similar = (car.similar || []).map(function (s) { return window.Chakra3D.getCar(data.cars, s); }).filter(Boolean);
         grid.innerHTML = similar.map(function (c) {
           return '<a class="similar-card" href="car.html?slug=' + c.slug + '">' +
-            '<span class="thumb"><img src="assets/posters/' + c.slug + '.svg" alt=""></span>' +
+            '<span class="thumb"><img src="assets/posters/' + c.slug + '-480.webp" alt=""></span>' +
             '<span><h4>' + window.Chakra3D.esc(c.name) + '</h4><p>' + window.Chakra3D.esc(window.Chakra3D.formatPriceRange(c)) + '</p></span>' +
             '</a>';
         }).join('');

@@ -17,12 +17,12 @@
     var inr = window.Chakra3D.inr;
 
     var slug = new URLSearchParams(location.search).get('slug') || '';
-    if (!slug) { root.innerHTML = '<div class="empty-state"><a href="index.html">Cars</a></div>'; return; }
+    if (!slug) { root.innerHTML = '<div class="empty-state"><p>Car not found.</p><a href="index.html">Cars</a></div>'; document.getElementById('similar-section').style.display='none'; return; }
 
     window.Chakra3D.loadCars().then(function (data) {
       var car = window.Chakra3D.getCar(data.cars, slug);
       if (!car) {
-        root.innerHTML = '<div class="empty-state"><a href="index.html">Cars</a></div>';
+        root.innerHTML = '<div class="empty-state"><p>Car not found.</p><a href="index.html">Cars</a></div>'; document.getElementById('similar-section').style.display='none';
         return;
       }
       document.title = car.name + ' — Chakra3D';
